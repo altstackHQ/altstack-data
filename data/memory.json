@@ -1715,41 +1715,62 @@
   },
   "awesome-selfhosted/awesome-selfhosted": {
     "first_seen": "2026-04-08T13:45:45.518Z",
-    "last_seen": "2026-10-05T13:34:18.070Z",
-    "times_seen": 23,
+    "last_seen": "2026-10-26T09:38:10.560Z",
+    "times_seen": 24,
     "sources": [],
     "monologues": [],
     "status": "rejected",
     "reason": "no_docker",
     "license": "NOASSERTION",
-    "cooldown_until": "2026-10-12T13:34:18.052Z"
+    "cooldown_until": "2026-11-02T09:38:10.544Z"
   },
   "unslothai/unsloth": {
     "first_seen": "2026-04-08T13:45:46.124Z",
-    "last_seen": "2026-10-07T03:54:39.584Z",
-    "times_seen": 25,
+    "last_seen": "2026-10-26T09:38:15.468Z",
+    "times_seen": 26,
     "sources": [],
     "monologues": [],
     "status": "rejected",
     "reason": "no_docker",
-    "cooldown_until": "2026-10-14T03:54:39.571Z"
+    "cooldown_until": "2026-11-02T09:38:15.468Z"
   },
   "usememos/memos": {
     "first_seen": "2026-04-08T13:45:46.660Z",
-    "last_seen": "2026-10-07T22:34:47.560Z",
-    "times_seen": 25,
+    "last_seen": "2026-10-26T09:38:18.671Z",
+    "times_seen": 26,
     "sources": [],
     "monologues": [],
     "status": "rejected",
     "reason": "no_docker",
-    "cooldown_until": "2026-10-14T22:34:47.539Z"
+    "cooldown_until": "2026-11-02T09:38:18.671Z"
   },
   "photoprism/photoprism": {
     "first_seen": "2026-04-08T13:45:47.610Z",
     "last_seen": "2026-04-08T13:45:47.610Z",
     "times_seen": 1,
     "sources": [],
-    "monologues": [],
+    "monologues": [
+      {
+        "agent": "hephaestus",
+        "text": "Description logic: Forge a concise, professional description meeting word count and emphasizing functionality and significance.",
+        "timestamp": "2026-10-28T14:45:58.228Z"
+      },
+      {
+        "agent": "hephaestus",
+        "text": "Category selection: PhotoPrism is an AI-driven platform that autonomously tags, indexes, and enables intuitive browsing, search, and sharing of personal photos and videos, thereby providing AI-powered functionality for media management, which aligns with the AI Tools category.",
+        "timestamp": "2026-10-28T14:46:13.787Z"
+      },
+      {
+        "agent": "sentinel",
+        "text": "Final verdict reasoning: PhotoPrism shows strong community activity, official Docker images, and delivers distinct AI-powered photo organization, satisfying all criteria.",
+        "timestamp": "2026-10-28T14:47:12.438Z"
+      },
+      {
+        "agent": "calliope",
+        "text": "Muse polish: We distilled the council’s affirmation of community vitality, official Docker support, and AI‑driven organization into a crisp, premium narrative. The description now spotlights autonomous tagging and privacy‑first sovereignty, while the pros spotlight elite on‑device AI, format breadth, and data ownership. Cons are candid about RAM demands and paid role‑control, offering constructive clarity.",
+        "timestamp": "2026-10-28T15:18:11.162Z"
+      }
+    ],
     "status": "rejected",
     "reason": "no_license",
     "license": "NOASSERTION",
@@ -1757,25 +1778,26 @@
   },
   "awesome-foss/awesome-sysadmin": {
     "first_seen": "2026-04-08T13:45:47.994Z",
-    "last_seen": "2026-10-11T21:24:45.197Z",
-    "times_seen": 15,
+    "last_seen": "2026-10-26T09:38:35.094Z",
+    "times_seen": 16,
     "sources": [],
     "monologues": [],
     "status": "rejected",
     "reason": "no_docker",
     "license": "NOASSERTION",
-    "cooldown_until": "2026-10-18T21:24:45.176Z"
+    "cooldown_until": "2026-11-02T09:38:35.094Z"
   },
   "dokploy/dokploy": {
     "first_seen": "2026-04-08T13:45:48.345Z",
-    "last_seen": "2026-04-08T13:45:48.345Z",
-    "times_seen": 1,
+    "last_seen": "2026-10-28T14:34:48.788Z",
+    "times_seen": 2,
     "sources": [],
     "monologues": [],
     "status": "rejected",
-    "reason": "no_license",
+    "reason": "neural_purge",
     "license": "NOASSERTION",
-    "cooldown_until": "2026-05-08T13:45:48.345Z"
+    "cooldown_until": "2026-11-27T14:34:48.788Z",
+    "verdict": "VERDICT: 3 PURGED  \nREASON: License is unspecified (NOASSERTION), breaching the Sovereign Redline and introducing unacceptably high legal risk. No clear open‑source compliance, likely hidden proprietary or GPL‑contaminated dependencies. Architecture appears to be a typical Node.js‑based platform with high dependency bloat and probable root‑user Docker execution, adding security and operational overhead. Fails core criteria for worthiness."
   },
   "hwdsl2/setup-ipsec-vpn": {
     "first_seen": "2026-04-08T13:45:48.674Z",
@@ -1800,14 +1822,14 @@
   },
   "onyx-dot-app/onyx": {
     "first_seen": "2026-04-08T13:45:49.596Z",
-    "last_seen": "2026-10-07T22:34:50.515Z",
-    "times_seen": 23,
+    "last_seen": "2026-10-26T09:38:37.295Z",
+    "times_seen": 24,
     "sources": [],
     "monologues": [],
     "status": "rejected",
     "reason": "no_docker",
     "license": "NOASSERTION",
-    "cooldown_until": "2026-10-14T22:34:50.515Z"
+    "cooldown_until": "2026-11-02T09:38:37.295Z"
   },
   "farzaa/clicky": {
     "first_seen": "2026-04-08T13:45:50.138Z",
@@ -2828,14 +2850,15 @@
   },
   "langfuse/langfuse": {
     "first_seen": "2026-04-13T07:46:51.348Z",
-    "last_seen": "2026-04-13T07:46:51.348Z",
-    "times_seen": 1,
+    "last_seen": "2026-10-28T14:35:15.874Z",
+    "times_seen": 2,
     "sources": [],
     "monologues": [],
     "status": "rejected",
-    "reason": "no_license",
+    "reason": "neural_purge",
     "license": "NOASSERTION",
-    "cooldown_until": "2026-05-13T07:46:51.347Z"
+    "cooldown_until": "2026-11-27T14:35:15.874Z",
+    "verdict": "VERDICT: 3 [PURGED]  \nREASON: License is unspecified (NOASSERTION), violating the Sovereign Redline; high risk of hidden restrictive or proprietary dependencies, unclear operational hardening, and insufficient evidence of architectural maturity or security posture."
   },
   "alchaincyf/obsidian-ai-orange-book": {
     "first_seen": "2026-04-13T07:46:51.698Z",
@@ -4715,14 +4738,14 @@
   },
   "stirling-tools/stirling-pdf": {
     "first_seen": "2026-05-04T02:29:53.485Z",
-    "last_seen": "2026-10-09T22:10:12.737Z",
-    "times_seen": 20,
+    "last_seen": "2026-10-26T09:38:13.147Z",
+    "times_seen": 21,
     "sources": [],
     "monologues": [],
     "status": "rejected",
     "reason": "no_docker",
     "license": "NOASSERTION",
-    "cooldown_until": "2026-10-16T22:10:12.716Z"
+    "cooldown_until": "2026-11-02T09:38:13.147Z"
   },
   "vibeforge1111/keep-codex-fast": {
     "first_seen": "2026-05-04T02:29:55.547Z",
@@ -77905,5 +77928,1072 @@
     "reason": "low_stars",
     "stars": 1,
     "cooldown_until": "2026-10-26T03:57:47.893Z"
+  },
+  "rddmwmddr/android-ad-cleaner": {
+    "first_seen": "2026-10-26T09:38:41.944Z",
+    "last_seen": "2026-10-26T09:38:41.944Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:38:41.944Z"
+  },
+  "designfuchen/word-atlas": {
+    "first_seen": "2026-10-26T09:38:44.237Z",
+    "last_seen": "2026-10-26T09:38:44.237Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:38:44.237Z"
+  },
+  "mizorewww/gdirect": {
+    "first_seen": "2026-10-26T09:38:46.475Z",
+    "last_seen": "2026-10-26T09:38:46.475Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:38:46.475Z"
+  },
+  "denissergeevitch/ex-ussr-kinship-research": {
+    "first_seen": "2026-10-26T09:38:48.679Z",
+    "last_seen": "2026-10-26T09:38:48.679Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:38:48.679Z"
+  },
+  "unclebob/ub-mode": {
+    "first_seen": "2026-10-26T09:38:50.918Z",
+    "last_seen": "2026-10-26T09:38:50.918Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:38:50.918Z"
+  },
+  "killaboi/stealmybitcoin-poc": {
+    "first_seen": "2026-10-26T09:38:53.160Z",
+    "last_seen": "2026-10-26T09:38:53.160Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:38:53.160Z"
+  },
+  "t3dotgg/tstack": {
+    "first_seen": "2026-10-26T09:38:55.364Z",
+    "last_seen": "2026-10-26T09:38:55.364Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:38:55.364Z"
+  },
+  "songjianyang/xss-audit": {
+    "first_seen": "2026-10-26T09:38:57.510Z",
+    "last_seen": "2026-10-26T09:38:57.510Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:38:57.510Z"
+  },
+  "wangrongding/tv-fresh": {
+    "first_seen": "2026-10-26T09:38:59.803Z",
+    "last_seen": "2026-10-26T09:38:59.803Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:38:59.803Z"
+  },
+  "release-dlss-5-swapper/.github": {
+    "first_seen": "2026-10-26T09:39:01.819Z",
+    "last_seen": "2026-10-26T09:39:01.819Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:39:01.819Z"
+  },
+  "mirkobrombin/raven": {
+    "first_seen": "2026-10-26T09:39:04.025Z",
+    "last_seen": "2026-10-26T09:39:04.025Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:39:04.025Z"
+  },
+  "routerhubsi/glm-5.3-abliterated": {
+    "first_seen": "2026-10-26T09:39:06.304Z",
+    "last_seen": "2026-10-26T09:39:06.304Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:39:06.304Z"
+  },
+  "misshexa66/ouncecake": {
+    "first_seen": "2026-10-26T09:39:08.574Z",
+    "last_seen": "2026-10-26T09:39:08.574Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:39:08.574Z"
+  },
+  "routerhubsi/uncensored-ai-api": {
+    "first_seen": "2026-10-26T09:39:11.048Z",
+    "last_seen": "2026-10-26T09:39:11.048Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:39:11.048Z"
+  },
+  "xmazaki/unbloat-android-tv": {
+    "first_seen": "2026-10-26T09:39:13.562Z",
+    "last_seen": "2026-10-26T09:39:13.562Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:39:13.562Z"
+  },
+  "drwhax/unfairplay": {
+    "first_seen": "2026-10-26T09:39:18.026Z",
+    "last_seen": "2026-10-26T09:39:18.026Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-02T09:39:18.026Z"
+  },
+  "andyhuo520/digital-human-koubo": {
+    "first_seen": "2026-10-26T09:39:19.283Z",
+    "last_seen": "2026-10-28T14:35:39.362Z",
+    "times_seen": 2,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:35:39.362Z"
+  },
+  "jouaaaaaa/mcd-self-butler": {
+    "first_seen": "2026-10-26T09:39:20.542Z",
+    "last_seen": "2026-10-26T09:39:20.542Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "kohakublueleaf/kohakunlock": {
+    "first_seen": "2026-10-26T09:39:21.802Z",
+    "last_seen": "2026-10-26T09:39:21.802Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "dvbs2000/liuchunlin-shufa": {
+    "first_seen": "2026-10-26T09:39:23.059Z",
+    "last_seen": "2026-10-26T09:39:23.059Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "nlzy/turing-unlock": {
+    "first_seen": "2026-10-26T09:39:24.332Z",
+    "last_seen": "2026-10-26T09:39:24.332Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "yoyolin008/mcreplay": {
+    "first_seen": "2026-10-26T09:39:25.590Z",
+    "last_seen": "2026-10-26T09:39:25.590Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "zichuanlan/agent-purge": {
+    "first_seen": "2026-10-26T09:39:26.849Z",
+    "last_seen": "2026-10-26T09:39:26.849Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "mamcjr/botwrecompandroid": {
+    "first_seen": "2026-10-26T09:39:28.109Z",
+    "last_seen": "2026-10-26T09:39:28.109Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "rbl-all-toosl/roblox-scripts": {
+    "first_seen": "2026-10-26T09:39:29.372Z",
+    "last_seen": "2026-10-26T09:39:29.372Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "yaojingang/geoinflow": {
+    "first_seen": "2026-10-26T09:39:30.645Z",
+    "last_seen": "2026-10-26T09:39:30.645Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [
+      {
+        "agent": "hephaestus",
+        "text": "Description logic: I distilled the core functionality and value proposition into a precise 36‑word statement, adhering to the word limit and professional tone.",
+        "timestamp": "2026-10-28T14:51:26.442Z"
+      },
+      {
+        "agent": "hephaestus",
+        "text": "Category selection: GEOInflow consolidates traffic, referrals, crawl logs, and content inventories to monitor AI crawler activity, detect unindexed pages, fix request failures, and measure AI-driven visitor and conversion impact, which aligns with the Monitoring category.",
+        "timestamp": "2026-10-28T14:51:39.549Z"
+      },
+      {
+        "agent": "sentinel",
+        "text": "Final verdict reasoning: GEOInflow demonstrates clear utility by aggregating traffic, referrals, crawl logs, and content inventories to monitor AI crawlers and measure impact, with 676 stars indicating community traction. However, the provided information lacks explicit evidence of Docker support and active maintenance, so further verification is required before approval.",
+        "timestamp": "2026-10-28T14:53:02.179Z"
+      }
+    ],
+    "status": "api_failed"
+  },
+  "hffgzktbcc-blip/ounce-core": {
+    "first_seen": "2026-10-26T09:39:31.918Z",
+    "last_seen": "2026-10-26T09:39:31.918Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "xkx121029/mcd-vibe-commit": {
+    "first_seen": "2026-10-26T09:39:33.184Z",
+    "last_seen": "2026-10-26T09:39:33.184Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "vxcn/mcd-kcal-picker": {
+    "first_seen": "2026-10-26T09:39:34.501Z",
+    "last_seen": "2026-10-26T09:39:34.501Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
+  },
+  "docmost/docmost": {
+    "first_seen": "2026-10-26T10:07:54.992Z",
+    "monologues": [
+      {
+        "agent": "hephaestus",
+        "text": "Description logic: I distilled the core capabilities—secure on‑premises deployment, real‑time collaboration, diagram support, and easy migration—into a concise statement highlighting its purpose and value for enterprise teams.",
+        "timestamp": "2026-10-26T10:07:54.992Z"
+      },
+      {
+        "agent": "hephaestus",
+        "text": "Category selection: Docmost is a collaborative wiki platform for secure, on‑premises knowledge management with real‑time editing, diagram support, and easy migration, enabling teams to efficiently maintain and share documentation, which directly supports productivity improvements.",
+        "timestamp": "2026-10-26T10:08:17.783Z"
+      },
+      {
+        "agent": "sentinel",
+        "text": "Final verdict reasoning: Docmost shows strong community activity (22k stars), aligns with on‑premises security, and its description highlights real‑time collaboration and migration, satisfying the criteria.",
+        "timestamp": "2026-10-26T10:09:11.938Z"
+      }
+    ]
+  },
+  "zero8dotdev/avkash": {
+    "first_seen": "2026-10-28T14:33:32.646Z",
+    "last_seen": "2026-10-28T14:33:32.646Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 24,
+    "cooldown_until": "2026-11-11T14:33:32.627Z"
+  },
+  "hrpulsar/hrpulsar": {
+    "first_seen": "2026-10-28T14:33:33.321Z",
+    "last_seen": "2026-10-28T14:33:33.321Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 21,
+    "cooldown_until": "2026-11-11T14:33:33.321Z"
+  },
+  "vytral/harly": {
+    "first_seen": "2026-10-28T14:33:34.081Z",
+    "last_seen": "2026-10-28T14:33:34.081Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 6,
+    "cooldown_until": "2026-11-11T14:33:34.080Z"
+  },
+  "vikashsparxit/the-talent-app": {
+    "first_seen": "2026-10-28T14:33:34.727Z",
+    "last_seen": "2026-10-28T14:33:34.727Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 3,
+    "cooldown_until": "2026-11-11T14:33:34.727Z"
+  },
+  "tx-joshg/open-i9": {
+    "first_seen": "2026-10-28T14:33:35.399Z",
+    "last_seen": "2026-10-28T14:33:35.399Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 3,
+    "cooldown_until": "2026-11-11T14:33:35.399Z"
+  },
+  "nahianahmed3832/griipbuddy-employee-management": {
+    "first_seen": "2026-10-28T14:33:36.049Z",
+    "last_seen": "2026-10-28T14:33:36.049Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 1,
+    "cooldown_until": "2026-11-11T14:33:36.049Z"
+  },
+  "sarmakska/staff-portal": {
+    "first_seen": "2026-10-28T14:33:36.693Z",
+    "last_seen": "2026-10-28T14:33:36.693Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 1,
+    "cooldown_until": "2026-11-11T14:33:36.692Z"
+  },
+  "barisshn35/hr360": {
+    "first_seen": "2026-10-28T14:33:37.395Z",
+    "last_seen": "2026-10-28T14:33:37.395Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 1,
+    "cooldown_until": "2026-11-11T14:33:37.395Z"
+  },
+  "openjornada/openjornada-api": {
+    "first_seen": "2026-10-28T14:33:38.068Z",
+    "last_seen": "2026-10-28T14:33:38.068Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 1,
+    "cooldown_until": "2026-11-11T14:33:38.068Z"
+  },
+  "devag7/jantahr": {
+    "first_seen": "2026-10-28T14:33:38.683Z",
+    "last_seen": "2026-10-28T14:33:38.683Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 1,
+    "cooldown_until": "2026-11-11T14:33:38.683Z"
+  },
+  "gustavohuds/ttalk_bot_manager": {
+    "first_seen": "2026-10-28T14:33:39.362Z",
+    "last_seen": "2026-10-28T14:33:39.362Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 1,
+    "cooldown_until": "2026-11-11T14:33:39.362Z"
+  },
+  "caputodavide93/payroll-mail-service": {
+    "first_seen": "2026-10-28T14:33:40.009Z",
+    "last_seen": "2026-10-28T14:33:40.009Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 0,
+    "cooldown_until": "2026-11-11T14:33:40.009Z"
+  },
+  "takealook97/offon": {
+    "first_seen": "2026-10-28T14:33:40.676Z",
+    "last_seen": "2026-10-28T14:33:40.676Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 0,
+    "cooldown_until": "2026-11-11T14:33:40.676Z"
+  },
+  "vugarfamiloglu/gradetrack-pro": {
+    "first_seen": "2026-10-28T14:33:41.373Z",
+    "last_seen": "2026-10-28T14:33:41.373Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 0,
+    "cooldown_until": "2026-11-11T14:33:41.373Z"
+  },
+  "pranavgawasproject/nexus-suite": {
+    "first_seen": "2026-10-28T14:33:42.020Z",
+    "last_seen": "2026-10-28T14:33:42.020Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 0,
+    "cooldown_until": "2026-11-11T14:33:42.020Z"
+  },
+  "attri-inc/openhr": {
+    "first_seen": "2026-10-28T14:33:42.777Z",
+    "last_seen": "2026-10-28T14:33:42.777Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 0,
+    "cooldown_until": "2026-11-11T14:33:42.777Z"
+  },
+  "steffenmai-maidigital/crewgate": {
+    "first_seen": "2026-10-28T14:33:43.398Z",
+    "last_seen": "2026-10-28T14:33:43.398Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 0,
+    "cooldown_until": "2026-11-11T14:33:43.398Z"
+  },
+  "msnetrom/openlawai": {
+    "first_seen": "2026-10-28T14:33:44.103Z",
+    "last_seen": "2026-10-28T14:33:44.103Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 8,
+    "cooldown_until": "2026-11-11T14:33:44.103Z"
+  },
+  "deedbox-maintainers/deedbox-app": {
+    "first_seen": "2026-10-28T14:33:44.720Z",
+    "last_seen": "2026-10-28T14:33:44.720Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 1,
+    "cooldown_until": "2026-11-11T14:33:44.720Z"
+  },
+  "lexsheet/legal-billing-software": {
+    "first_seen": "2026-10-28T14:33:45.354Z",
+    "last_seen": "2026-10-28T14:33:45.354Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 0,
+    "cooldown_until": "2026-11-11T14:33:45.354Z"
+  },
+  "chengchenno1/evowiki-releases": {
+    "first_seen": "2026-10-28T14:33:45.996Z",
+    "last_seen": "2026-10-28T14:33:45.996Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 0,
+    "cooldown_until": "2026-11-11T14:33:45.996Z"
+  },
+  "lolly-tools/lolly": {
+    "first_seen": "2026-10-28T14:33:46.706Z",
+    "last_seen": "2026-10-28T14:33:46.706Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 13,
+    "cooldown_until": "2026-11-11T14:33:46.706Z"
+  },
+  "projectstorm/tornado": {
+    "first_seen": "2026-10-28T14:33:47.391Z",
+    "last_seen": "2026-10-28T14:33:47.391Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 11,
+    "cooldown_until": "2026-11-11T14:33:47.391Z"
+  },
+  "ibrahembuilds/velobrandstudio-": {
+    "first_seen": "2026-10-28T14:33:48.127Z",
+    "last_seen": "2026-10-28T14:33:48.127Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 3,
+    "cooldown_until": "2026-11-11T14:33:48.127Z"
+  },
+  "bricke/pika": {
+    "first_seen": "2026-10-28T14:33:48.780Z",
+    "last_seen": "2026-10-28T14:33:48.780Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "low_stars",
+    "stars": 0,
+    "cooldown_until": "2026-11-11T14:33:48.780Z"
+  },
+  "anhao/ai-pose-gallery-zh": {
+    "first_seen": "2026-10-28T14:35:38.067Z",
+    "last_seen": "2026-10-28T14:35:38.067Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:35:38.067Z"
+  },
+  "motionsites-ai/claude-skill": {
+    "first_seen": "2026-10-28T14:35:40.758Z",
+    "last_seen": "2026-10-28T14:35:40.758Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:35:40.758Z"
+  },
+  "kargulstudio/calender-app-design": {
+    "first_seen": "2026-10-28T14:35:42.668Z",
+    "last_seen": "2026-10-28T14:35:42.668Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:35:42.668Z"
+  },
+  "blakeandersonw/ai-app-playbook": {
+    "first_seen": "2026-10-28T14:35:51.250Z",
+    "last_seen": "2026-10-28T14:35:51.250Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:35:51.250Z"
+  },
+  "deepopen-com/deepopen-3d-webs": {
+    "first_seen": "2026-10-28T14:36:03.019Z",
+    "last_seen": "2026-10-28T14:36:03.019Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "neural_purge",
+    "verdict": "VERDICT: 3 PURGED  \nREASON: No license declared (License: null) – violates the Sovereign Redline, indicating proprietary or unlicensed code. Without a compliant license the project is a legal liability and cannot be admitted to the Forge, regardless of Docker support or star count.",
+    "cooldown_until": "2026-11-27T14:36:03.019Z"
+  },
+  "channelcooperstart/capri-ai": {
+    "first_seen": "2026-10-28T14:36:04.349Z",
+    "last_seen": "2026-10-28T14:36:04.349Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:04.349Z"
+  },
+  "andriu-kun/-wildrig-multi": {
+    "first_seen": "2026-10-28T14:36:06.306Z",
+    "last_seen": "2026-10-28T14:36:06.306Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:06.306Z"
+  },
+  "konlu/story-studio": {
+    "first_seen": "2026-10-28T14:36:07.660Z",
+    "last_seen": "2026-10-28T14:36:07.660Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:07.660Z"
+  },
+  "smithjohn78390/tongjiang-lab": {
+    "first_seen": "2026-10-28T14:36:08.909Z",
+    "last_seen": "2026-10-28T14:36:08.909Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:08.909Z"
+  },
+  "vaishantsah/watson-ai-osint-all-in-one": {
+    "first_seen": "2026-10-28T14:36:10.507Z",
+    "last_seen": "2026-10-28T14:36:10.507Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:10.507Z"
+  },
+  "piermark/omarchytv": {
+    "first_seen": "2026-10-28T14:36:12.111Z",
+    "last_seen": "2026-10-28T14:36:12.111Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:12.111Z"
+  },
+  "nyxfoundation/nyxis": {
+    "first_seen": "2026-10-28T14:36:13.507Z",
+    "last_seen": "2026-10-28T14:36:13.507Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:13.507Z"
+  },
+  "fractal-compute-orchestrations/.github": {
+    "first_seen": "2026-10-28T14:36:14.803Z",
+    "last_seen": "2026-10-28T14:36:14.803Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:14.803Z"
+  },
+  "patch-gg/anymove": {
+    "first_seen": "2026-10-28T14:36:16.334Z",
+    "last_seen": "2026-10-28T14:36:16.334Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:16.334Z"
+  },
+  "free-cracks/adobe-acrobat-pro": {
+    "first_seen": "2026-10-28T14:36:17.745Z",
+    "last_seen": "2026-10-28T14:36:17.745Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:17.745Z"
+  },
+  "miao-org/awesome-supermimic": {
+    "first_seen": "2026-10-28T14:36:18.415Z",
+    "last_seen": "2026-10-28T14:36:18.415Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_license",
+    "license": "CC0-1.0",
+    "cooldown_until": "2026-11-27T14:36:18.414Z"
+  },
+  "pro-tools-workspace/canva-pro": {
+    "first_seen": "2026-10-28T14:36:19.741Z",
+    "last_seen": "2026-10-28T14:36:19.741Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:19.741Z"
+  },
+  "sybil-solutions/all-historical-evidence-of-jesus-christ": {
+    "first_seen": "2026-10-28T14:36:21.051Z",
+    "last_seen": "2026-10-28T14:36:21.051Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:21.051Z"
+  },
+  "junwan666/astrbot-for-android": {
+    "first_seen": "2026-10-28T14:36:22.471Z",
+    "last_seen": "2026-10-28T14:36:22.471Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:22.471Z"
+  },
+  "tunnelclabungalow/rust-recoil-pro": {
+    "first_seen": "2026-10-28T14:36:23.821Z",
+    "last_seen": "2026-10-28T14:36:23.821Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:23.821Z"
+  },
+  "notrexed/skyboundtotk": {
+    "first_seen": "2026-10-28T14:36:25.108Z",
+    "last_seen": "2026-10-28T14:36:25.108Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:25.108Z"
+  },
+  "toyxyz/toyxyz_rgbmocap": {
+    "first_seen": "2026-10-28T14:36:26.650Z",
+    "last_seen": "2026-10-28T14:36:26.650Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:26.650Z"
+  },
+  "arcade-tools/roblox-script": {
+    "first_seen": "2026-10-28T14:36:28.116Z",
+    "last_seen": "2026-10-28T14:36:28.116Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:28.116Z"
+  },
+  "shagg88/cogbox": {
+    "first_seen": "2026-10-28T14:36:29.363Z",
+    "last_seen": "2026-10-28T14:36:29.363Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:29.363Z"
+  },
+  "ngxson/esp32-usb-to-airprint": {
+    "first_seen": "2026-10-28T14:36:30.871Z",
+    "last_seen": "2026-10-28T14:36:30.871Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:30.871Z"
+  },
+  "athcagithub/postiz-leaked": {
+    "first_seen": "2026-10-28T14:36:48.672Z",
+    "last_seen": "2026-10-28T14:36:48.672Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "neural_purge",
+    "verdict": "VERDICT: 3 PURGED  \nREASON: AGPL‑3.0 license is permissible, but the leaked code shows no maintained security patches, likely runs as root, imposes high operational overhead, and lacks evidence of scalable, hardened architecture—making it a liability for the Sovereign Forge.",
+    "cooldown_until": "2026-11-27T14:36:48.672Z"
+  },
+  "switchfw-tools/switch2-bootstrapper": {
+    "first_seen": "2026-10-28T14:36:50.247Z",
+    "last_seen": "2026-10-28T14:36:50.247Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:50.247Z"
+  },
+  "rudderlabs/devbox": {
+    "first_seen": "2026-10-28T14:36:51.781Z",
+    "last_seen": "2026-10-28T14:36:51.781Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T14:36:51.781Z"
+  },
+  "minthcm/minthcm": {
+    "first_seen": "2026-10-28T14:37:38.526Z",
+    "monologues": [
+      {
+        "agent": "hephaestus",
+        "text": "Description logic: Identified core function (HCM) and value (free AI-enabled tool) and crafted concise description meeting word count.",
+        "timestamp": "2026-10-28T14:37:38.526Z"
+      },
+      {
+        "agent": "hephaestus",
+        "text": "Category selection: MintHCM is a Human Capital Management system focused on employee recruitment, development, and retention, which directly aligns with the HR domain. While it includes AI capabilities, its primary purpose is HR management, making the HR category the most precise fit.",
+        "timestamp": "2026-10-28T14:37:47.170Z"
+      },
+      {
+        "agent": "sentinel",
+        "text": "Final verdict reasoning: Stars suggest activity, description provides clear utility, yet Docker support absent from docs and maintenance signals uncertain, preventing full approval.",
+        "timestamp": "2026-10-28T14:38:33.512Z"
+      }
+    ]
+  },
+  "urlaubsverwaltung/urlaubsverwaltung": {
+    "first_seen": "2026-10-28T14:38:50.435Z",
+    "monologues": [
+      {
+        "agent": "hephaestus",
+        "text": "Description logic: Forged a precise, compliance‑driven tool description reflecting its core functionality and strategic value.",
+        "timestamp": "2026-10-28T14:38:50.435Z"
+      },
+      {
+        "agent": "hephaestus",
+        "text": "Category selection: The tool manages employee leave, approvals, and overtime, directly supporting human resources processes and compliance, making HR the appropriate category.",
+        "timestamp": "2026-10-28T14:38:57.462Z"
+      },
+      {
+        "agent": "sentinel",
+        "text": "Final verdict reasoning: The tool urlaubsverwaltung provides DSGVO‑compliant leave management, aligning with HR processes and compliance needs, and has 302 stars indicating community activity. Its description confirms clear utility for HR. However, Docker support is not mentioned, so verification is required before full approval.",
+        "timestamp": "2026-10-28T14:39:54.374Z"
+      }
+    ]
+  },
+  "urlaubsverwaltung/zeiterfassung": {
+    "first_seen": "2026-10-28T14:40:07.895Z",
+    "monologues": [
+      {
+        "agent": "hephaestus",
+        "text": "Description logic: Analyzed README, identified core functionalities and compliance value, crafted concise description meeting word count.",
+        "timestamp": "2026-10-28T14:40:07.895Z"
+      },
+      {
+        "agent": "hephaestus",
+        "text": "Category selection: Zeiterfassung is a time‑tracking and attendance system that handles clock‑in/out, hour visualizations and CSV payroll reports, directly supporting HR processes such as employee time management and payroll compliance.",
+        "timestamp": "2026-10-28T14:40:30.028Z"
+      },
+      {
+        "agent": "sentinel",
+        "text": "Final verdict reasoning: Hephaestus identified core functionalities and compliance value; stars indicate community activity, suggesting active maintenance, yet Docker support not documented, so provisional assessment.",
+        "timestamp": "2026-10-28T14:41:29.797Z"
+      }
+    ]
+  },
+  "quantumnous/new-api": {
+    "first_seen": "2026-10-28T14:41:46.570Z",
+    "monologues": [
+      {
+        "agent": "hephaestus",
+        "text": "Description logic: Extracted core function and value proposition, verified word count, and crafted concise professional phrasing.",
+        "timestamp": "2026-10-28T14:41:46.570Z"
+      },
+      {
+        "agent": "hephaestus",
+        "text": "Category selection: The tool is described as an AI gateway that unifies models, applications, and agents, providing secure, scalable access and enabling developers to integrate and orchestrate AI services, which directly aligns with the API Development category.",
+        "timestamp": "2026-10-28T14:41:59.458Z"
+      },
+      {
+        "agent": "sentinel",
+        "text": "Final verdict reasoning: 50k stars indicate active maintenance; Docker support implied; clear utility stated.",
+        "timestamp": "2026-10-28T14:44:23.443Z"
+      },
+      {
+        "agent": "calliope",
+        "text": "Muse polish: Polished the description to embody a premium, futuristic 'Sovereign Tech' voice, highlighted elite performance and security features, and framed cons as constructive infrastructure considerations, aligning with the council's emphasis on clear utility and active maintenance.",
+        "timestamp": "2026-10-28T15:18:22.291Z"
+      }
+    ]
+  },
+  "hkuds/nanobot": {
+    "first_seen": "2026-10-28T14:44:45.723Z",
+    "monologues": [
+      {
+        "agent": "hephaestus",
+        "text": "Description logic: Crafted to forge robust, sovereign AI infrastructure as per Hephaestus's directive.",
+        "timestamp": "2026-10-28T14:44:45.723Z"
+      },
+      {
+        "agent": "hephaestus",
+        "text": "Category selection: Nanobot is an open-source framework that enables developers to create and deploy autonomous AI agents, providing tooling for agent orchestration and model integration, which aligns with the AI Tools category.",
+        "timestamp": "2026-10-28T14:44:53.359Z"
+      },
+      {
+        "agent": "sentinel",
+        "text": "Final verdict reasoning: GitHub shows recent commits and issues, indicating active maintenance; documentation includes Docker usage; description clearly defines agent deployment utility.",
+        "timestamp": "2026-10-28T14:45:39.811Z"
+      }
+    ]
+  },
+  "agentscope-ai/qwenpaw": {
+    "first_seen": "2026-10-28T14:47:38.942Z",
+    "monologues": [
+      {
+        "agent": "hephaestus",
+        "text": "Description logic: Identified tool purpose from context, verified word count meets 25-40 requirement, crafted concise professional description.",
+        "timestamp": "2026-10-28T14:47:38.942Z"
+      },
+      {
+        "agent": "hephaestus",
+        "text": "Category selection: Identified QwenPaw as a Python library for building AI agents, matching AI Tools category due to its focus on AI model integration and automation capabilities.",
+        "timestamp": "2026-10-28T14:47:54.816Z"
+      },
+      {
+        "agent": "sentinel",
+        "text": "Final verdict reasoning: Verified by council: active maintenance, Docker support, clear utility.",
+        "timestamp": "2026-10-28T14:49:52.430Z"
+      }
+    ]
+  },
+  "vxcontrol/pentagi": {
+    "first_seen": "2026-10-28T14:50:12.418Z",
+    "monologues": [
+      {
+        "agent": "hephaestus",
+        "text": "Description logic: I forge PentAGI as a meticulously crafted, autonomous infrastructure that converts raw security signals into sovereign defensive capabilities.",
+        "timestamp": "2026-10-28T14:50:12.418Z"
+      },
+      {
+        "agent": "hephaestus",
+        "text": "Category selection: PentAGI is an autonomous infrastructure that transforms raw security signals into sovereign defensive capabilities by autonomously discovering and exploiting vulnerabilities, aligning precisely with the Security category.",
+        "timestamp": "2026-10-28T14:50:19.802Z"
+      },
+      {
+        "agent": "sentinel",
+        "text": "Final verdict reasoning: PentAGI shows high popularity indicating active maintenance and clear penetration testing utility; Docker support not evident from description, requiring verification before full approval.",
+        "timestamp": "2026-10-28T14:51:12.623Z"
+      }
+    ]
+  },
+  "hoppscotch/hoppscotch": {
+    "first_seen": "2026-10-28T15:15:57.708Z",
+    "last_seen": "2026-10-28T15:17:18.212Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [
+      {
+        "agent": "aegis",
+        "text": "🛡️ [GAP] Hoppscotch: Infrastructure deficit detected. Requesting forging operation.",
+        "timestamp": "2026-10-28T15:15:57.708Z"
+      }
+    ],
+    "status": "healed",
+    "healed_by": "aegis",
+    "healed_at": "2026-10-28T15:17:18.212Z"
+  },
+  "ente-io/ente": {
+    "first_seen": "2026-10-28T15:20:45.164Z",
+    "last_seen": "2026-10-28T15:20:45.164Z",
+    "times_seen": 1,
+    "sources": [],
+    "monologues": [],
+    "status": "rejected",
+    "reason": "no_docker",
+    "cooldown_until": "2026-11-04T15:20:45.146Z"
+  },
+  "zeiterfassung/zeiterfassung": {
+    "first_seen": "2026-10-28T15:21:03.312Z",
+    "last_seen": "2026-10-28T15:21:03.312Z",
+    "times_seen": 1,
+    "sources": [
+      "github"
+    ],
+    "monologues": [],
+    "status": "api_failed"
   }
 }

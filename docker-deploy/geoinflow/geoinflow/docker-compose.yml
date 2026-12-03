@@ -1,0 +1,42 @@
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 🚀 BUILT & MAINTAINED BY THE ALTSTACK
+# 🌍 https://thealtstack.com
+# 💡 Open-source deployment templates for modern self-hosting.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+version: '3.8'
+
+services:
+  geoinflow:
+    image: geoinflow/geoinflow:1.2.0
+    container_name: geoinflow
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=geoinflow
+      - DB_PASSWORD=geoinflow_pass
+      - DB_NAME=geoinflow
+      - TZ=UTC
+    volumes:
+      - geoinflow-data:/app/data
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=geoinflow
+      - POSTGRES_PASSWORD=geoinflow_pass
+      - POSTGRES_DB=geoinflow
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  geoinflow-data:
+  postgres-data:

@@ -1,0 +1,26 @@
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 🚀 BUILT & MAINTAINED BY THE ALTSTACK
+# 🌍 https://thealtstack.com
+# 💡 Open-source deployment templates for modern self-hosting.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+version: '3.8'
+
+services:
+  zeiterfassung:
+    image: urlaubsverwaltung/zeiterfassung
+    container_name: zeiterfassung
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - [object Object]
+
+  environment:
+    image: undefined
+    container_name: environment
+    restart: unless-stopped
+
+volumes:
+  zeiterfassung-data:

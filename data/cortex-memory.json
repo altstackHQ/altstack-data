@@ -3,61 +3,6 @@
   "createdAt": "2026-04-18T17:13:10.082Z",
   "episodes": [
     {
-      "id": "ep_1787077821523_swj7m",
-      "timestamp": "2026-08-18T18:30:21.523Z",
-      "agent": "SENTINEL",
-      "type": "thought",
-      "task": "\nYou are planning today's patrol. Based on the current state, decide which operations to run and in what order.\n\nCURRENT STATE:\n- Directory: 145 tools, 32 categories\n- Health score: 67/100\n- Docker coverage: 94/145\n- Tools under observation: 27\n\nPRIORITIES:\n- [HIGH] HR has only 2 tools. Discovery should target this category.\n- [HIGH] E-commerce has only 2 tools. Discovery should target this category.\n- [HIGH] Legal has only 2 tools. Discovery should target this category.\n- [HIGH] Financial has only 2 tools. Discovery should target this category.\n- [HIGH] Creative has only 2 tools. Discovery should target this category.\n\nSOURCE PERFORMANCE:\n- github: 16% qualified rate (404 runs)\n- hackernews: 3% qualified rate (402 runs)\n- reddit: 3% qualified rate (2 runs)\n- producthunt: 0% qualified rate (67 runs)\n- dockerhub: 0% qualified rate (91 runs)\n\nRECENT ACTIVITY:\n- [SENTINEL] patrol_summary: completed\n- [SENTINEL] thought: No response\n- [SENTINEL] patrol_summary: completed\n- [SENTINEL] thought: No response\n- [SENTINEL] patrol_summary: completed\n\nAVAILABLE OPERATIONS:\n- discover: Scan sources for new tools (cost: medium)\n- filter: Judge discovered candidates (cost: medium)\n- forge: Build tool profiles and Docker configs (cost: high)\n- update: Refresh metadata on existing tools (cost: medium)\n- heal: Fix broken links and stale data (cost: low)\n- backfill_docker: Add Docker configs to uncovered tools (cost: high)\n- content: Generate blog content (cost: high)\n- polish: Polish and refine content (cost: medium)\n\nRULES:\n- Always include 'heal' (low cost, keeps data clean)\n- Include 'discover → filter → forge' chain only if you decide new tools are needed\n- Include 'update' at least every other patrol\n- Include 'content' only if there are interesting tools to write about\n- Order operations by priority\n\nWhen formulating your 'details' JSON object, ensure it includes:\n{\n  \"operations\": [\"operation_name\", ...],\n  \"skipReason\": \"If skipping discovery, explain why\"\n}\n\nSATURATION GATE:\nIf any category has >50 tools, it is saturated. You must instruct Orion to exclude it by setting \"excludeCategories\" in details, or skip discovery entirely if your focus is full.\n- No categories saturated.\n",
-      "subject": "patrol_planning",
-      "decision": "No response",
-      "reasoning": "LLM returned null",
-      "confidence": 0
-    },
-    {
-      "id": "ep_1787077949097_qd9c4",
-      "timestamp": "2026-08-18T18:32:29.097Z",
-      "agent": "SENTINEL",
-      "type": "patrol_summary",
-      "discovered": 69,
-      "qualified": 8,
-      "forged": 0,
-      "failures": 0,
-      "lessonsExtracted": 0
-    },
-    {
-      "id": "ep_1787100997296_1h7tl",
-      "timestamp": "2026-08-19T00:56:37.296Z",
-      "agent": "SENTINEL",
-      "type": "thought",
-      "task": "\nYou are planning today's patrol. Based on the current state, decide which operations to run and in what order.\n\nCURRENT STATE:\n- Directory: 145 tools, 32 categories\n- Health score: 67/100\n- Docker coverage: 94/145\n- Tools under observation: 27\n\nPRIORITIES:\n- [HIGH] HR has only 2 tools. Discovery should target this category.\n- [HIGH] E-commerce has only 2 tools. Discovery should target this category.\n- [HIGH] Legal has only 2 tools. Discovery should target this category.\n- [HIGH] Financial has only 2 tools. Discovery should target this category.\n- [HIGH] Creative has only 2 tools. Discovery should target this category.\n\nSOURCE PERFORMANCE:\n- github: 16% qualified rate (405 runs)\n- hackernews: 3% qualified rate (403 runs)\n- reddit: 3% qualified rate (2 runs)\n- producthunt: 0% qualified rate (67 runs)\n- dockerhub: 0% qualified rate (91 runs)\n\nRECENT ACTIVITY:\n- [SENTINEL] patrol_summary: completed\n- [SENTINEL] thought: No response\n- [SENTINEL] patrol_summary: completed\n- [SENTINEL] thought: No response\n- [SENTINEL] patrol_summary: completed\n\nAVAILABLE OPERATIONS:\n- discover: Scan sources for new tools (cost: medium)\n- filter: Judge discovered candidates (cost: medium)\n- forge: Build tool profiles and Docker configs (cost: high)\n- update: Refresh metadata on existing tools (cost: medium)\n- heal: Fix broken links and stale data (cost: low)\n- backfill_docker: Add Docker configs to uncovered tools (cost: high)\n- content: Generate blog content (cost: high)\n- polish: Polish and refine content (cost: medium)\n\nRULES:\n- Always include 'heal' (low cost, keeps data clean)\n- Include 'discover → filter → forge' chain only if you decide new tools are needed\n- Include 'update' at least every other patrol\n- Include 'content' only if there are interesting tools to write about\n- Order operations by priority\n\nWhen formulating your 'details' JSON object, ensure it includes:\n{\n  \"operations\": [\"operation_name\", ...],\n  \"skipReason\": \"If skipping discovery, explain why\"\n}\n\nSATURATION GATE:\nIf any category has >50 tools, it is saturated. You must instruct Orion to exclude it by setting \"excludeCategories\" in details, or skip discovery entirely if your focus is full.\n- No categories saturated.\n",
-      "subject": "patrol_planning",
-      "decision": "No response",
-      "reasoning": "LLM returned null",
-      "confidence": 0
-    },
-    {
-      "id": "ep_1787101112806_qi9oo",
-      "timestamp": "2026-08-19T00:58:32.806Z",
-      "agent": "SENTINEL",
-      "type": "patrol_summary",
-      "discovered": 69,
-      "qualified": 7,
-      "forged": 0,
-      "failures": 0,
-      "lessonsExtracted": 0
-    },
-    {
-      "id": "ep_1787121334068_fc5pg",
-      "timestamp": "2026-08-19T06:35:34.068Z",
-      "agent": "SENTINEL",
-      "type": "thought",
-      "task": "\nYou are planning today's patrol. Based on the current state, decide which operations to run and in what order.\n\nCURRENT STATE:\n- Directory: 145 tools, 32 categories\n- Health score: 67/100\n- Docker coverage: 94/145\n- Tools under observation: 27\n\nPRIORITIES:\n- [HIGH] HR has only 2 tools. Discovery should target this category.\n- [HIGH] E-commerce has only 2 tools. Discovery should target this category.\n- [HIGH] Legal has only 2 tools. Discovery should target this category.\n- [HIGH] Financial has only 2 tools. Discovery should target this category.\n- [HIGH] Creative has only 2 tools. Discovery should target this category.\n\nSOURCE PERFORMANCE:\n- github: 16% qualified rate (406 runs)\n- hackernews: 3% qualified rate (404 runs)\n- reddit: 3% qualified rate (2 runs)\n- producthunt: 0% qualified rate (67 runs)\n- dockerhub: 0% qualified rate (91 runs)\n\nRECENT ACTIVITY:\n- [SENTINEL] patrol_summary: completed\n- [SENTINEL] thought: No response\n- [SENTINEL] patrol_summary: completed\n- [SENTINEL] thought: No response\n- [SENTINEL] patrol_summary: completed\n\nAVAILABLE OPERATIONS:\n- discover: Scan sources for new tools (cost: medium)\n- filter: Judge discovered candidates (cost: medium)\n- forge: Build tool profiles and Docker configs (cost: high)\n- update: Refresh metadata on existing tools (cost: medium)\n- heal: Fix broken links and stale data (cost: low)\n- backfill_docker: Add Docker configs to uncovered tools (cost: high)\n- content: Generate blog content (cost: high)\n- polish: Polish and refine content (cost: medium)\n\nRULES:\n- Always include 'heal' (low cost, keeps data clean)\n- Include 'discover → filter → forge' chain only if you decide new tools are needed\n- Include 'update' at least every other patrol\n- Include 'content' only if there are interesting tools to write about\n- Order operations by priority\n\nWhen formulating your 'details' JSON object, ensure it includes:\n{\n  \"operations\": [\"operation_name\", ...],\n  \"skipReason\": \"If skipping discovery, explain why\"\n}\n\nSATURATION GATE:\nIf any category has >50 tools, it is saturated. You must instruct Orion to exclude it by setting \"excludeCategories\" in details, or skip discovery entirely if your focus is full.\n- No categories saturated.\n",
-      "subject": "patrol_planning",
-      "decision": "No response",
-      "reasoning": "LLM returned null",
-      "confidence": 0
-    },
-    {
       "id": "ep_1787121790089_n870g",
       "timestamp": "2026-08-19T06:43:10.089Z",
       "agent": "SENTINEL",
@@ -5229,44 +5174,110 @@
       "forged": 0,
       "failures": 0,
       "lessonsExtracted": 0
+    },
+    {
+      "id": "ep_1793007455942_77mwd",
+      "timestamp": "2026-10-26T09:37:35.942Z",
+      "agent": "SENTINEL",
+      "type": "thought",
+      "task": "\nYou are planning today's patrol. Based on the current state, decide which operations to run and in what order.\n\nCURRENT STATE:\n- Directory: 162 tools, 33 categories\n- Health score: 67/100\n- Docker coverage: 94/162\n- Tools under observation: 27\n\nPRIORITIES:\n- [HIGH] HR has only 2 tools. Discovery should target this category.\n- [HIGH] Legal has only 2 tools. Discovery should target this category.\n- [HIGH] Creative has only 2 tools. Discovery should target this category.\n- [HIGH] AI Video Generation has only 2 tools. Discovery should target this category.\n- [HIGH] AI Tools has only 2 tools. Discovery should target this category.\n\nSOURCE PERFORMANCE:\n- github: 18% qualified rate (608 runs)\n- reddit: 3% qualified rate (2 runs)\n- hackernews: 3% qualified rate (605 runs)\n- producthunt: 0% qualified rate (67 runs)\n- dockerhub: 0% qualified rate (91 runs)\n\nRECENT ACTIVITY:\n- [SENTINEL] patrol_summary: completed\n- [SENTINEL] thought: No response\n- [SENTINEL] patrol_summary: completed\n- [SENTINEL] thought: No response\n- [SENTINEL] patrol_summary: completed\n\nAVAILABLE OPERATIONS:\n- discover: Scan sources for new tools (cost: medium)\n- filter: Judge discovered candidates (cost: medium)\n- forge: Build tool profiles and Docker configs (cost: high)\n- update: Refresh metadata on existing tools (cost: medium)\n- heal: Fix broken links and stale data (cost: low)\n- backfill_docker: Add Docker configs to uncovered tools (cost: high)\n- content: Generate blog content (cost: high)\n- polish: Polish and refine content (cost: medium)\n\nRULES:\n- Always include 'heal' (low cost, keeps data clean)\n- Include 'discover → filter → forge' chain only if you decide new tools are needed\n- Include 'update' at least every other patrol\n- Include 'content' only if there are interesting tools to write about\n- Order operations by priority\n\nWhen formulating your 'details' JSON object, ensure it includes:\n{\n  \"operations\": [\"operation_name\", ...],\n  \"skipReason\": \"If skipping discovery, explain why\"\n}\n\nSATURATION GATE:\nIf any category has >50 tools, it is saturated. You must instruct Orion to exclude it by setting \"excludeCategories\" in details, or skip discovery entirely if your focus is full.\n- No categories saturated.\n",
+      "subject": "patrol_planning",
+      "decision": "No response",
+      "reasoning": "LLM returned null",
+      "confidence": 0
+    },
+    {
+      "id": "ep_1793200638265_4wygn",
+      "timestamp": "2026-10-28T15:17:18.265Z",
+      "agent": "AEGIS",
+      "type": "healing_sweep",
+      "scanned": 164,
+      "healed": 1,
+      "healRequests": 30
+    },
+    {
+      "id": "ep_1793200662284_6zo4f",
+      "timestamp": "2026-10-28T15:17:42.284Z",
+      "agent": "ZEUS",
+      "type": "thought",
+      "task": "\nYou are Zeus, the All-Father of the Sentinel Council.\n\nSurvey your domain and issue a brief strategic directive (2-3 sentences max) for the next patrol cycle.\n\nCurrent state:\n- Directory: 164 tools, health: undefined/100\n- Gaps: Backend as a Service, CRM, Project Management, ERP, CAD, Support, HR, E-commerce, Legal, Financial, Creative, AI Image Generation, AI Video Generation, AI Runners, AI Interfaces, AI Tools, API Development, Email, Photos, Construction\n- Saturated: None\n- Docker coverage: 96/164\n\nAll agents performing within tolerances.\nWeak sources: hackernews, producthunt, dockerhub\n\nBe specific. Name agents and actions. Your directive will be read by the Sentinel planner.\n",
+      "subject": "strategic_directive",
+      "decision": "Deploy Sentinel-01 to audit Backend as a Service and CRM tooling gaps and assign Sentinel-02 to prototype Project Management and ERP solutions.",
+      "reasoning": "These categories are critical high‑impact gaps with no saturated tools, and addressing them will expand integration capacity and client onboarding. Immediate action will prevent further operational stagnation.",
+      "confidence": 0.92
+    },
+    {
+      "id": "ep_1793200662293_38tx5",
+      "timestamp": "2026-10-28T15:17:42.293Z",
+      "agent": "ZEUS",
+      "type": "strategic_directive",
+      "decision": "Deploy Sentinel-01 to audit Backend as a Service and CRM tooling gaps and assign Sentinel-02 to prototype Project Management and ERP solutions.",
+      "reasoning": "These categories are critical high‑impact gaps with no saturated tools, and addressing them will expand integration capacity and client onboarding. Immediate action will prevent further operational stagnation."
+    },
+    {
+      "id": "ep_1793200956349_aw4pz",
+      "timestamp": "2026-10-28T15:22:36.347Z",
+      "agent": "MNEMOSYNE",
+      "type": "verification_test",
+      "decision": "Verified memory recall, cooldown checks, and world model snapshots."
     }
   ],
-  "strategies": {},
+  "strategies": {
+    "orion.source_deprioritize": {
+      "current": "dockerhub",
+      "history": [
+        {
+          "value": "hackernews",
+          "reasoning": "Zeus directive: hackernews yields < 3% qualified tools consistently.",
+          "recordedAt": "2026-10-28T15:17:27.832Z"
+        },
+        {
+          "value": "producthunt",
+          "reasoning": "Zeus directive: producthunt yields < 3% qualified tools consistently.",
+          "recordedAt": "2026-10-28T15:17:27.844Z"
+        }
+      ],
+      "createdAt": "2026-10-28T15:17:27.832Z",
+      "reasoning": "Zeus directive: dockerhub yields < 3% qualified tools consistently.",
+      "updatedAt": "2026-10-28T15:17:27.852Z"
+    }
+  },
   "worldModel": {
-    "totalTools": 146,
+    "totalTools": 164,
     "byCategory": {
       "Backend as a Service": 4,
       "CRM": 4,
       "Communication": 5,
-      "Project Management": 3,
+      "Project Management": 4,
       "Design": 5,
       "Productivity": 16,
-      "Analytics": 8,
+      "Analytics": 9,
       "Security": 9,
-      "DevOps": 9,
+      "DevOps": 12,
       "ERP": 3,
       "CAD": 3,
       "Automation": 5,
       "Cloud Infrastructure": 5,
       "Support": 4,
       "HR": 2,
-      "E-commerce": 2,
+      "E-commerce": 3,
       "Legal": 2,
-      "Marketing": 9,
-      "Monitoring": 6,
-      "Financial": 2,
+      "Marketing": 11,
+      "Monitoring": 8,
+      "Financial": 3,
       "Creative": 2,
       "AI Models": 9,
       "AI Image Generation": 3,
       "AI Video Generation": 2,
-      "AI Coding": 3,
+      "AI Coding": 5,
       "AI Runners": 4,
-      "AI Interfaces": 2,
+      "AI Interfaces": 3,
       "AI Tools": 2,
-      "API Development": 2,
+      "API Development": 3,
       "Email": 2,
       "Uncategorized": 8,
-      "Photos": 1
+      "Photos": 2,
+      "Construction": 2
     },
     "gaps": [
       "Backend as a Service",
@@ -5282,176 +5293,20 @@
       "Creative",
       "AI Image Generation",
       "AI Video Generation",
-      "AI Coding",
       "AI Runners",
       "AI Interfaces",
       "AI Tools",
       "API Development",
       "Email",
-      "Photos"
+      "Photos",
+      "Construction"
     ],
     "saturated": [],
-    "avgStars": 19421,
-    "toolsWithDocker": 94,
-    "toolsApproved": 71,
-    "toolsObservation": 27,
-    "lastUpdated": "2026-10-12T03:59:08.672Z",
-    "recentAdditions": [],
-    "healthScore": 67,
-    "priorities": [
-      {
-        "type": "fill_gap",
-        "category": "HR",
-        "count": 2,
-        "urgency": "high",
-        "description": "HR has only 2 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "E-commerce",
-        "count": 2,
-        "urgency": "high",
-        "description": "E-commerce has only 2 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "Legal",
-        "count": 2,
-        "urgency": "high",
-        "description": "Legal has only 2 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "Financial",
-        "count": 2,
-        "urgency": "high",
-        "description": "Financial has only 2 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "Creative",
-        "count": 2,
-        "urgency": "high",
-        "description": "Creative has only 2 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "AI Video Generation",
-        "count": 2,
-        "urgency": "high",
-        "description": "AI Video Generation has only 2 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "AI Interfaces",
-        "count": 2,
-        "urgency": "high",
-        "description": "AI Interfaces has only 2 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "AI Tools",
-        "count": 2,
-        "urgency": "high",
-        "description": "AI Tools has only 2 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "API Development",
-        "count": 2,
-        "urgency": "high",
-        "description": "API Development has only 2 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "Email",
-        "count": 2,
-        "urgency": "high",
-        "description": "Email has only 2 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "Photos",
-        "count": 1,
-        "urgency": "high",
-        "description": "Photos has only 1 tools. Discovery should target this category."
-      },
-      {
-        "type": "docker_backfill",
-        "count": 52,
-        "urgency": "high",
-        "description": "52 tools lack Docker configurations. Hephaestus should backfill."
-      },
-      {
-        "type": "fill_gap",
-        "category": "Backend as a Service",
-        "count": 4,
-        "urgency": "medium",
-        "description": "Backend as a Service has only 4 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "CRM",
-        "count": 4,
-        "urgency": "medium",
-        "description": "CRM has only 4 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "Project Management",
-        "count": 3,
-        "urgency": "medium",
-        "description": "Project Management has only 3 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "ERP",
-        "count": 3,
-        "urgency": "medium",
-        "description": "ERP has only 3 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "CAD",
-        "count": 3,
-        "urgency": "medium",
-        "description": "CAD has only 3 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "Support",
-        "count": 4,
-        "urgency": "medium",
-        "description": "Support has only 4 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "AI Image Generation",
-        "count": 3,
-        "urgency": "medium",
-        "description": "AI Image Generation has only 3 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "AI Coding",
-        "count": 3,
-        "urgency": "medium",
-        "description": "AI Coding has only 3 tools. Discovery should target this category."
-      },
-      {
-        "type": "fill_gap",
-        "category": "AI Runners",
-        "count": 4,
-        "urgency": "medium",
-        "description": "AI Runners has only 4 tools. Discovery should target this category."
-      },
-      {
-        "type": "review_observations",
-        "count": 27,
-        "urgency": "low",
-        "description": "27 tools are under observation. Schedule re-evaluation."
-      }
-    ]
+    "avgStars": 24531,
+    "toolsWithDocker": 96,
+    "toolsApproved": 74,
+    "toolsObservation": 28,
+    "lastUpdated": "2026-10-28T15:17:18.253Z"
   },
   "failurePatterns": {
     "update": {
@@ -5480,11 +5335,11 @@
   },
   "sourceIntelligence": {
     "github": {
-      "totalYield": 19389,
+      "totalYield": 19477,
       "qualifiedYield": 3506,
-      "runs": 608,
-      "lastRun": "2026-10-12T03:59:08.645Z",
-      "lastQualifiedRate": 0.10416666666666667
+      "runs": 609,
+      "lastRun": "2026-10-28T14:32:40.280Z",
+      "lastQualifiedRate": 0
     },
     "hackernews": {
       "totalYield": 22168,
@@ -5513,29 +5368,36 @@
       "runs": 91,
       "lastRun": "2026-05-29T09:53:16.709Z",
       "lastQualifiedRate": 0
+    },
+    "manual": {
+      "totalYield": 2,
+      "qualifiedYield": 0,
+      "runs": 2,
+      "lastRun": "2026-10-26T09:59:01.651Z",
+      "lastQualifiedRate": 0
     }
   },
   "agentPerformance": {
     "hephaestus": {
-      "totalTasks": 1213,
-      "successes": 698,
-      "failures": 515,
+      "totalTasks": 1224,
+      "successes": 708,
+      "failures": 516,
       "byTaskType": {
         "forge": {
-          "total": 607,
-          "successes": 92
+          "total": 618,
+          "successes": 102
         },
         "backfill_docker": {
           "total": 606,
           "successes": 606
         }
       },
-      "successRate": 0.5754328112118714,
-      "lastUpdated": "2026-10-12T03:58:59.965Z"
+      "successRate": 0.5784313725490197,
+      "lastUpdated": "2026-10-28T14:53:02.215Z"
     },
     "orion": {
-      "totalTasks": 1213,
-      "successes": 879,
+      "totalTasks": 1214,
+      "successes": 880,
       "failures": 334,
       "byTaskType": {
         "discovery": {
@@ -5543,16 +5405,16 @@
           "successes": 273
         },
         "discover": {
-          "total": 606,
-          "successes": 606
+          "total": 607,
+          "successes": 607
         }
       },
-      "successRate": 0.7246496290189612,
-      "lastUpdated": "2026-10-12T03:59:08.656Z"
+      "successRate": 0.7248764415156508,
+      "lastUpdated": "2026-10-26T09:38:08.857Z"
     },
     "valkyrie": {
-      "totalTasks": 1213,
-      "successes": 1213,
+      "totalTasks": 1214,
+      "successes": 1214,
       "failures": 0,
       "byTaskType": {
         "filtering": {
@@ -5560,29 +5422,29 @@
           "successes": 607
         },
         "filter": {
-          "total": 606,
-          "successes": 606
+          "total": 607,
+          "successes": 607
         }
       },
       "successRate": 1,
-      "lastUpdated": "2026-10-12T03:59:08.661Z"
+      "lastUpdated": "2026-10-26T09:39:35.735Z"
     },
     "aegis": {
-      "totalTasks": 617,
-      "successes": 606,
+      "totalTasks": 619,
+      "successes": 608,
       "failures": 11,
       "byTaskType": {
         "heal": {
-          "total": 606,
-          "successes": 606
+          "total": 607,
+          "successes": 607
         },
         "sweep": {
-          "total": 11,
-          "successes": 0
+          "total": 12,
+          "successes": 1
         }
       },
-      "successRate": 0.9821717990275527,
-      "lastUpdated": "2026-10-12T03:57:27.685Z"
+      "successRate": 0.9822294022617124,
+      "lastUpdated": "2026-10-28T15:17:18.260Z"
     },
     "hermes": {
       "totalTasks": 606,
@@ -5624,5 +5486,5 @@
       "lastUpdated": "2026-10-12T03:59:00.320Z"
     }
   },
-  "lastSaved": "2026-10-12T03:59:08.680Z"
+  "lastSaved": "2026-10-28T15:22:36.349Z"
 }

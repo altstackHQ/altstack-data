@@ -1,4 +1,4 @@
-import { Stack } from '../app/types';
+import type { Stack } from '../app/types';
 
 export const STACKS: Stack[] = [
     {

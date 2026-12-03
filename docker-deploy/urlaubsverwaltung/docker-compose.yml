@@ -1,0 +1,21 @@
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 🚀 BUILT & MAINTAINED BY THE ALTSTACK
+# 🌍 https://thealtstack.com
+# 💡 Open-source deployment templates for modern self-hosting.
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+version: '3.8'
+
+services:
+  urlaubsverwaltung:
+    image: urlaubsverwaltung/urlaubsverwaltung
+    container_name: urlaubsverwaltung
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - urlaubsverwaltung-data:/app/data
+
+volumes:
+  urlaubsverwaltung-data:
