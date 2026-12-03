@@ -48,7 +48,7 @@ services:
       - AP_POSTGRES_HOST=db
       - AP_POSTGRES_PORT=5432
       - AP_POSTGRES_USERNAME=activepieces
-      - AP_POSTGRES_PASSWORD=activepieces
+      - AP_POSTGRES_PASSWORD=${ACTIVEPIECES_DB_PASSWORD:?Generate ACTIVEPIECES_DB_PASSWORD in .env}
       - AP_REDIS_HOST=redis
       - AP_REDIS_PORT=6379
 
@@ -58,7 +58,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=activepieces
-      - POSTGRES_PASSWORD=activepieces
+      - POSTGRES_PASSWORD=${ACTIVEPIECES_DB_PASSWORD:?Generate ACTIVEPIECES_DB_PASSWORD in .env}
       - POSTGRES_DB=activepieces
     volumes:
       - activepieces_db_data:/var/lib/postgresql/data
