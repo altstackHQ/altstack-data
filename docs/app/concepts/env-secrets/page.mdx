@@ -75,6 +75,18 @@ SMTP_USER=you@gmail.com
 SMTP_PASSWORD=              # Use app-specific password
 ```
 
+## Generate Deployment Credentials Automatically
+
+For templates that require generated credentials, create a private `.env` file before starting Docker Compose. From the repository root, run the generator with the exact variables required by the selected template:
+
+```bash
+python3 scripts/generate-secrets.py --vars POSTGRES_PASSWORD,PLANE_SECRET_KEY --output .env
+```
+
+Use the variable names shown in the selected Compose template. The generator uses Python's cryptographically secure random source, writes URL-safe values, creates the file with owner-only permissions where supported, never prints secret values, and refuses to overwrite an existing file. Back up existing credentials before rotating them; changing database passwords on an existing volume without coordinating the application and database can break connectivity.
+
+Keep `.env` out of Git. The Compose templates use required-variable interpolation so a missing secret stops startup instead of silently falling back to a known password.
+
 ## Default Values (Fallbacks)
 
 Use the `:-` syntax for non-sensitive defaults:
