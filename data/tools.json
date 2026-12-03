@@ -5764,5 +5764,39 @@
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "patzer",
+    "name": "Patzer",
+    "category": "Uncategorized",
+    "is_open_source": true,
+    "github_repo": "SikamikanikoBG/patzer",
+    "stars": 87,
+    "website": "https://sikamikanikobg.github.io/patzer/",
+    "description": "Self-hosted alternative to Chess.com in one Docker container: Game Review of your real Chess.com or Lichess games with bundled Stockfish (move classification, accuracy, estimated Elo, eval graph), play vs Stockfish or a friend on the same server, tactic and opening trainers, and an AI coach that runs on your own Ollama, vLLM, LM Studio, DeepSeek or Gemini.",
+    "pros": [
+      "The engine analyses and the LLM only explains, so a small local model is enough and a hallucinated evaluation is impossible",
+      "Multi-user and family-ready: kid mode, per-profile language (EN/BG/ES/DE/RU/FR/UA), admin console",
+      "Runs on a Pi, a NAS or an old laptop; one container, no cloud account, no telemetry",
+      "An AI usage & cost panel shows tokens and money per feature, model and player"
+    ],
+    "cons": [
+      "No online multiplayer against strangers - PvP is between profiles on the same server",
+      "No mobile apps; it is a web app you host yourself",
+      "Estimated Elo comes from your own games, not a population rating",
+      "The coach needs your own model: local (Ollama/vLLM/LM Studio) or a paid API key"
+    ],
+    "last_commit": "2026-12-01T04:45:21Z",
+    "language": "TypeScript",
+    "license": "MIT",
+    "tags": [
+      "Chess",
+      "Self-Hosted",
+      "AI",
+      "Docker"
+    ],
+    "hosting_type": "self-hosted",
+    "avg_monthly_cost": 0,
+    "logo_url": "https://sikamikanikobg.github.io/patzer/icon.svg"
   }
 ]
