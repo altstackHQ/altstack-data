@@ -47,16 +47,16 @@ jobs:
       - name: Validate hardened Compose templates
         run: |
           set -euo pipefail
-          python3 scripts/generate-secrets.py \\
-            --vars POSTGRES_PASSWORD,PLANE_SECRET_KEY,ODOO_DB_PASSWORD,AFFINE_DB_PASSWORD,KEYCLOAK_ADMIN_PASSWORD,KEYCLOAK_DB_PASSWORD,GLITCHTIP_DB_PASSWORD,GLITCHTIP_SECRET_KEY,ACTIVEPIECES_DB_PASSWORD,AKAUNTING_DB_PASSWORD,AKAUNTING_DB_ROOT_PASSWORD \\
+          python3 scripts/generate-secrets.py \
+            --vars POSTGRES_PASSWORD,PLANE_SECRET_KEY,ODOO_DB_PASSWORD,AFFINE_DB_PASSWORD,KEYCLOAK_ADMIN_PASSWORD,KEYCLOAK_DB_PASSWORD,GLITCHTIP_DB_PASSWORD,GLITCHTIP_SECRET_KEY,ACTIVEPIECES_DB_PASSWORD,AKAUNTING_DB_PASSWORD,AKAUNTING_DB_ROOT_PASSWORD \
             --output "$RUNNER_TEMP/altstack-phase-b.env"
-          for compose_file in \\
-            deployments/plane/docker-compose.yml docker-deploy/plane/docker-compose.yml \\
-            deployments/odoo/docker-compose.yml docker-deploy/odoo/docker-compose.yml \\
-            deployments/affine/docker-compose.yml docker-deploy/affine/docker-compose.yml \\
-            deployments/keycloak/docker-compose.yml docker-deploy/keycloak/docker-compose.yml \\
-            deployments/glitchtip/docker-compose.yml docker-deploy/glitchtip/docker-compose.yml \\
-            deployments/activepieces/docker-compose.yml docker-deploy/activepieces/docker-compose.yml \\
+          for compose_file in \
+            deployments/plane/docker-compose.yml docker-deploy/plane/docker-compose.yml \
+            deployments/odoo/docker-compose.yml docker-deploy/odoo/docker-compose.yml \
+            deployments/affine/docker-compose.yml docker-deploy/affine/docker-compose.yml \
+            deployments/keycloak/docker-compose.yml docker-deploy/keycloak/docker-compose.yml \
+            deployments/glitchtip/docker-compose.yml docker-deploy/glitchtip/docker-compose.yml \
+            deployments/activepieces/docker-compose.yml docker-deploy/activepieces/docker-compose.yml \
             deployments/akaunting/docker-compose.yml docker-deploy/akaunting/docker-compose.yml; do
             echo "Validating $compose_file"
             docker compose --env-file "$RUNNER_TEMP/altstack-phase-b.env" -f "$compose_file" config --quiet
