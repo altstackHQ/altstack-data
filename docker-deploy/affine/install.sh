@@ -39,7 +39,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DATABASE_URL=postgres://affine:affine@db:5432/affine
+      - DATABASE_URL=postgres://affine:${AFFINE_DB_PASSWORD:?Generate AFFINE_DB_PASSWORD in .env}@db:5432/affine
       - REDIS_URL=redis://redis:6379
       - NODE_ENV=production
     depends_on:
