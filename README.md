@@ -2,7 +2,7 @@
 
 **The open dataset behind [The AltStack](https://thealtstack.com): 170 curated records mapping proprietary SaaS products to self-hostable open-source alternatives — plus 153 Docker Compose configs so you can deploy them yourself.**
 
-[![AltStack — open-source alternatives to SaaS](https://raw.githubusercontent.com/aa-humaaan/thealtstack/main/.github/banner.png)](https://thealtstack.com)
+[![AltStack — open-source alternatives to SaaS](assets/banner.png)](https://thealtstack.com)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Records: 170](https://img.shields.io/badge/Records-170-brightgreen.svg)](data/tools.json)
