@@ -1,10 +1,18 @@
+import importlib.util
 import os
 import stat
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from generate_secrets import generate_env_file, parse_variables
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "generate-secrets.py"
+SPEC = importlib.util.spec_from_file_location("generate_secrets", SCRIPT_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = MODULE
+SPEC.loader.exec_module(MODULE)
+generate_env_file = MODULE.generate_env_file
+parse_variables = MODULE.parse_variables
 
 
 class GenerateSecretsTests(unittest.TestCase):
