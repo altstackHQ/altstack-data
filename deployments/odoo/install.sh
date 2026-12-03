@@ -43,7 +43,7 @@ services:
     environment:
       - HOST=db
       - USER=odoo
-      - PASSWORD=odoo
+      - PASSWORD=${ODOO_DB_PASSWORD:?Generate ODOO_DB_PASSWORD in .env}
     depends_on:
       db:
         condition: service_healthy
