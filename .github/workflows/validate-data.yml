@@ -4,25 +4,61 @@ on:
   push:
     paths:
       - 'data/**/*.json'
+      - 'scripts/**/*.py'
+      - 'deployments/**/*.yml'
+      - 'docker-deploy/**/*.yml'
+      - '.github/workflows/validate-data.yml'
   pull_request:
     paths:
       - 'data/**/*.json'
+      - 'scripts/**/*.py'
+      - 'deployments/**/*.yml'
+      - 'docker-deploy/**/*.yml'
+      - '.github/workflows/validate-data.yml'
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          
+
       - name: Check JSON Validity
         run: |
-          for file in $(find data -name "*.json"); do
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
             echo "Validating $file..."
-            jq empty "$file" || exit 1
+            jq empty "$file"
+          done < <(find data -name "*.json" -print0)
+          echo "All JSON files are syntactically valid."
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Test generated credential utility
+        run: python -m unittest discover -s scripts/tests -v
+
+      - name: Validate hardened Compose templates
+        run: |
+          set -euo pipefail
+          python3 scripts/generate-secrets.py \
+            --vars POSTGRES_PASSWORD,PLANE_SECRET_KEY,ODOO_DB_PASSWORD,AFFINE_DB_PASSWORD,KEYCLOAK_ADMIN_PASSWORD,KEYCLOAK_DB_PASSWORD,GLITCHTIP_DB_PASSWORD,GLITCHTIP_SECRET_KEY,ACTIVEPIECES_DB_PASSWORD,AKAUNTING_DB_PASSWORD,AKAUNTING_DB_ROOT_PASSWORD \
+            --output "$RUNNER_TEMP/altstack-phase-b.env"
+          for compose_file in \
+            deployments/plane/docker-compose.yml docker-deploy/plane/docker-compose.yml \
+            deployments/odoo/docker-compose.yml docker-deploy/odoo/docker-compose.yml \
+            deployments/affine/docker-compose.yml docker-deploy/affine/docker-compose.yml \
+            deployments/keycloak/docker-compose.yml docker-deploy/keycloak/docker-compose.yml \
+            deployments/glitchtip/docker-compose.yml docker-deploy/glitchtip/docker-compose.yml \
+            deployments/activepieces/docker-compose.yml docker-deploy/activepieces/docker-compose.yml \
+            deployments/akaunting/docker-compose.yml docker-deploy/akaunting/docker-compose.yml; do
+            echo "Validating $compose_file"
+            docker compose --env-file "$RUNNER_TEMP/altstack-phase-b.env" -f "$compose_file" config --quiet
           done
-          echo "All JSON files are valid."
+

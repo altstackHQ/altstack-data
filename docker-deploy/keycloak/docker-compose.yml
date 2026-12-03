@@ -19,11 +19,11 @@ services:
       - "8080:8080"
     environment:
       - KEYCLOAK_ADMIN=admin
-      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KEYCLOAK_ADMIN_PASSWORD=${KEYCLOAK_ADMIN_PASSWORD:?Generate KEYCLOAK_ADMIN_PASSWORD in .env}
       - KC_DB=postgres
       - KC_DB_URL=jdbc:postgresql://db:5432/keycloak
       - KC_DB_USERNAME=keycloak
-      - KC_DB_PASSWORD=keycloak
+      - KC_DB_PASSWORD=${KEYCLOAK_DB_PASSWORD:?Generate KEYCLOAK_DB_PASSWORD in .env}
 
   db:
     image: postgres:15-alpine
@@ -32,7 +32,7 @@ services:
     environment:
       - POSTGRES_DB=keycloak
       - POSTGRES_USER=keycloak
-      - POSTGRES_PASSWORD=keycloak
+      - POSTGRES_PASSWORD=${KEYCLOAK_DB_PASSWORD:?Generate KEYCLOAK_DB_PASSWORD in .env}
     volumes:
       - keycloak_db_data:/var/lib/postgresql/data
 

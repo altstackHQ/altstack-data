@@ -24,6 +24,9 @@ yarn-debug.log*
 pnpm-debug.log*
 
 # Local env files
+.env
+.env.*
+!.env.example
 .env*.local
 *.bak
 *_keys.json

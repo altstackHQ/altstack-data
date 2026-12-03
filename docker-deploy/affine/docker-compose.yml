@@ -15,7 +15,7 @@ services:
     ports:
       - "3010:3010"
     environment:
-      - DATABASE_URL=postgres://affine:affine@db:5432/affine
+      - DATABASE_URL=postgres://affine:${AFFINE_DB_PASSWORD:?Generate AFFINE_DB_PASSWORD in .env}@db:5432/affine
 
   db:
     image: postgres:15-alpine
@@ -23,6 +23,6 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=affine
-      - POSTGRES_PASSWORD=affine
+      - POSTGRES_PASSWORD=${AFFINE_DB_PASSWORD:?Generate AFFINE_DB_PASSWORD in .env}
       - POSTGRES_DB=affine
 

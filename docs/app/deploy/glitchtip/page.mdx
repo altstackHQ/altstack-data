@@ -60,9 +60,9 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgres://glitchtip:glitchtip@db:5432/glitchtip
+      - DATABASE_URL=postgres://glitchtip:${GLITCHTIP_DB_PASSWORD:?Generate GLITCHTIP_DB_PASSWORD in .env}@db:5432/glitchtip
       - REDIS_URL=redis://redis:6379
-      - SECRET_KEY=change_me_to_something_random
+      - SECRET_KEY=${GLITCHTIP_SECRET_KEY:?Generate GLITCHTIP_SECRET_KEY in .env}
       - PORT=8000
 
   db:
@@ -71,7 +71,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=glitchtip
-      - POSTGRES_PASSWORD=glitchtip
+      - POSTGRES_PASSWORD=${GLITCHTIP_DB_PASSWORD:?Generate GLITCHTIP_DB_PASSWORD in .env}
       - POSTGRES_DB=glitchtip
     volumes:
       - glitchtip_db_data:/var/lib/postgresql/data
