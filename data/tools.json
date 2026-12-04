@@ -669,6 +669,34 @@
     "_request_heal": "missing_infrastructure"
   },
   {
+    "slug": "slatebox",
+    "name": "Slatebox",
+    "category": "Productivity",
+    "is_open_source": true,
+    "github_repo": "Slatebox/slatebox",
+    "website": "https://slatebox.com",
+    "description": "Free, open-source team canvas (a Miro alternative) for mind maps, flowcharts, diagrams, boards and presentations, edited live together; agents such as Claude, ChatGPT or Cursor join the same canvas over MCP. Self-host as one container with npx slatebox install.",
+    "pros": [
+      "Real-time collaborative canvas with named cursors",
+      "Built-in MCP server so agents can create and edit slates",
+      "Imports Mermaid, draw.io and Visio; exports Mermaid",
+      "One-container self-host (app, live relay and MongoDB)"
+    ],
+    "cons": [
+      "Small GitHub community so far",
+      "Agent features need a model key when self-hosted"
+    ],
+    "language": "TypeScript",
+    "license": "MIT",
+    "tags": [
+      "Whiteboard",
+      "Diagrams",
+      "Self-Hosted"
+    ],
+    "hosting_type": "both",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=slatebox.com"
+  },
+  {
     "slug": "google-analytics",
     "name": "Google Analytics",
     "category": "Analytics",
