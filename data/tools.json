@@ -5764,5 +5764,34 @@
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "qrdx",
+    "name": "QRdx",
+    "category": "Marketing",
+    "is_open_source": true,
+    "github_repo": "qrdxinc/qrdx",
+    "website": "https://qrdx.dev",
+    "description": "QR code platform: static QR codes with no signup or watermark, dynamic codes with hosted pages and scan analytics, barcodes, a REST API, a CLI and a React library. Self-hostable with Docker Compose, which runs the app and Postgres together.",
+    "pros": [
+      "The web app is AGPL-3.0; the qrdx library, CLI and plugins are MIT",
+      "The commercial licence key is checked offline, with no licence server",
+      "REST API with an OpenAPI 3.1 spec, an image API that needs no key, and a remote MCP server"
+    ],
+    "cons": [
+      "SSO, the audit log, the client portal, white-label pages and conversion tracking need a commercial licence key when self-hosted",
+      "Without Docker Compose, plain Postgres needs a Neon-compatible HTTP proxy in front of it",
+      "Maintained by one person, with a small community so far"
+    ],
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "tags": [
+      "QR Codes",
+      "Analytics",
+      "Marketing",
+      "Self-Hosted"
+    ],
+    "hosting_type": "both",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=qrdx.dev"
   }
 ]
