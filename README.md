@@ -1,13 +1,13 @@
 # AltStack Data
 
-**The open dataset behind [The AltStack](https://thealtstack.com): 162 curated records mapping proprietary SaaS products to self-hostable open-source alternatives — plus 143 Docker Compose configs so you can deploy them yourself.**
+**The open dataset behind [The AltStack](https://thealtstack.com): 170 curated records mapping proprietary SaaS products to self-hostable open-source alternatives — plus 153 Docker Compose configs so you can deploy them yourself.**
 
-[![AltStack — open-source alternatives to SaaS](https://thealtstack.com)](https://thealtstack.com)
+[![AltStack — open-source alternatives to SaaS](assets/banner.jpg)](https://thealtstack.com)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Records: 162](https://img.shields.io/badge/Records-162-brightgreen.svg)](data/tools.json)
-[![Open-source alternatives: 114](https://img.shields.io/badge/Open--source-114-blueviolet.svg)](data/tools.json)
-[![Proprietary products: 48](https://img.shields.io/badge/Proprietary-48-orange.svg)](data/tools.json)
+[![Records: 170](https://img.shields.io/badge/Records-170-brightgreen.svg)](data/tools.json)
+[![Open-source alternatives: 120](https://img.shields.io/badge/Open--source-120-blueviolet.svg)](data/tools.json)
+[![Proprietary products: 50](https://img.shields.io/badge/Proprietary-50-orange.svg)](data/tools.json)
 [![Format: JSON](https://img.shields.io/badge/Format-JSON-yellow.svg)](data/tools.json)
 [![CI: validate-data](https://img.shields.io/github/actions/workflow/status/altstackHQ/altstack-data/validate-data.yml?label=CI)](https://github.com/altstackHQ/altstack-data/actions)
 [![Data & docs: CC BY-4.0](https://img.shields.io/badge/Data%2Fdocs-CC_BY--4.0-lightgrey.svg)](LICENSE)
@@ -22,9 +22,9 @@ AltStack Data does that work once, in plain JSON and Docker Compose. Every recor
 
 | | Metric | Detail |
 |---|---|---|
-| 📦 | **162 records** | 48 proprietary products + 114 open-source alternatives |
-| 🏷️ | **32 categories** | From AI & LLMs to CRM, analytics, and design tools |
-| 🐳 | **143 Docker Compose configs** | 68 include an `install.sh` for one-command deployment |
+| 📦 | **170 records** | 50 proprietary products + 120 open-source alternatives |
+| 🏷️ | **33 categories** | From AI & LLMs to CRM, analytics, and design tools |
+| 🐳 | **153 Docker Compose configs** | 100 catalog-linked configs + 53 standalone recipes |
 | 📚 | **65 deployment guides** | Nextra docs source, per-tool setup walkthroughs |
 | 📝 | **18 blog posts + 5 curated stacks** | Long-form comparisons and opinionated starter bundles |
 | 🔄 | **Source of truth** | [`data/tools.json`](data/tools.json), refreshed nightly |
