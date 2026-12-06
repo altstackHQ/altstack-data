@@ -3865,6 +3865,36 @@
     "last_commit": "2026-10-21T02:45:35Z"
   },
   {
+    "slug": "dictazero",
+    "name": "DictaZero",
+    "category": "AI Tools",
+    "is_open_source": true,
+    "github_repo": "nasadunadu/TypeZero",
+    "website": "https://dictazero.mykkai.com/en/",
+    "description": "Free MIT open-source native Swift/C++ (macOS) and Rust/Win32 (Windows) AI voice dictation app. Features 121 ms push-to-talk latency, BYOK zero-subscription cloud ASR + LLM polish, and an 886 MB offline SenseVoice ONNX fallback.",
+    "pros": [
+      "Native Swift/C++ on macOS and Rust on Windows (no Electron bloat)",
+      "100% MIT open-source with BYOK zero-subscription pricing",
+      "Built-in 886 MB offline SenseVoice fallback for private or air-gapped dictation"
+    ],
+    "cons": [
+      "Requires bringing your own ASR/LLM API key for cloud polish mode",
+      "No Linux desktop client yet"
+    ],
+    "language": "Swift",
+    "license": "MIT",
+    "tags": [
+      "AI",
+      "Voice Dictation",
+      "Speech-to-Text",
+      "macOS",
+      "Windows",
+      "Offline"
+    ],
+    "hosting_type": "self-hosted",
+    "logo_url": "https://raw.githubusercontent.com/nasadunadu/TypeZero/main/windows/src-tauri/icons/icon.png"
+  },
+  {
     "slug": "flowise",
     "name": "Flowise",
     "category": "AI Tools",
