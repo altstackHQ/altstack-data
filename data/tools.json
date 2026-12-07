@@ -5764,5 +5764,38 @@
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "knovum",
+    "name": "Knovum",
+    "category": "Productivity",
+    "is_open_source": true,
+    "pricing_model": "Free/Open Source",
+    "github_repo": "madebyzan/knovum",
+    "stars": 154,
+    "website": "https://madebyzan.github.io/knovum/",
+    "description": "Desktop knowledge workspace that keeps notes, PDFs and recordings on your machine, transcribes and OCRs them locally, and returns answers that cite the page, paragraph or timestamp they came from.",
+    "tags": [
+      "AI",
+      "Desktop",
+      "Notes",
+      "Local-first"
+    ],
+    "logo_url": "https://raw.githubusercontent.com/madebyzan/knovum/main/src-tauri/icons/128x128.png",
+    "avg_monthly_cost": 0,
+    "pros": [
+      "Transcription and OCR run on the device, so raw audio and scans never go to a vendor",
+      "Every answer carries a citation you can click back to the source",
+      "Generation is bring-your-own, Ollama or any OpenAI-compatible endpoint",
+      "Ships an MCP server bound to loopback, so local agents can read the same library"
+    ],
+    "cons": [
+      "Desktop only, macOS 14+ and Windows 10+ x64, no Linux build and no mobile app",
+      "No sync or collaboration, one library per machine",
+      "No hosted version, so setup and model quality are your responsibility"
+    ],
+    "language": "Rust",
+    "license": "MIT",
+    "last_commit": "2026-12-07T17:06:09Z"
   }
 ]
