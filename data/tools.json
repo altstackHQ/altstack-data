@@ -5764,5 +5764,34 @@
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "podlocal",
+    "name": "PodLocal",
+    "category": "AI Tools",
+    "is_open_source": true,
+    "github_repo": "JinghaoZhao/podlocal",
+    "website": "https://zhaojinghao.com/podlocal/",
+    "description": "Open-source, local-first Podwise alternative that turns podcast URLs, RSS/OPML feeds, or local audio into an interactive bilingual Web Reader, mindmaps, timestamp-cited Ask-Episode Q&A, and Obsidian/Notion/SRT exports using Apple Silicon MLX/CoreML or cross-platform faster-whisper + Docker.",
+    "pros": [
+      "Zero external transcription API keys or HuggingFace tokens required",
+      "Runs on Apple Silicon (~75x real-time MLX/CoreML) and Linux/Windows/NAS via prebuilt multi-arch Docker + faster-whisper",
+      "Zero-dependency interactive Web Reader with synced HTTP Range audio, Ask-Episode timestamp citations, RSS/OPML watch, and Obsidian/Notion/SRT export"
+    ],
+    "cons": [
+      "Multi-speaker diarization is currently Apple Silicon only (single-speaker track on Linux/Docker)",
+      "First local transcription run downloads ~2 GB of local model weights"
+    ],
+    "language": "Python",
+    "license": "MIT",
+    "tags": [
+      "AI",
+      "Podcast",
+      "Self-Hosted",
+      "Transcription",
+      "Obsidian"
+    ],
+    "hosting_type": "self-hosted",
+    "logo_url": "https://raw.githubusercontent.com/JinghaoZhao/podlocal/main/assets/icon.svg"
   }
 ]
