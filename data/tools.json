@@ -5764,5 +5764,41 @@
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "shipvet",
+    "name": "shipvet",
+    "category": "Security",
+    "is_open_source": true,
+    "pricing_model": "open-core",
+    "github_repo": "bradley0710/shipvet",
+    "website": "https://bradley0710.github.io/shipvet/",
+    "description": "Zero-dependency, local-first pre-ship security and release gate for AI-generated repositories. Scans for hardcoded secrets, invisible Unicode prompt injection in SKILL.md/agent configs, 7-ecosystem dependency slopsquatting, copyleft licenses, IaC flaws, and unsafe MCP configs via CLI, 10 read-only stdio MCP tools, GitHub Action, or non-root Docker container.",
+    "pros": [
+      "Zero runtime dependencies and 100% local offline scanning (--no-registry) with no code uploaded to third-party servers",
+      "Covers 49 deterministic rules across secrets, AI code footguns, 7-ecosystem slopsquatting, OpenAPI, IaC (Terraform/K8s/Docker/GHA), MCP configs, and copyleft licenses",
+      "Runs anywhere: npm CLI (npx shipvet), stdio MCP server for Claude Code/Codex/Cursor/Gemini/Antigravity, GitHub Action, Homebrew/Scoop, or non-root GHCR container",
+      "MIT-licensed core scanner, 10 read-only MCP tools, JSON/Markdown reporting, and CI exit-code gating"
+    ],
+    "cons": [
+      "Static pre-ship scanner only — does not provide runtime process sandboxing or dynamic behavioral monitoring",
+      "Online hallucinated-package existence checks (SUP-002) require outbound registry lookups unless --no-registry offline mode is enabled",
+      "Extended enterprise formats (SARIF 2.1.0, HTML audit reports, CycloneDX 1.5 SBOM export, baseline creation, shipvet pin, and auto-remediation diffs) require an optional commercial Pro key"
+    ],
+    "stars": 0,
+    "language": "JavaScript",
+    "license": "MIT",
+    "tags": [
+      "security",
+      "sast",
+      "sbom",
+      "mcp",
+      "ai-security",
+      "cli",
+      "devsecops"
+    ],
+    "hosting_type": "self-hosted",
+    "logo_url": "https://bradley0710.github.io/shipvet/logo-400.png",
+    "last_commit": "2026-12-08T14:43:39Z"
   }
 ]
