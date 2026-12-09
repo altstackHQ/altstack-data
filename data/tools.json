@@ -3436,7 +3436,8 @@
     "alternatives": [
       "continue-dev",
       "tabby",
-      "atomic-agent"
+      "atomic-agent",
+      "propr"
     ],
     "tags": [
       "AI",
@@ -5763,6 +5764,32 @@
     ],
     "language": "TypeScript",
     "license": "AGPL-3.0",
+    "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "propr",
+    "name": "ProPR",
+    "category": "AI Coding",
+    "is_open_source": true,
+    "github_repo": "integry/propr",
+    "website": "https://propr.dev/",
+    "description": "Self-hosted alternative to the GitHub Copilot coding agent issue-to-PR workflow: runs coding agents in parallel using a separate Docker container and Git worktree per task.",
+    "pros": [
+      "Runs on infrastructure you control",
+      "Keeps parallel task changes in separate worktrees and containers",
+      "Uses existing coding-agent provider plans or API keys"
+    ],
+    "cons": [
+      "Requires Docker, GitHub integration and a supported coding-agent provider",
+      "Does not provide IDE autocomplete"
+    ],
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "tags": [
+      "AI",
+      "Coding",
+      "Self-Hosted"
+    ],
     "hosting_type": "self-hosted"
   }
 ]
