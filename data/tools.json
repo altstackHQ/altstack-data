@@ -1067,7 +1067,8 @@
     "description": "Professional computer-aided design (CAD) and drafting software.",
     "alternatives": [
       "librecad",
-      "freecad"
+      "freecad",
+      "truedraft-cad"
     ],
     "logo_url": "/logos/autocad.svg",
     "avg_monthly_cost": 75,
@@ -5764,5 +5765,29 @@
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "truedraft-cad",
+    "name": "TrueDraft CAD",
+    "category": "CAD",
+    "is_open_source": true,
+    "github_repo": "truedraftcad/truedraft-cad",
+    "stars": 7,
+    "website": "https://www.truedraftcad.com",
+    "description": "Open-source browser-native 2D/3D architectural floor plan CAD studio with multi-story drafting, live material takeoffs, and CAD/3D-print exports (DXF, scaled PDF, OBJ, STL).",
+    "pros": [
+      "Runs in any desktop browser with zero install, zero signup, and instant 2D/3D split viewport",
+      "Pure TypeScript CAD geometry engine with snap-to-wall drafting, door/window miter cutouts, and automatic material takeoffs",
+      "Native AutoCAD DXF import and clean vector PDF, DXF, Wavefront OBJ, and watertight 3D-print STL exports",
+      "Self-hostable SvelteKit + Three.js codebase under GNU AGPL-3.0"
+    ],
+    "cons": [
+      "Focused on residential and commercial architectural floor plans rather than mechanical parametric CAD",
+      "Optional hosted AI floor-plan image tracing requires a model API key when self-hosted"
+    ],
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=truedraftcad.com",
+    "last_commit": "2026-12-10T11:42:00Z"
   }
 ]
