@@ -297,7 +297,7 @@ If you use this dataset in research or a product, please cite it:
 
 ## Data quality and limits
 
-- **Community-maintained.** Metadata refreshes nightly; prose, categories, and deploy configs change when someone contributes a fix.
+- **Community-maintained.** Metadata refresh is scheduled nightly; prose, categories, and deployment configs change through reviewed contributions.
 - **Syntax validation, not full schema validation.** CI checks JSON syntax; semantic catalog checks are still limited. Check the latest Actions result before treating a refresh as complete.
 - **Not a security audit.** Inclusion does not mean a project is secure, complete, or production-ready. [CRITERIA.md](CRITERIA.md) lists the editorial bar — and what is not vetted.
 - **Upstream facts drift.** `stars`, `last_commit`, `language`, and `license` are snapshots from the last refresh. Verify licenses and maintenance status at the source before relying on them.
