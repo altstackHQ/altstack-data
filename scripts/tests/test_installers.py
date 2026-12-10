@@ -197,5 +197,110 @@ class InstallerSecretTests(unittest.TestCase):
             self.assertEqual(env_file.read_bytes(), original)
 
 
+@unittest.skipUnless(BASH, "A usable Bash interpreter is required to execute Supabase installers")
+class SupabaseInstallerTests(unittest.TestCase):
+    def test_full_installer_generates_complete_private_env_and_preserves_it(self):
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            bin_dir = work / "bin"
+            fake_tools(bin_dir, "#!/bin/sh\\nexit 0\\n")
+            write_executable(
+                bin_dir / "curl",
+                "#!/bin/sh\\n"
+                "[ \"$1\" = -fsSL ] && [ \"$3\" = -o ] || exit 2\\n"
+                "cp \"$SUPABASE_GENERATOR_SOURCE\" \"$4\"\\n",
+            )
+            env = os.environ.copy()
+            env["PATH"] = str(bin_dir) + os.pathsep + env.get("PATH", "")
+            env["SUPABASE_GENERATOR_SOURCE"] = str(ROOT / "scripts" / "generate-supabase-env.py")
+            installer = ROOT / "deployments" / "supabase" / "install.sh"
+
+            result = subprocess.run(
+                [BASH, str(installer)], cwd=work, env=env, text=True,
+                capture_output=True, check=False, timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+            env_file = work / "supabase-deploy" / ".env"
+            compose_file = work / "supabase-deploy" / "docker-compose.yml"
+            self.assertTrue(env_file.is_file())
+            self.assertTrue(compose_file.is_file())
+            values = dict(line.split("=", 1) for line in env_file.read_text(encoding="utf-8").splitlines())
+            expected = {
+                "JWT_SECRET", "ANON_KEY", "SERVICE_ROLE_KEY", "SERVICE_KEY",
+                "SECRET_KEY_BASE", "REALTIME_DB_ENC_KEY", "VAULT_ENC_KEY",
+                "PG_META_CRYPTO_KEY", "LOGFLARE_PUBLIC_ACCESS_TOKEN",
+                "LOGFLARE_PRIVATE_ACCESS_TOKEN", "S3_PROTOCOL_ACCESS_KEY_ID",
+                "S3_PROTOCOL_ACCESS_KEY_SECRET", "MINIO_ROOT_PASSWORD",
+                "POSTGRES_PASSWORD", "DASHBOARD_PASSWORD",
+            }
+            self.assertEqual(set(values), expected)
+            self.assertEqual(values["SERVICE_KEY"], values["SERVICE_ROLE_KEY"])
+            self.assertTrue(all(value not in result.stdout + result.stderr for value in values.values()))
+            self.assertIn("POSTGRES_PASSWORD", compose_file.read_text(encoding="utf-8"))
+            if os.name != "nt":
+                self.assertEqual(stat.S_IMODE(env_file.stat().st_mode), 0o600)
+
+            original = env_file.read_bytes()
+            write_executable(bin_dir / "curl", "#!/bin/sh\\nexit 99\\n")
+            rerun = subprocess.run(
+                [BASH, str(installer)], cwd=work, env=env, text=True,
+                capture_output=True, check=False, timeout=30,
+            )
+            self.assertEqual(rerun.returncode, 0, rerun.stdout + rerun.stderr)
+            self.assertEqual(env_file.read_bytes(), original)
+
+    def test_full_installer_refuses_incomplete_existing_env_without_overwriting(self):
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            app_dir = work / "supabase-deploy"
+            app_dir.mkdir()
+            env_file = app_dir / ".env"
+            original = b"POSTGRES_PASSWORD=keep-this-file\\n"
+            env_file.write_bytes(original)
+            bin_dir = work / "bin"
+            fake_tools(bin_dir, "#!/bin/sh\\nexit 99\\n")
+            write_executable(bin_dir / "curl", "#!/bin/sh\\nexit 99\\n")
+            env = os.environ.copy()
+            env["PATH"] = str(bin_dir) + os.pathsep + env.get("PATH", "")
+            env["SUPABASE_GENERATOR_SOURCE"] = str(ROOT / "scripts" / "generate-supabase-env.py")
+
+            result = subprocess.run(
+                [BASH, str(ROOT / "deployments" / "supabase" / "install.sh")],
+                cwd=work, env=env, text=True, capture_output=True, check=False, timeout=30,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(env_file.read_bytes(), original)
+
+    def test_minimal_installer_generates_and_preserves_required_values(self):
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            bin_dir = work / "bin"
+            fake_tools(
+                bin_dir,
+                "#!/bin/sh\\n"
+                "[ \"$1\" = rand ] && [ \"$2\" = -hex ] && [ \"$3\" = 32 ] || exit 2\\n"
+                "printf '%064d' 0\\n",
+            )
+            installer = ROOT / "docker-deploy" / "supabase" / "install.sh"
+            result = run_installer(installer, work, bin_dir)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+            env_file = work / "supabase-deploy" / ".env"
+            compose_file = work / "supabase-deploy" / "docker-compose.yml"
+            self.assertTrue(env_file.is_file())
+            self.assertTrue(compose_file.is_file())
+            values = dict(line.split("=", 1) for line in env_file.read_text(encoding="utf-8").splitlines())
+            self.assertEqual(set(values), {"POSTGRES_PASSWORD", "JWT_SECRET"})
+            self.assertTrue(all(len(value) == 64 for value in values.values()))
+            self.assertTrue(all(value not in result.stdout + result.stderr for value in values.values()))
+
+            original = env_file.read_bytes()
+            write_executable(bin_dir / "openssl", "#!/bin/sh\\nexit 99\\n")
+            rerun = run_installer(installer, work, bin_dir)
+            self.assertEqual(rerun.returncode, 0, rerun.stdout + rerun.stderr)
+            self.assertEqual(env_file.read_bytes(), original)
+
+
 if __name__ == "__main__":
     unittest.main()
