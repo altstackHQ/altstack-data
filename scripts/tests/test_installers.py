@@ -69,6 +69,27 @@ def run_installer(installer: Path, cwd: Path, bin_dir: Path):
 
 
 class InstallerStaticTests(unittest.TestCase):
+    def test_supabase_templates_require_generated_secrets(self):
+        full_installer = (ROOT / "deployments" / "supabase" / "install.sh").read_text(encoding="utf-8")
+        full_compose = (ROOT / "deployments" / "supabase" / "docker-compose.yml").read_text(encoding="utf-8")
+        minimal_installer = (ROOT / "docker-deploy" / "supabase" / "install.sh").read_text(encoding="utf-8")
+        minimal_compose = (ROOT / "docker-deploy" / "supabase" / "docker-compose.yml").read_text(encoding="utf-8")
+
+        self.assertIn("ensure_supabase_env", full_installer)
+        self.assertIn("generate-supabase-env.py", full_installer)
+        self.assertIn("80e3de788fd8d510665f9c48d51c27778864a0e8", full_installer)
+        for key in ("POSTGRES_PASSWORD", "JWT_SECRET", "ANON_KEY", "SERVICE_KEY"):
+            self.assertIn(key, full_installer)
+            self.assertIn(key, full_compose)
+        for key in ("POSTGRES_PASSWORD", "JWT_SECRET"):
+            self.assertIn(key, minimal_installer)
+            self.assertIn(key, minimal_compose)
+        for insecure in ("postgres:postgres@db", "your-super-secret-jwt-token", "POSTGRES_PASSWORD: postgres"):
+            self.assertNotIn(insecure, full_compose)
+            self.assertNotIn(insecure, minimal_compose)
+        self.assertIn("set -euo pipefail", full_installer)
+        self.assertIn("set -euo pipefail", minimal_installer)
+
     def test_all_hardened_installers_and_compose_files_use_the_required_secrets(self):
         insecure_defaults = (
             "changeme123",

@@ -171,3 +171,8 @@ docker compose --env-file .env.staging up -d
 
 → [Monitoring & Observability](/concepts/monitoring) — Know when things break
 → [Docker in 10 Minutes](/concepts/docker-basics) — Review the fundamentals
+
+
+### Supabase self-hosted deployment credentials
+
+The full Supabase deployment installer generates a private `.env` file with a database password, a JWT signing secret, and legacy HS256 `ANON_KEY` / `SERVICE_ROLE_KEY` values (the Compose template's `SERVICE_KEY` alias uses the same service-role token). The installer uses a pinned copy of the repository's standard-library generator, preserves complete existing configuration, refuses symlink or incomplete `.env` files, and never prints credential values. The minimal Supabase template generates its database password and JWT secret locally. Both Compose variants require these values rather than shipping reusable defaults.
