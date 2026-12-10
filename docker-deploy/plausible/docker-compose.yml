@@ -15,8 +15,8 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgres://plausible:plausible@db:5432/plausible
-      - SECRET_KEY_BASE=replace-me-with-a-secure-random-string
+      - DATABASE_URL=postgres://plausible:${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}@db:5432/plausible
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE:?Generate SECRET_KEY_BASE in .env}
 
   db:
     image: postgres:14-alpine
@@ -24,6 +24,6 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=plausible
-      - POSTGRES_PASSWORD=plausible
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}
       - POSTGRES_DB=plausible
 

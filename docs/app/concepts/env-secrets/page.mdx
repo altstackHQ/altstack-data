@@ -87,6 +87,14 @@ Use the variable names shown in the selected Compose template. The generator use
 
 Keep `.env` out of Git. The Compose templates use required-variable interpolation so a missing secret stops startup instead of silently falling back to a known password.
 
+## Credentials in the one-click installers
+
+The hardened installers for Activepieces, Affine, Akaunting, GlitchTip, Keycloak, Odoo, Plane, RustFS, and Plausible generate a private `.env` file on first run. They use OpenSSL's cryptographic random generator, set restrictive file permissions, never print secret values, and stop if OpenSSL is unavailable.
+
+An existing `.env` is never overwritten. The installer checks that every required variable is present and non-empty, then preserves the existing values. Back up and rotate credentials deliberately; changing a database password on an existing volume without updating the application and database together can break the deployment.
+
+The installer-generated values are hex-encoded to avoid URL and Compose interpolation characters. If you manage a Compose file manually, generate the exact variables required by that template with `scripts/generate-secrets.py` as shown above.
+
 ## Default Values (Fallbacks)
 
 Use the `:-` syntax for non-sensitive defaults:
