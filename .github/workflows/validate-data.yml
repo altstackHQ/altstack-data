@@ -53,7 +53,7 @@ jobs:
       - name: Validate hardened installer shell syntax
         run: |
           set -euo pipefail
-          for app in activepieces affine akaunting glitchtip keycloak odoo plane rustfs plausible; do
+          for app in activepieces affine akaunting glitchtip keycloak odoo plane rustfs plausible n8n; do
             bash -n "deployments/$app/install.sh"
             bash -n "docker-deploy/$app/install.sh"
           done
@@ -62,7 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/generate-secrets.py \
-            --vars POSTGRES_PASSWORD,PLANE_SECRET_KEY,ODOO_DB_PASSWORD,AFFINE_DB_PASSWORD,KEYCLOAK_ADMIN_PASSWORD,KEYCLOAK_DB_PASSWORD,GLITCHTIP_DB_PASSWORD,GLITCHTIP_SECRET_KEY,ACTIVEPIECES_DB_PASSWORD,AKAUNTING_DB_PASSWORD,AKAUNTING_DB_ROOT_PASSWORD,RUSTFS_ACCESS_KEY,RUSTFS_SECRET_KEY,SECRET_KEY_BASE \
+            --vars POSTGRES_PASSWORD,PLANE_SECRET_KEY,ODOO_DB_PASSWORD,AFFINE_DB_PASSWORD,KEYCLOAK_ADMIN_PASSWORD,KEYCLOAK_DB_PASSWORD,GLITCHTIP_DB_PASSWORD,GLITCHTIP_SECRET_KEY,ACTIVEPIECES_DB_PASSWORD,AKAUNTING_DB_PASSWORD,AKAUNTING_DB_ROOT_PASSWORD,RUSTFS_ACCESS_KEY,RUSTFS_SECRET_KEY,SECRET_KEY_BASE,N8N_BASIC_AUTH_PASSWORD,N8N_ENCRYPTION_KEY \
             --output "$RUNNER_TEMP/altstack-phase-b.env"
           for compose_file in \
             deployments/plane/docker-compose.yml docker-deploy/plane/docker-compose.yml \
@@ -73,7 +73,8 @@ jobs:
             deployments/activepieces/docker-compose.yml docker-deploy/activepieces/docker-compose.yml \
             deployments/akaunting/docker-compose.yml docker-deploy/akaunting/docker-compose.yml \
             deployments/rustfs/docker-compose.yml docker-deploy/rustfs/docker-compose.yml \
-            deployments/plausible/docker-compose.yml docker-deploy/plausible/docker-compose.yml; do
+            deployments/plausible/docker-compose.yml docker-deploy/plausible/docker-compose.yml \
+            deployments/n8n/docker-compose.yml docker-deploy/n8n/docker-compose.yml; do
             echo "Validating $compose_file"
             docker compose --env-file "$RUNNER_TEMP/altstack-phase-b.env" -f "$compose_file" config --quiet
           done

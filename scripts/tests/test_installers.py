@@ -18,6 +18,7 @@ APPS = {
     "plane": ["POSTGRES_PASSWORD", "PLANE_SECRET_KEY"],
     "rustfs": ["RUSTFS_ACCESS_KEY", "RUSTFS_SECRET_KEY"],
     "plausible": ["POSTGRES_PASSWORD", "SECRET_KEY_BASE"],
+    "n8n": ["N8N_BASIC_AUTH_PASSWORD", "N8N_ENCRYPTION_KEY"],
 }
 ROOTS = ("deployments", "docker-deploy")
 
