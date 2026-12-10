@@ -29,22 +29,53 @@ jobs:
       - name: Test Sentinel protection
         run: python -m unittest discover -s scraper/tests -v
 
+      - name: Snapshot full catalog for failure rollback
+        id: catalog_backup
+        run: cp data/tools.json "$RUNNER_TEMP/altstack-tools-before-scrape.json"
+
       - name: 🛡️ Sentinel: Snapshot curated fields
-        run: |
-          python scraper/sentinel.py snapshot \
-            --data data/tools.json \
-            --snapshot "$RUNNER_TEMP/altstack-tags-alt-snapshot.json"
+        id: curated_snapshot
+        run: python scraper/sentinel.py snapshot \
+          --data data/tools.json \
+          --snapshot "$RUNNER_TEMP/altstack-tags-alt-snapshot.json"
 
       - name: Run scraper
+        id: scraper
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scraper/scraper.py
 
       - name: 🛡️ Sentinel: Verify and restore curated fields
+        if: always() && steps.catalog_backup.outcome == 'success'
+        env:
+          SCRAPER_OUTCOME: ${{ steps.scraper.outcome }}
         run: |
-          python scraper/sentinel.py restore \
-            --data data/tools.json \
-            --snapshot "$RUNNER_TEMP/altstack-tags-alt-snapshot.json"
+          set -euo pipefail
+          BACKUP="$RUNNER_TEMP/altstack-tools-before-scrape.json"
+          SNAPSHOT="$RUNNER_TEMP/altstack-tags-alt-snapshot.json"
+
+          if [ ! -s "$BACKUP" ]; then
+            echo "⛔ Catalog backup is missing; refusing to continue."
+            exit 1
+          fi
+
+          if [ "$SCRAPER_OUTCOME" != "success" ]; then
+            cp "$BACKUP" data/tools.json
+            echo "⛔ Scraper did not succeed. Restored the full pre-run catalog; no PR will be created."
+            exit 1
+          fi
+
+          if ! jq empty data/tools.json; then
+            cp "$BACKUP" data/tools.json
+            echo "⛔ Scraper output is invalid JSON. Restored the full pre-run catalog; no PR will be created."
+            exit 1
+          fi
+
+          if ! python scraper/sentinel.py restore --data data/tools.json --snapshot "$SNAPSHOT"; then
+            cp "$BACKUP" data/tools.json
+            echo "⛔ Curated-field verification failed. Restored the full pre-run catalog; no PR will be created."
+            exit 1
+          fi
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v6
