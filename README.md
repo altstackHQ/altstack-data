@@ -28,7 +28,7 @@ AltStack Data does that work once, in plain JSON and Docker Compose. Every recor
 | 🧰 | **153 template directories** | 96 catalog-linked templates + 57 standalone recipes |
 | 📚 | **65 deployment guides** | Nextra docs source, per-tool setup walkthroughs |
 | 📝 | **18 blog posts + 5 curated stacks** | Long-form comparisons and opinionated starter bundles |
-| 🔄 | **Source of truth** | [`data/tools.json`](data/tools.json), refreshed nightly |
+| 🔄 | **Source of truth** | [`data/tools.json`](data/tools.json); a nightly enrichment workflow is configured — check its latest run before relying on refreshes |
 
 **Use it:** [`data/tools.json`](data/tools.json) · **Deploy it:** [one Compose file](#deploy-a-tool) · **Improve it:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
@@ -298,7 +298,7 @@ If you use this dataset in research or a product, please cite it:
 ## Data quality and limits
 
 - **Community-maintained.** Metadata refreshes nightly; prose, categories, and deploy configs change when someone contributes a fix.
-- **Syntax validation, not schema validation.** CI proves the JSON parses. No automated schema or semantic check exists yet.
+- **Syntax validation, not full schema validation.** CI checks JSON syntax; semantic catalog checks are still limited. Check the latest Actions result before treating a refresh as complete.
 - **Not a security audit.** Inclusion does not mean a project is secure, complete, or production-ready. [CRITERIA.md](CRITERIA.md) lists the editorial bar — and what is not vetted.
 - **Upstream facts drift.** `stars`, `last_commit`, `language`, and `license` are snapshots from the last refresh. Verify licenses and maintenance status at the source before relying on them.
 - **Deployment configs are not tested in CI.** Treat them as reviewed starting points, not guarantees. Change default credentials.
@@ -314,7 +314,7 @@ Found an error? Open an issue or send a one-record pull request. Small, targeted
 Yes. The repository code is licensed under Apache-2.0, and the data (`data/*`) plus documentation (`docs/*`) are CC BY 4.0. You're free to use both commercially — just give attribution. See [License](#license) below.
 
 **How often is the data updated?**
-The Sentinel Engine runs nightly via GitHub Actions (discovery, validation, enrichment, Docker config generation). Community PRs are merged continuously, so the catalog changes weekly.
+A GitHub Actions enrichment workflow is scheduled nightly, but a schedule is not proof of a successful refresh. Check the [latest Actions runs](https://github.com/altstackHQ/altstack-data/actions) before relying on metadata freshness. Community changes arrive through reviewed pull requests.
 
 **Can I submit a tool?**
 Yes. Fork the repo, add an entry to `data/tools.json` following the [vetting criteria](CRITERIA.md), and open a PR. Prefer to just request one? Open an issue instead.
