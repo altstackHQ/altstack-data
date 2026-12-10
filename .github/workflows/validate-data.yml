@@ -4,9 +4,17 @@ on:
   push:
     paths:
       - 'data/**/*.json'
+      - 'deployments/**'
+      - 'docker-deploy/**'
+      - 'README.md'
+      - '.github/workflows/validate-data.yml'
   pull_request:
     paths:
       - 'data/**/*.json'
+      - 'deployments/**'
+      - 'docker-deploy/**'
+      - 'README.md'
+      - '.github/workflows/validate-data.yml'
 
 jobs:
   validate:
@@ -26,3 +34,14 @@ jobs:
             jq empty "$file" || exit 1
           done
           echo "All JSON files are valid."
+      
+      - name: Reject tracked Rocket.Chat runtime database artifacts
+        run: |
+          runtime_files="$(git ls-files 'deployments/rocketchat/data/db/**')"
+          if [ -n "$runtime_files" ]; then
+            echo "::error::Runtime MongoDB database files must never be committed."
+            printf '%s\\n' "$runtime_files"
+            exit 1
+          fi
+          grep -Fxq 'data/db/' deployments/rocketchat/.gitignore
+
