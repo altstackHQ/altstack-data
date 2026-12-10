@@ -17,8 +17,8 @@ class BundledTemplateTests(unittest.TestCase):
             compose_path = source_root / slug / "docker-compose.yml"
             self.assertTrue(compose_path.is_file(), f"Missing Compose source for bundled template: {slug}")
             self.assertEqual(
-                content,
-                compose_path.read_text(encoding="utf-8"),
+                content.replace("\r\n", "\n"),
+                compose_path.read_text(encoding="utf-8").replace("\r\n", "\n"),
                 f"Bundled Compose content is stale for {slug}",
             )
 
