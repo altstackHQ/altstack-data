@@ -83,6 +83,22 @@ class SentinelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_snapshot(self.catalog_path, self.snapshot_path)
 
+    def test_rejects_catalog_that_lost_a_snapshotted_record(self):
+        create_snapshot(self.catalog_path, self.snapshot_path)
+        self.write_catalog([{"slug": "beta", "tags": [], "alternatives": []}])
+
+        with self.assertRaisesRegex(ValueError, "missing snapshotted records"):
+            restore_snapshot(self.catalog_path, self.snapshot_path)
+
+    def test_rejects_snapshot_with_invalid_curated_field_shape(self):
+        create_snapshot(self.catalog_path, self.snapshot_path)
+        snapshot = json.loads(self.snapshot_path.read_text(encoding="utf-8"))
+        snapshot["records"]["alpha"]["tags"] = "not-a-list"
+        self.snapshot_path.write_text(json.dumps(snapshot), encoding="utf-8")
+
+        with self.assertRaisesRegex(ValueError, "must be a non-empty list"):
+            restore_snapshot(self.catalog_path, self.snapshot_path)
+
     def test_rejects_malformed_snapshot(self):
         self.snapshot_path.write_text('{"schema_version": 999, "records": {}}', encoding="utf-8")
         with self.assertRaises(ValueError):
