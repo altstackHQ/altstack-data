@@ -6,6 +6,7 @@ on:
       - 'data/**/*.json'
       - 'scraper/**/*.py'
       - '.github/workflows/validate-data.yml'
+      - '.github/workflows/scrape-data.yml'
   pull_request:
     paths:
       - 'data/**/*.json'
