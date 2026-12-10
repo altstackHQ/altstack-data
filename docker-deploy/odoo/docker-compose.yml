@@ -17,7 +17,7 @@ services:
     environment:
       - HOST=db
       - USER=odoo
-      - PASSWORD=odoo
+      - PASSWORD=${ODOO_DB_PASSWORD:?Generate ODOO_DB_PASSWORD in .env}
 
   db:
     image: postgres:15-alpine
@@ -25,6 +25,6 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_DB=postgres
-      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_PASSWORD=${ODOO_DB_PASSWORD:?Generate ODOO_DB_PASSWORD in .env}
       - POSTGRES_USER=odoo
 

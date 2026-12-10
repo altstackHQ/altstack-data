@@ -20,8 +20,8 @@ services:
       - "8001:8000"
     environment:
       - BASE_URL=http://localhost:8000
-      - SECRET_KEY_BASE=ChangeMeChangeMeChangeMeChangeMeChangeMeChangeMeChangeMeChangeMe
-      - DATABASE_URL=postgres://postgres:postgres@plausible_db:5432/plausible_db
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE:?Generate SECRET_KEY_BASE in .env}
+      - DATABASE_URL=postgres://postgres:${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}@plausible_db:5432/plausible_db
       - CLICKHOUSE_DATABASE_URL=http://plausible_events_db:8123/plausible_events_db
       - MAILER_EMAIL=admin@example.com
       - SMTP_HOST_ADDR=mail
@@ -39,7 +39,7 @@ services:
     volumes:
       - plausible_db_data:/var/lib/postgresql/data
     environment:
-      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}
       - POSTGRES_DB=plausible_db
 
   plausible_events_db:

@@ -16,7 +16,7 @@ services:
     environment:
       - HOST=db
       - USER=odoo
-      - PASSWORD=odoo
+      - PASSWORD=${ODOO_DB_PASSWORD:?Generate ODOO_DB_PASSWORD in .env}
     depends_on:
       db:
         condition: service_healthy
@@ -34,7 +34,7 @@ services:
     container_name: odoo-db
     environment:
       POSTGRES_USER: odoo
-      POSTGRES_PASSWORD: odoo
+      POSTGRES_PASSWORD: ${ODOO_DB_PASSWORD:?Generate ODOO_DB_PASSWORD in .env}
       POSTGRES_DB: postgres
     volumes:
       - odoo_db_data:/var/lib/postgresql/data

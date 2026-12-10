@@ -75,6 +75,26 @@ SMTP_USER=you@gmail.com
 SMTP_PASSWORD=              # Use app-specific password
 ```
 
+## Generate Deployment Credentials Automatically
+
+For templates that require generated credentials, create a private `.env` file before starting Docker Compose. From the repository root, run the generator with the exact variables required by the selected template:
+
+```bash
+python3 scripts/generate-secrets.py --vars POSTGRES_PASSWORD,PLANE_SECRET_KEY --output .env
+```
+
+Use the variable names shown in the selected Compose template. The generator uses Python's cryptographically secure random source, writes URL-safe values, creates the file with owner-only permissions where supported, never prints secret values, and refuses to overwrite an existing file. Back up existing credentials before rotating them; changing database passwords on an existing volume without coordinating the application and database can break connectivity.
+
+Keep `.env` out of Git. The Compose templates use required-variable interpolation so a missing secret stops startup instead of silently falling back to a known password.
+
+## Credentials in the one-click installers
+
+The hardened installers for Activepieces, Affine, Akaunting, GlitchTip, Keycloak, Odoo, Plane, RustFS, Plausible, and n8n generate a private `.env` file on first run. They use OpenSSL's cryptographic random generator, set restrictive file permissions, never print secret values, and stop if OpenSSL is unavailable.
+
+An existing `.env` is never overwritten. The installer checks that every required variable is present and non-empty, then preserves the existing values. Back up and rotate credentials deliberately; changing a database password on an existing volume without updating the application and database together can break the deployment.
+
+The installer-generated values are hex-encoded to avoid URL and Compose interpolation characters. If you manage a Compose file manually, generate the exact variables required by that template with `scripts/generate-secrets.py` as shown above.
+
 ## Default Values (Fallbacks)
 
 Use the `:-` syntax for non-sensitive defaults:
@@ -151,3 +171,8 @@ docker compose --env-file .env.staging up -d
 
 → [Monitoring & Observability](/concepts/monitoring) — Know when things break
 → [Docker in 10 Minutes](/concepts/docker-basics) — Review the fundamentals
+
+
+### Supabase self-hosted deployment credentials
+
+The full Supabase deployment installer generates a private `.env` file with a database password, a JWT signing secret, and legacy HS256 `ANON_KEY` / `SERVICE_ROLE_KEY` values (the Compose template's `SERVICE_KEY` alias uses the same service-role token). The installer uses a pinned copy of the repository's standard-library generator, preserves complete existing configuration, refuses symlink or incomplete `.env` files, and never prints credential values. The minimal Supabase template generates its database password and JWT secret locally. Both Compose variants require these values rather than shipping reusable defaults.

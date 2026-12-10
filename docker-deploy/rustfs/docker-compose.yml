@@ -16,8 +16,8 @@ services:
       - "9000:9000" # S3 API
       - "9001:9001" # Web Console
     environment:
-      - RUSTFS_ACCESS_KEY=admin
-      - RUSTFS_SECRET_KEY=changeme123
+      - RUSTFS_ACCESS_KEY=${RUSTFS_ACCESS_KEY:?Generate RUSTFS_ACCESS_KEY in .env}
+      - RUSTFS_SECRET_KEY=${RUSTFS_SECRET_KEY:?Generate RUSTFS_SECRET_KEY in .env}
       - RUSTFS_VOLUMES=/data
       - RUSTFS_ADDRESS=:9000
       - RUSTFS_CONSOLE_ADDRESS=:9001

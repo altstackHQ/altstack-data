@@ -21,7 +21,7 @@ services:
       timeout: 5s
       retries: 3
     environment:
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}
       PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       - supabase_db_data:/var/lib/postgresql/data
@@ -41,9 +41,9 @@ services:
       retries: 3
     environment:
       GOTRUE_DB_DRIVER: postgres
-      GOTRUE_DB_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/postgres?sslmode=disable
+      GOTRUE_DB_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}@db:5432/postgres
       GOTRUE_SITE_URL: ${SITE_URL:-http://localhost:3000}
-      GOTRUE_JWT_SECRET: ${JWT_SECRET:-super-secret-jwt-token-don-not-use-in-prod}
+      GOTRUE_JWT_SECRET: ${JWT_SECRET:?Generate JWT_SECRET in .env}
     networks:
       - supabase_net
 
@@ -54,7 +54,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      PGRST_DB_URI: postgres://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/postgres
+      PGRST_DB_URI: postgres://postgres:${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}@db:5432/postgres
       PGRST_DB_SCHEMA: public
       PGRST_DB_ANON_ROLE: anon
     networks:
@@ -68,8 +68,8 @@ services:
         condition: service_healthy
     environment:
       DB_HOST: db
-      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      JWT_SECRET: ${JWT_SECRET:-super-secret-jwt-token-don-not-use-in-prod}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?Generate JWT_SECRET in .env}
     networks:
       - supabase_net
 
@@ -80,10 +80,10 @@ services:
       db:
         condition: service_healthy
     environment:
-      ANON_KEY: ${ANON_KEY}
-      SERVICE_KEY: ${SERVICE_KEY}
-      PGRST_JWT_SECRET: ${JWT_SECRET:-super-secret-jwt-token-don-not-use-in-prod}
-      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/postgres
+      ANON_KEY: ${ANON_KEY:?Generate ANON_KEY in .env}
+      SERVICE_KEY: ${SERVICE_KEY:?Generate SERVICE_KEY in .env}
+      PGRST_JWT_SECRET: ${JWT_SECRET:?Generate JWT_SECRET in .env}
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}@db:5432/postgres
     networks:
       - supabase_net
 

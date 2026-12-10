@@ -27,9 +27,9 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgres://plane:plane@plane-db:5432/plane
+      - DATABASE_URL=postgres://plane:${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}@plane-db:5432/plane
       - REDIS_URL=redis://plane-redis:6379/
-      - SECRET_KEY=replace-me-with-a-secure-key
+      - SECRET_KEY=${PLANE_SECRET_KEY:?Generate PLANE_SECRET_KEY in .env}
 
   plane-db:
     image: postgres:15-alpine
@@ -37,7 +37,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=plane
-      - POSTGRES_PASSWORD=plane
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}
       - POSTGRES_DB=plane
     volumes:
       - plane_db_data:/var/lib/postgresql/data

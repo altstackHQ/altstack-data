@@ -20,7 +20,7 @@ services:
       - DB_HOST=db
       - DB_DATABASE=akaunting
       - DB_USERNAME=akaunting
-      - DB_PASSWORD=akaunting
+      - DB_PASSWORD=${AKAUNTING_DB_PASSWORD:?Generate AKAUNTING_DB_PASSWORD in .env}
 
   db:
     image: mariadb:10.6
@@ -29,8 +29,8 @@ services:
     environment:
       - MYSQL_DATABASE=akaunting
       - MYSQL_USER=akaunting
-      - MYSQL_PASSWORD=akaunting
-      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_PASSWORD=${AKAUNTING_DB_PASSWORD:?Generate AKAUNTING_DB_PASSWORD in .env}
+      - MYSQL_ROOT_PASSWORD=${AKAUNTING_DB_ROOT_PASSWORD:?Generate AKAUNTING_DB_ROOT_PASSWORD in .env}
     volumes:
       - akaunting_db_data:/var/lib/mysql
 

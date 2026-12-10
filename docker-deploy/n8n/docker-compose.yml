@@ -17,10 +17,11 @@ services:
     environment:
       - N8N_BASIC_AUTH_ACTIVE=true
       - N8N_BASIC_AUTH_USER=admin
-      - N8N_BASIC_AUTH_PASSWORD=password
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_BASIC_AUTH_PASSWORD:?Generate N8N_BASIC_AUTH_PASSWORD in .env}
       - N8N_HOST=localhost
       - N8N_PORT=5678
       - N8N_PROTOCOL=http
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:?Generate N8N_ENCRYPTION_KEY in .env}
       - NODE_ENV=production
       - WEBHOOK_URL=http://localhost:5678/
     volumes:

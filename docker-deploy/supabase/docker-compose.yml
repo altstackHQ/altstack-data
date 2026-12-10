@@ -13,7 +13,7 @@ services:
     container_name: supabase-db
     restart: unless-stopped
     environment:
-      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}
       - POSTGRES_DB=postgres
       - POSTGRES_USER=postgres
     volumes:
@@ -24,8 +24,9 @@ services:
     container_name: supabase-auth
     restart: unless-stopped
     environment:
-      - GOTRUE_DB_DATABASE_URL=postgres://postgres:postgres@db:5432/postgres
+      - GOTRUE_DB_DATABASE_URL=postgres://postgres:${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in .env}@db:5432/postgres
       - GOTRUE_SITE_URL=http://localhost:3000
+      - GOTRUE_JWT_SECRET=${JWT_SECRET:?Generate JWT_SECRET in .env}
 
 volumes:
   supabase_db_data:
