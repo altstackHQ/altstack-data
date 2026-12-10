@@ -78,6 +78,33 @@ def restore_snapshot(catalog_path: Path, snapshot_path: Path) -> list[str]:
     if not isinstance(records, dict):
         raise ValueError("Sentinel snapshot 'records' must be an object")
 
+    catalog_slugs = {record["slug"] for record in catalog}
+    snapshot_slugs: set[str] = set()
+    for slug, values in records.items():
+        if not isinstance(slug, str) or not slug.strip():
+            raise ValueError("Sentinel snapshot contains an invalid slug")
+        if not isinstance(values, dict) or not values:
+            raise ValueError(f"Malformed snapshot entry for {slug}")
+        unknown_fields = set(values) - set(PROTECTED_FIELDS)
+        if unknown_fields:
+            raise ValueError(f"Snapshot entry for {slug} contains unsupported fields")
+        for field, value in values.items():
+            if (
+                not isinstance(value, list)
+                or not value
+                or any(not isinstance(item, str) or not item.strip() for item in value)
+            ):
+                raise ValueError(
+                    f"Snapshot field {field} for {slug} must be a non-empty list of non-empty strings"
+                )
+        snapshot_slugs.add(slug)
+
+    missing_slugs = sorted(snapshot_slugs - catalog_slugs)
+    if missing_slugs:
+        raise ValueError(
+            "Catalog is missing snapshotted records: " + ", ".join(missing_slugs)
+        )
+
     restored: list[str] = []
     for record in catalog:
         original = records.get(record["slug"])
