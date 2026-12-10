@@ -1,4 +1,5 @@
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -19,7 +20,26 @@ APPS = {
     "plausible": ["POSTGRES_PASSWORD", "SECRET_KEY_BASE"],
 }
 ROOTS = ("deployments", "docker-deploy")
-BASH = shutil.which("bash")
+
+
+def usable_bash():
+    candidate = shutil.which("bash")
+    if not candidate:
+        return None
+    try:
+        result = subprocess.run(
+            [candidate, "--version"],
+            text=True,
+            capture_output=True,
+            check=False,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return candidate if result.returncode == 0 else None
+
+
+BASH = usable_bash()
 
 
 def write_executable(path: Path, content: str) -> None:
@@ -47,7 +67,52 @@ def run_installer(installer: Path, cwd: Path, bin_dir: Path):
     )
 
 
-@unittest.skipUnless(BASH, "Bash is required to exercise the deployment installers")
+class InstallerStaticTests(unittest.TestCase):
+    def test_all_hardened_installers_and_compose_files_use_the_required_secrets(self):
+        insecure_defaults = (
+            "changeme123",
+            "ChangeMeChangeMe",
+            "replace-me-with-a-secure-random-string",
+            "POSTGRES_PASSWORD: affine",
+            "POSTGRES_PASSWORD: odoo",
+            "RUSTFS_ACCESS_KEY=admin",
+            "RUSTFS_SECRET_KEY=changeme123",
+            "POSTGRES_PASSWORD=postgres",
+            "POSTGRES_PASSWORD=plausible",
+        )
+        for root_name in ROOTS:
+            for app, required in APPS.items():
+                with self.subTest(root=root_name, app=app):
+                    installer = (ROOT / root_name / app / "install.sh").read_text(encoding="utf-8")
+                    compose = (ROOT / root_name / app / "docker-compose.yml").read_text(encoding="utf-8")
+                    self.assertIn("set -euo pipefail", installer)
+                    self.assertIn("ensure_env()", installer)
+                    self.assertIn("ensure_env " + " ".join(required), installer)
+                    self.assertIn("umask 077", installer)
+                    self.assertIn("openssl rand -hex 32", installer)
+                    self.assertIn("chmod 600 .env", installer)
+                    self.assertTrue(all(value not in installer for value in insecure_defaults))
+                    self.assertTrue(all(value not in compose for value in insecure_defaults))
+                    placeholders = set(re.findall(r"\$\{([A-Z][A-Z0-9_]*)", compose))
+                    self.assertTrue(set(required).issubset(placeholders), (required, placeholders))
+
+    def test_installer_scripts_have_valid_bash_syntax_when_bash_is_available(self):
+        if not BASH:
+            self.skipTest("No usable Bash interpreter is available on this machine.")
+        for root_name in ROOTS:
+            for app in APPS:
+                installer = ROOT / root_name / app / "install.sh"
+                result = subprocess.run(
+                    [BASH, "-n", str(installer)],
+                    text=True,
+                    capture_output=True,
+                    check=False,
+                    timeout=10,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+@unittest.skipUnless(BASH, "A usable Bash interpreter is required to execute deployment installers")
 class InstallerSecretTests(unittest.TestCase):
     def test_all_hardened_installers_generate_private_env_and_preserve_it(self):
         fake_openssl = (
@@ -95,7 +160,6 @@ class InstallerSecretTests(unittest.TestCase):
 
     def test_existing_incomplete_env_fails_without_overwriting_it(self):
         app = "activepieces"
-        required = APPS[app]
         with tempfile.TemporaryDirectory() as temp:
             work = Path(temp)
             bin_dir = work / "bin"
