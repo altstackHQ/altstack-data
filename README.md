@@ -25,7 +25,8 @@ AltStack Data does that work once, in plain JSON and Docker Compose. Every recor
 | 📦 | **170 records** | 50 proprietary products + 120 open-source alternatives |
 | 🏷️ | **33 categories** | From AI & LLMs to CRM, analytics, and design tools |
 | 🐳 | **231 Compose files** | 163 files across 153 `docker-deploy/` template directories + 68 `deployments/` bundles |
-| 🧰 | **153 template directories** | 96 catalog-linked templates + 57 standalone recipes |\n| 📚 | **65 deployment guides** | Nextra docs source, per-tool setup walkthroughs |
+| 🧰 | **153 template directories** | 96 catalog-linked templates + 57 standalone recipes |
+| 📚 | **65 deployment guides** | Nextra docs source, per-tool setup walkthroughs |
 | 📝 | **18 blog posts + 5 curated stacks** | Long-form comparisons and opinionated starter bundles |
 | 🔄 | **Source of truth** | [`data/tools.json`](data/tools.json), refreshed nightly |
 
