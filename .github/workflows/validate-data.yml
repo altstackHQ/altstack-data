@@ -40,7 +40,7 @@ jobs:
           runtime_files="$(git ls-files 'deployments/rocketchat/data/db/**')"
           if [ -n "$runtime_files" ]; then
             echo "::error::Runtime MongoDB database files must never be committed."
-            printf '%s\\n' "$runtime_files"
+            printf '%s\n' "$runtime_files"
             exit 1
           fi
           grep -Fxq 'data/db/' deployments/rocketchat/.gitignore
