@@ -203,12 +203,12 @@ class SupabaseInstallerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             work = Path(temp)
             bin_dir = work / "bin"
-            fake_tools(bin_dir, "#!/bin/sh\\nexit 0\\n")
+            fake_tools(bin_dir, "#!/bin/sh\nexit 0\n")
             write_executable(
                 bin_dir / "curl",
-                "#!/bin/sh\\n"
-                "[ \"$1\" = -fsSL ] && [ \"$3\" = -o ] || exit 2\\n"
-                "cp \"$SUPABASE_GENERATOR_SOURCE\" \"$4\"\\n",
+                "#!/bin/sh\n"
+                "[ \"$1\" = -fsSL ] && [ \"$3\" = -o ] || exit 2\n"
+                "cp \"$SUPABASE_GENERATOR_SOURCE\" \"$4\"\n",
             )
             env = os.environ.copy()
             env["PATH"] = str(bin_dir) + os.pathsep + env.get("PATH", "")
@@ -242,7 +242,7 @@ class SupabaseInstallerTests(unittest.TestCase):
                 self.assertEqual(stat.S_IMODE(env_file.stat().st_mode), 0o600)
 
             original = env_file.read_bytes()
-            write_executable(bin_dir / "curl", "#!/bin/sh\\nexit 99\\n")
+            write_executable(bin_dir / "curl", "#!/bin/sh\nexit 99\n")
             rerun = subprocess.run(
                 [BASH, str(installer)], cwd=work, env=env, text=True,
                 capture_output=True, check=False, timeout=30,
@@ -256,11 +256,11 @@ class SupabaseInstallerTests(unittest.TestCase):
             app_dir = work / "supabase-deploy"
             app_dir.mkdir()
             env_file = app_dir / ".env"
-            original = b"POSTGRES_PASSWORD=keep-this-file\\n"
+            original = b"POSTGRES_PASSWORD=keep-this-file\n"
             env_file.write_bytes(original)
             bin_dir = work / "bin"
-            fake_tools(bin_dir, "#!/bin/sh\\nexit 99\\n")
-            write_executable(bin_dir / "curl", "#!/bin/sh\\nexit 99\\n")
+            fake_tools(bin_dir, "#!/bin/sh\nexit 99\n")
+            write_executable(bin_dir / "curl", "#!/bin/sh\nexit 99\n")
             env = os.environ.copy()
             env["PATH"] = str(bin_dir) + os.pathsep + env.get("PATH", "")
             env["SUPABASE_GENERATOR_SOURCE"] = str(ROOT / "scripts" / "generate-supabase-env.py")
@@ -278,9 +278,9 @@ class SupabaseInstallerTests(unittest.TestCase):
             bin_dir = work / "bin"
             fake_tools(
                 bin_dir,
-                "#!/bin/sh\\n"
-                "[ \"$1\" = rand ] && [ \"$2\" = -hex ] && [ \"$3\" = 32 ] || exit 2\\n"
-                "printf '%064d' 0\\n",
+                "#!/bin/sh\n"
+                "[ \"$1\" = rand ] && [ \"$2\" = -hex ] && [ \"$3\" = 32 ] || exit 2\n"
+                "printf '%064d' 0\n",
             )
             installer = ROOT / "docker-deploy" / "supabase" / "install.sh"
             result = run_installer(installer, work, bin_dir)
@@ -296,7 +296,7 @@ class SupabaseInstallerTests(unittest.TestCase):
             self.assertTrue(all(value not in result.stdout + result.stderr for value in values.values()))
 
             original = env_file.read_bytes()
-            write_executable(bin_dir / "openssl", "#!/bin/sh\\nexit 99\\n")
+            write_executable(bin_dir / "openssl", "#!/bin/sh\nexit 99\n")
             rerun = run_installer(installer, work, bin_dir)
             self.assertEqual(rerun.returncode, 0, rerun.stdout + rerun.stderr)
             self.assertEqual(env_file.read_bytes(), original)
