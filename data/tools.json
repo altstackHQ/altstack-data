@@ -3385,6 +3385,33 @@
     "last_commit": "2026-10-08T08:57:37Z"
   },
   {
+    "slug": "hookcut-mcp",
+    "name": "Hookcut",
+    "category": "AI Video Generation",
+    "is_open_source": true,
+    "github_repo": "CancelYourSaas/hookcut-mcp",
+    "website": "https://cancelyoursaas.com",
+    "description": "Free MIT-licensed MCP server that turns long videos (podcasts, interviews, talks, demos) into branded, captioned vertical shorts locally with word-timed transcripts, speaker tracking, and 7 animated caption styles.",
+    "pros": [
+      "Runs locally on your own machine with no per-minute fees or watermarks",
+      "Word-accurate cuts, speaker tracking, split podcast layouts, and 7 caption styles",
+      "Works via npx (@cancelyoursaas/hookcut-mcp) with any MCP client"
+    ],
+    "cons": [
+      "Requires uv and ffmpeg with libass installed locally",
+      "Newly released project with a small community so far"
+    ],
+    "language": "Python",
+    "license": "MIT",
+    "tags": [
+      "AI",
+      "Video",
+      "MCP"
+    ],
+    "hosting_type": "self-hosted",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=cancelyoursaas.com"
+  },
+  {
     "slug": "flux",
     "name": "FLUX",
     "category": "AI Image Generation",
