@@ -1820,7 +1820,8 @@
     "website": "https://www.docusign.com",
     "description": "The world's #1 way to sign electronically on practically any device, from almost anywhere, at any time.",
     "alternatives": [
-      "documenso"
+      "documenso",
+      "pitchseal"
     ],
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=docusign.com",
     "avg_monthly_cost": 25,
@@ -5764,5 +5765,27 @@
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "pitchseal",
+    "name": "PitchSeal",
+    "category": "Legal",
+    "is_open_source": true,
+    "github_repo": "Bibarud/pitchseal",
+    "stars": 1,
+    "website": "https://github.com/Bibarud/pitchseal",
+    "description": "Open-source, self-hosted alternative to PandaDoc, Qwilr, and DocuSign in a single Rust (Axum + SQLite WAL) binary with interactive proposals, dynamic pricing tables, SHA-256 e-signatures, client onboarding, Kanban pipeline board, and a native /mcp server.",
+    "pros": [
+      "Single Rust binary with SQLite WAL and Docker support (zero seat tax)",
+      "Interactive web proposals with dynamic pricing tables and SHA-256 e-signatures",
+      "Built-in 3-step client onboarding, Kanban pipeline board, CSV export, and /mcp server"
+    ],
+    "cons": [
+      "Newer project with a growing ecosystem"
+    ],
+    "last_commit": "2026-12-14T00:00:00Z",
+    "language": "Rust",
+    "license": "MIT",
+    "logo_url": "https://raw.githubusercontent.com/Bibarud/pitchseal/main/web/assets/pitchseal-mark.png"
   }
 ]
