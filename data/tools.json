@@ -5682,6 +5682,38 @@
     "last_commit": "2026-10-29T18:02:24Z"
   },
   {
+    "slug": "a7s-builder",
+    "name": "a7S Builder",
+    "category": "AI Coding",
+    "is_open_source": true,
+    "github_repo": "A7s-AI/a7s-builder",
+    "website": "https://builder.a7s.ai",
+    "description": "MIT open-source, wish-driven full-stack product builder and SaaS starter for coding agents (Codex, Claude Code, Orca, Antigravity). Scaffolds TanStack Start + Cloudflare Workers, D1, R2, and Containers apps with multi-gateway billing, an atomic D1 credit ledger, 8 built-in languages, and optional A7s.ai analytics.",
+    "pros": [
+      "MIT-licensed and deployed to your own Cloudflare account, with a Docker-free $0 local preview (no API keys or merchant accounts required to start)",
+      "Agent-native workflow: ships START.md, AGENTS.md/CLAUDE.md, incremental --add modules that preserve custom homepages, and an external Streamable HTTP /mcp + REST API",
+      "Full-loop commerce wired for Stripe, Dodo Payments, and Waffo Pancake across subscriptions, credit packs, and one-time unlocks, backed by an atomic D1 credit ledger and workspace isolation",
+      "Built-in 8-language UI, marketing shell, legal pages, and transactional emails, plus optional cookieless A7s.ai analytics"
+    ],
+    "cons": [
+      "Opinionated toward TanStack Start on Cloudflare Workers, D1, R2, and Containers rather than traditional Docker Compose or PostgreSQL servers",
+      "Relatively new open-source project, so the community and third-party ecosystem are still growing",
+      "Going live requires your own Cloudflare account plus third-party accounts and API keys for AI model providers, payment gateways, and optional analytics"
+    ],
+    "stars": 112,
+    "language": "TypeScript",
+    "license": "MIT",
+    "tags": [
+      "AI",
+      "Coding",
+      "Cloudflare",
+      "Self-Hosted"
+    ],
+    "hosting_type": "self-hosted",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain_url=https://builder.a7s.ai",
+    "last_commit": "2026-12-15T07:35:57Z"
+  },
+  {
     "slug": "next-vibe",
     "name": "next-vibe",
     "category": "AI Interfaces",
