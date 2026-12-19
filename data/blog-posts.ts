@@ -241,7 +241,7 @@ Explore the [self-hosted deployment guides](/self-hosted) for step-by-step Docke
     {
         slug: 'self-host-supabase-complete-guide',
         title: 'Self-Host Supabase: Complete Docker Deployment Guide 2026',
-        description: 'Step-by-step guide to self-hosting Supabase with Docker. Configure PostgreSQL, Auth, Storage, and Realtime. Production-ready setup with SSL and backups.',
+        description: 'Step-by-step guide to self-hosting Supabase with Docker. Configure PostgreSQL, Auth, Storage, and Realtime. A starting setup with SSL and backups.',
         date: '2026-03-01',
         author: 'The AltStack',
         category: 'Self-Hosting',
@@ -257,7 +257,7 @@ Self-hosting Supabase gives you:
 - **No usage limits** on API calls, storage, or bandwidth
 - **Compliance** for HIPAA, GDPR, and data residency requirements
 
-This guide walks through a production-ready Docker deployment.
+This guide walks through a Docker deployment you can build on.
 
 ## Prerequisites
 
@@ -482,7 +482,7 @@ Self-hosting breaks even almost immediately and scales linearly with your VPS co
 ## Next Steps
 
 1. Set up [automated backups to S3](/self-hosted) for disaster recovery
-2. Add [monitoring with Grafana](/self-hosted/grafana) for visibility
+2. Add [monitoring with Grafana](/self-hosted) for visibility
 3. Configure [Cloudflare or Caddy](/self-hosted) for SSL and DDoS protection
 4. Review the [Supabase security checklist](https://supabase.com/docs/guides/self-hosting)
 
@@ -1751,7 +1751,7 @@ Compare [other password managers](/alternative-to/bitwarden) on The AltStack tod
         author: 'The AltStack',
         category: 'Productivity',
         tags: ['Notion', 'Outline', 'BookStack', 'HedgeDoc', 'Wiki', 'Open Source'],
-        relatedTools: ['outline', 'bookstack', 'hedgedoc', 'notion', 'confluence'],
+        relatedTools: ['outline', 'bookstack', 'notion', 'confluence'],
         content: `# Outline vs Hedgedoc vs BookStack: Open Source Notion Replacements
 
 Notion transformed how we think about documentation, but its proprietary format and lack of a true offline mode are significant drawbacks for many. Open-source alternatives offer similar collaborative power with the added benefit of data sovereignty.

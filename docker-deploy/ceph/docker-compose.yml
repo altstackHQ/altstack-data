@@ -22,7 +22,7 @@ services:
       - CEPH_PUBLIC_NETWORK=0.0.0.0/0
       - CEPH_DEMO_UID=demo
       - CEPH_DEMO_ACCESS_KEY=demo
-      - CEPH_DEMO_SECRET_KEY=demo
+      - CEPH_DEMO_SECRET_KEY=${CEPH_DEMO_SECRET_KEY:?Set CEPH_DEMO_SECRET_KEY in .env}
       - CEPH_DEMO_BUCKET=demobucket
       - DEMO_DAEMONS=all
     volumes:

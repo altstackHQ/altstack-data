@@ -34,69 +34,90 @@ version: '3.8'
 
 services:
   affine:
-    image: ghcr.io/toeverything/affine-graphql:latest # Using official as fallback but custom build setup exists in Dockerfile
-    container_name: affine
-    ports:
-      - "3000:3000"
-    environment:
-      - DATABASE_URL=postgres://affine:affine@db:5432/affine
-      - REDIS_URL=redis://redis:6379
-      - NODE_ENV=production
+    image: ghcr.io/toeverything/affine:0.27.4
+    container_name: affine_server
+    restart: unless-stopped
     depends_on:
-      db:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      affine_migration:
+        condition: service_completed_successfully
+    ports:
+      - "3010:3010"
+    environment:
+      - REDIS_SERVER_HOST=redis
+      - DATABASE_URL=postgresql://affine:${AFFINE_DB_PASSWORD:?Set AFFINE_DB_PASSWORD in .env}@postgres:5432/affine
+      - AFFINE_INDEXER_ENABLED=false
+    volumes:
+      - ./data/storage:/root/.affine/storage
+      - ./config:/root/.affine/config
+
+  affine_migration:
+    image: ghcr.io/toeverything/affine:0.27.4
+    container_name: affine_migration_job
+    restart: "no"
+    command: ["sh","-c","node ./scripts/self-host-predeploy.js"]
+    depends_on:
+      postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
-    networks:
-      - affine_net
-    healthcheck:
-      test: [ "CMD", "curl", "-f", "http://localhost:3000/" ]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-
-  db:
-    image: postgres:15-alpine
-    container_name: affine-db
     environment:
-      POSTGRES_USER: affine
-      POSTGRES_PASSWORD: affine
-      POSTGRES_DB: affine
+      - REDIS_SERVER_HOST=redis
+      - DATABASE_URL=postgresql://affine:${AFFINE_DB_PASSWORD:?Set AFFINE_DB_PASSWORD in .env}@postgres:5432/affine
+      - AFFINE_INDEXER_ENABLED=false
     volumes:
-      - affine_db_data:/var/lib/postgresql/data
-    networks:
-      - affine_net
-    healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U affine" ]
-      interval: 5s
-      timeout: 5s
-      retries: 5
+      - ./data/storage:/root/.affine/storage
+      - ./config:/root/.affine/config
 
   redis:
     image: redis:7-alpine
-    container_name: affine-redis
-    networks:
-      - affine_net
+    container_name: affine_redis
+    restart: unless-stopped
     healthcheck:
-      test: [ "CMD", "redis-cli", "ping" ]
-      interval: 5s
+      test: ["CMD","redis-cli","--raw","incr","ping"]
+      interval: 10s
       timeout: 5s
       retries: 5
 
-networks:
-  affine_net:
-    driver: bridge
-
-volumes:
-  affine_db_data:
-    name: affine_db_data
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: affine_postgres
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","pg_isready","-U","affine","-d","affine"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - POSTGRES_USER=affine
+      - POSTGRES_DB=affine
+      - POSTGRES_PASSWORD=${AFFINE_DB_PASSWORD:?Set AFFINE_DB_PASSWORD in .env}
+      - POSTGRES_INITDB_ARGS=--data-checksums
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "AFFINE_DB_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your affine stack is running."

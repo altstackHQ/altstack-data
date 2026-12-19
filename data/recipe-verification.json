@@ -1,0 +1,2780 @@
+{
+  "checkerVersion": 1,
+  "generatedAt": "2026-12-19T14:14:32.361Z",
+  "mode": {
+    "network": true,
+    "composeConfig": true
+  },
+  "summary": {
+    "recipes": 85,
+    "pass": 15,
+    "warn": 70,
+    "fail": 0,
+    "bootTested": 12,
+    "findingsByRule": {
+      "image-unpinned": 75,
+      "stateful-no-volume": 8,
+      "docker-socket": 3,
+      "privileged": 1
+    }
+  },
+  "recipes": {
+    "activepieces": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 3,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "activepieces",
+          "message": "\"activepieces/activepieces:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "stateful-no-volume",
+          "severity": "warn",
+          "service": "redis",
+          "message": "\"redis:alpine\" stores data but \"redis\" mounts no volume, so the data is lost when the container is recreated."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "activepieces/activepieces:latest": {
+          "exists": true
+        },
+        "postgres:14-alpine": {
+          "exists": true
+        },
+        "redis:alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "ACTIVEPIECES_DB_PASSWORD"
+      ]
+    },
+    "affine": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 4,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "stateful-no-volume",
+          "severity": "warn",
+          "service": "redis",
+          "message": "\"redis:7-alpine\" stores data but \"redis\" mounts no volume, so the data is lost when the container is recreated."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ghcr.io/toeverything/affine:0.27.4": {
+          "exists": true
+        },
+        "redis:7-alpine": {
+          "exists": true
+        },
+        "pgvector/pgvector:pg16": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "AFFINE_DB_PASSWORD"
+      ]
+    },
+    "akaunting": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "akaunting",
+          "message": "\"akaunting/akaunting:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "akaunting/akaunting:latest": {
+          "exists": true
+        },
+        "mariadb:10.6": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "AKAUNTING_DB_PASSWORD",
+        "AKAUNTING_DB_ROOT_PASSWORD"
+      ]
+    },
+    "appsmith": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "appsmith",
+          "message": "\"appsmith/appsmith-ce:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "appsmith/appsmith-ce:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "appwrite": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "appwrite",
+          "message": "\"appwrite/appwrite:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "appwrite/appwrite:latest": {
+          "exists": true
+        },
+        "mariadb:10.7": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "APPWRITE_DB_ROOT_PASSWORD"
+      ]
+    },
+    "archivebox": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "archivebox",
+          "message": "\"archivebox/archivebox:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "archivebox/archivebox:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "authentik": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 3,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "postgres:16-alpine": {
+          "exists": true
+        },
+        "ghcr.io/goauthentik/server:2026.11.1": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "PG_PASS",
+        "AUTHENTIK_SECRET_KEY"
+      ]
+    },
+    "bitwarden": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "bitwarden",
+          "message": "\"vaultwarden/server:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "vaultwarden/server:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "calcom": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "calcom",
+          "message": "\"calcom/cal.com:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "calcom/cal.com:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "ceph": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "ceph",
+          "message": "\"quay.io/ceph/demo:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "privileged",
+          "severity": "warn",
+          "service": "ceph",
+          "message": "Service \"ceph\" runs privileged, which removes most container isolation. Keep this only if the tool needs it."
+        }
+      ],
+      "notes": [],
+      "imageChecks": {
+        "quay.io/ceph/demo:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "CEPH_DEMO_SECRET_KEY"
+      ]
+    },
+    "changedetectionio": {
+      "status": "warn",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T13:15:33.816Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "changedetection",
+          "message": "\"dgtlmoon/changedetection.io:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "dgtlmoon/changedetection.io:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "chaskiq": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "chaskiq",
+          "message": "\"chaskiq/chaskiq:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "chaskiq/chaskiq:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "clickhouse": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "clickhouse/clickhouse-server:25.8": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "CLICKHOUSE_PASSWORD"
+      ]
+    },
+    "coder": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "docker-socket",
+          "severity": "warn",
+          "service": "coder",
+          "message": "Service \"coder\" mounts the Docker socket, which gives it control of the whole server. Keep this only if the tool needs it."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "coder",
+          "message": "\"ghcr.io/coder/coder:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ghcr.io/coder/coder:latest": {
+          "exists": true
+        },
+        "postgres:13": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "CODER_DB_PASSWORD"
+      ]
+    },
+    "coolify": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "docker-socket",
+          "severity": "warn",
+          "service": "coolify",
+          "message": "Service \"coolify\" mounts the Docker socket, which gives it control of the whole server. Keep this only if the tool needs it."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "coolify",
+          "message": "\"ghcr.io/coollabsio/coolify:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ghcr.io/coollabsio/coolify:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "dashy": {
+      "status": "warn",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T11:25:28.075Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "dashy",
+          "message": "\"lissy93/dashy:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "lissy93/dashy:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "deepseek": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "ollama-deepseek",
+          "message": "\"ollama/ollama:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ollama/ollama:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "docmost": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "docmost",
+          "message": "\"docmost/docmost\" has no version tag, so Docker pulls \"latest\". Pin a version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "docmost/docmost": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "documenso": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "documenso",
+          "message": "\"documenso/documenso:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "documenso/documenso:latest": {
+          "exists": true
+        },
+        "postgres:15-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "DOCUMENSO_DB_PASSWORD",
+        "DOCUMENSO_NEXTAUTH_SECRET"
+      ]
+    },
+    "dokku": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "dokku",
+          "message": "\"dokku/dokku:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "dokku/dokku:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "erpnext": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "erpnext",
+          "message": "\"frappe/erpnext-worker:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "frappe/erpnext-worker:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "filebrowser": {
+      "status": "warn",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T11:26:28.170Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "filebrowser",
+          "message": "\"filebrowser/filebrowser:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "filebrowser/filebrowser:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "flowise": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "flowise",
+          "message": "\"flowiseai/flowise:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "flowiseai/flowise:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "freebuff2api": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "golang:alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "freecad": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "freecad",
+          "message": "\"lscr.io/linuxserver/freecad:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "lscr.io/linuxserver/freecad:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "garage": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "garage",
+          "message": "\"ghcr.io/deuxfleurs-org/garage:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ghcr.io/deuxfleurs-org/garage:latest": {
+          "exists": null,
+          "reason": "requires-login"
+        }
+      },
+      "requiredEnv": []
+    },
+    "gemma": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "ollama-gemma",
+          "message": "\"ollama/ollama:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ollama/ollama:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "geoflow": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "postgres",
+          "message": "\"postgres:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "php:7.4-apache": {
+          "exists": true
+        },
+        "postgres:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "GEOFLOW_DB_PASSWORD"
+      ]
+    },
+    "gimp": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "gimp",
+          "message": "\"linuxserver/gimp:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "linuxserver/gimp:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "gitea": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "server",
+          "message": "\"gitea/gitea:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "gitea/gitea:latest": {
+          "exists": true
+        },
+        "postgres:14-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "GITEA_DB_PASSWORD"
+      ]
+    },
+    "glitchtip": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 3,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "glitchtip",
+          "message": "\"glitchtip/glitchtip:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "stateful-no-volume",
+          "severity": "warn",
+          "service": "redis",
+          "message": "\"redis:alpine\" stores data but \"redis\" mounts no volume, so the data is lost when the container is recreated."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "glitchtip/glitchtip:latest": {
+          "exists": true
+        },
+        "postgres:14": {
+          "exists": true
+        },
+        "redis:alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "GLITCHTIP_DB_PASSWORD",
+        "GLITCHTIP_SECRET_KEY"
+      ]
+    },
+    "gogs": {
+      "status": "warn",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T14:09:31.210Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "gogs",
+          "message": "\"gogs/gogs:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "gogs/gogs:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "GOGS_DB_PASSWORD"
+      ]
+    },
+    "homebutler": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {},
+      "requiredEnv": []
+    },
+    "homepage": {
+      "status": "warn",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T11:27:32.522Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "homepage",
+          "message": "\"ghcr.io/gethomepage/homepage:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ghcr.io/gethomepage/homepage:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "i-built-a-social-media-management-tool-in-3-weeks-with-claud": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "docker-socket",
+          "severity": "warn",
+          "service": "brightbean-studio",
+          "message": "Service \"brightbean-studio\" mounts the Docker socket, which gives it control of the whole server. Keep this only if the tool needs it."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "postgres",
+          "message": "\"postgres:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "python:3.12": {
+          "exists": true
+        },
+        "postgres:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "BRIGHTBEAN_DB_PASSWORD"
+      ]
+    },
+    "immich": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 4,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "stateful-no-volume",
+          "severity": "warn",
+          "service": "immich-redis",
+          "message": "\"docker.io/valkey/valkey:9\" stores data but \"immich-redis\" mounts no volume, so the data is lost when the container is recreated."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ghcr.io/immich-app/immich-server:v4.0.0": {
+          "exists": true
+        },
+        "ghcr.io/immich-app/immich-machine-learning:v4.0.0": {
+          "exists": true
+        },
+        "docker.io/valkey/valkey:9": {
+          "exists": true
+        },
+        "ghcr.io/immich-app/postgres:19-vectorchord1.5.0": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "IMMICH_DB_PASSWORD"
+      ]
+    },
+    "jitsi-meet": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 5,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "busybox:1.37": {
+          "exists": true
+        },
+        "ghcr.io/jitsi/web:stable-11248": {
+          "exists": true
+        },
+        "ghcr.io/jitsi/prosody:stable-11248": {
+          "exists": true
+        },
+        "ghcr.io/jitsi/jicofo:stable-11248": {
+          "exists": true
+        },
+        "ghcr.io/jitsi/jvb:stable-11248": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "JICOFO_AUTH_PASSWORD",
+        "JVB_AUTH_PASSWORD"
+      ]
+    },
+    "kdenlive": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "kdenlive",
+          "message": "\"lscr.io/linuxserver/kdenlive:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "lscr.io/linuxserver/kdenlive:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "keepassxc": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "keepassxc",
+          "message": "\"jlesage/keepassxc:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "jlesage/keepassxc:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "keycloak": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "keycloak",
+          "message": "\"quay.io/keycloak/keycloak:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "quay.io/keycloak/keycloak:latest": {
+          "exists": true
+        },
+        "postgres:15-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "KEYCLOAK_ADMIN_PASSWORD",
+        "KC_DB_PASSWORD"
+      ]
+    },
+    "khoj": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 5,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "khoj-computer",
+          "message": "\"ghcr.io/khoj-ai/khoj-computer:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "khoj-sandbox",
+          "message": "\"ghcr.io/khoj-ai/terrarium:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "khoj-search",
+          "message": "\"searxng/searxng:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "pgvector/pgvector:pg15": {
+          "exists": true
+        },
+        "ghcr.io/khoj-ai/terrarium:latest": {
+          "exists": true
+        },
+        "searxng/searxng:latest": {
+          "exists": true
+        },
+        "ghcr.io/khoj-ai/khoj-computer:latest": {
+          "exists": true
+        },
+        "ghcr.io/khoj-ai/khoj:2.0.0-beta.28": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "KHOJ_DB_PASSWORD",
+        "KHOJ_DJANGO_SECRET_KEY",
+        "KHOJ_ADMIN_PASSWORD"
+      ]
+    },
+    "krita": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "krita",
+          "message": "\"linuxserver/krita\" has no version tag, so Docker pulls \"latest\". Pin a version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "linuxserver/krita": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "listmonk": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "listmonk",
+          "message": "\"listmonk/listmonk:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "listmonk/listmonk:latest": {
+          "exists": true
+        },
+        "postgres:13-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "LISTMONK_DB_PASSWORD"
+      ]
+    },
+    "llama": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "ollama-llama",
+          "message": "\"ollama/ollama:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ollama/ollama:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "localai": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "localai/localai:v5.2.0": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "LOCALAI_API_KEY"
+      ]
+    },
+    "matomo": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "matomo",
+          "message": "\"matomo:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "matomo:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "mattermost": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "mattermost",
+          "message": "\"mattermost/mattermost-team-edition:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "mattermost/mattermost-team-edition:latest": {
+          "exists": true
+        },
+        "postgres:13-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "MATTERMOST_DB_PASSWORD"
+      ]
+    },
+    "mautic": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "mautic",
+          "message": "\"mautic/mautic:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "mautic/mautic:latest": {
+          "exists": true
+        },
+        "mysql:5.7": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "MAUTIC_DB_PASSWORD",
+        "MAUTIC_DB_ROOT_PASSWORD"
+      ]
+    },
+    "metabase": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "metabase",
+          "message": "\"metabase/metabase:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "metabase/metabase:latest": {
+          "exists": true
+        },
+        "postgres:14-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "METABASE_DB_PASSWORD"
+      ]
+    },
+    "microwarp": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ghcr.io/ccbkkb/microwarp:0.3.1": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "minthcm": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "minthcm",
+          "message": "\"minthcm/minthcm\" has no version tag, so Docker pulls \"latest\". Pin a version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "minthcm/minthcm": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "mistral": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "ollama-mistral",
+          "message": "\"ollama/ollama:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ollama/ollama:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "mixpost": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 3,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "mixpost",
+          "message": "\"inovector/mixpost:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "stateful-no-volume",
+          "severity": "warn",
+          "service": "redis",
+          "message": "\"redis:alpine\" stores data but \"redis\" mounts no volume, so the data is lost when the container is recreated."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "inovector/mixpost:latest": {
+          "exists": true
+        },
+        "mysql:8.0": {
+          "exists": true
+        },
+        "redis:alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "MIXPOST_DB_PASSWORD",
+        "MIXPOST_APP_KEY",
+        "MIXPOST_DB_ROOT_PASSWORD"
+      ]
+    },
+    "n8n": {
+      "status": "warn",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T14:11:46.683Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "n8n",
+          "message": "\"n8nio/n8n:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "n8nio/n8n:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "new-api": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "new-api",
+          "message": "\"calciumion/new-api:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "calciumion/new-api:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "odoo": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "odoo:17.0": {
+          "exists": true
+        },
+        "postgres:15-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "ODOO_DB_PASSWORD"
+      ]
+    },
+    "ollama": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "ollama",
+          "message": "\"ollama/ollama:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ollama/ollama:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "onlyoffice": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "onlyoffice",
+          "message": "\"onlyoffice/documentserver:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "onlyoffice/documentserver:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "open": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "python:3.10": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "open-webui": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "open-webui",
+          "message": "\"ghcr.io/open-webui/open-webui:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ghcr.io/open-webui/open-webui:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "orangehrm": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "orangehrm",
+          "message": "\"orangehrm/orangehrm:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "orangehrm/orangehrm:latest": {
+          "exists": true
+        },
+        "mariadb:10.6": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "ORANGEHRM_DATABASE_PASSWORD",
+        "ORANGEHRM_DB_ROOT_PASSWORD"
+      ]
+    },
+    "outline": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "outline",
+          "message": "\"outlinewiki/outline:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "outlinewiki/outline:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "penpot": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 5,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "penpot-backend",
+          "message": "\"penpotapp/backend:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "penpot-exporter",
+          "message": "\"penpotapp/exporter:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "penpot-frontend",
+          "message": "\"penpotapp/frontend:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "stateful-no-volume",
+          "severity": "warn",
+          "service": "penpot-redis",
+          "message": "\"redis:7\" stores data but \"penpot-redis\" mounts no volume, so the data is lost when the container is recreated."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "penpotapp/frontend:latest": {
+          "exists": true
+        },
+        "penpotapp/backend:latest": {
+          "exists": true
+        },
+        "penpotapp/exporter:latest": {
+          "exists": true
+        },
+        "postgres:15": {
+          "exists": true
+        },
+        "redis:7": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "PENPOT_DB_PASSWORD"
+      ]
+    },
+    "pentagi": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "pentagi",
+          "message": "\"vxcontrol/pentagi\" has no version tag, so Docker pulls \"latest\". Pin a version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "vxcontrol/pentagi": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "photoprism": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "photoprism",
+          "message": "\"photoprism/photoprism:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "photoprism/photoprism:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "PHOTOPRISM_ADMIN_PASSWORD"
+      ]
+    },
+    "plane": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 13,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "makeplane/plane-frontend:v1.5.2": {
+          "exists": true
+        },
+        "makeplane/plane-space:v1.5.2": {
+          "exists": true
+        },
+        "makeplane/plane-admin:v1.5.2": {
+          "exists": true
+        },
+        "makeplane/plane-live:v1.5.2": {
+          "exists": true
+        },
+        "makeplane/plane-backend:v1.5.2": {
+          "exists": true
+        },
+        "postgres:15.7-alpine": {
+          "exists": true
+        },
+        "valkey/valkey:7.2.11-alpine": {
+          "exists": true
+        },
+        "rabbitmq:3.13.6-management-alpine": {
+          "exists": true
+        },
+        "docker.io/pgsty/silo:RELEASE.2026-09-16T00-00-00Z": {
+          "exists": true
+        },
+        "makeplane/plane-proxy:v1.5.2": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "LIVE_SERVER_SECRET_KEY",
+        "PLANE_DB_PASSWORD",
+        "SECRET_KEY",
+        "PLANE_MQ_PASSWORD",
+        "PLANE_MINIO_ACCESS_KEY",
+        "PLANE_MINIO_SECRET_KEY"
+      ]
+    },
+    "plausible": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "plausible",
+          "message": "\"plausible/analytics:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "plausible/analytics:latest": {
+          "exists": true
+        },
+        "postgres:14-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "PLAUSIBLE_DB_PASSWORD",
+        "SECRET_KEY_BASE"
+      ]
+    },
+    "pocketbase": {
+      "status": "pass",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T13:17:06.797Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ghcr.io/muchobien/pocketbase:0.43.3": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "posthog": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 6,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "postgres:14-alpine": {
+          "exists": true
+        },
+        "redis:6-alpine": {
+          "exists": true
+        },
+        "clickhouse/clickhouse-server:22.3-alpine": {
+          "exists": true
+        },
+        "confluentinc/cp-kafka:7.5.3": {
+          "exists": true
+        },
+        "confluentinc/cp-zookeeper:7.5.3": {
+          "exists": true
+        },
+        "posthog/posthog:release-1.40.0": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "POSTHOG_DB_PASSWORD",
+        "POSTHOG_SECRET_KEY"
+      ]
+    },
+    "qwen": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "ollama-qwen",
+          "message": "\"ollama/ollama:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ollama/ollama:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "qwenpaw": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "qwenpaw",
+          "message": "\"agentscope/qwenpaw:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "agentscope/qwenpaw:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "reactive-resume": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "reactive-resume",
+          "message": "\"amruthpillai/reactive-resume:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "amruthpillai/reactive-resume:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "rocketchat": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 5,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "docker.io/nats:2.11-alpine": {
+          "exists": true
+        },
+        "docker.io/mongodb/mongodb-community-server:8.2-ubi8": {
+          "exists": true
+        },
+        "registry.rocket.chat/rocketchat/rocket.chat:8.0.1": {
+          "exists": null,
+          "reason": "rate-limited"
+        }
+      },
+      "requiredEnv": []
+    },
+    "rustfs": {
+      "status": "warn",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T14:13:10.318Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "rustfs",
+          "message": "\"rustfs/rustfs:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [],
+      "imageChecks": {
+        "rustfs/rustfs:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "RUSTFS_SECRET_KEY"
+      ]
+    },
+    "seaweedfs": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 4,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "filer",
+          "message": "\"chrislusf/seaweedfs\" has no version tag, so Docker pulls \"latest\". Pin a version so redeploys are reproducible."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "master",
+          "message": "\"chrislusf/seaweedfs\" has no version tag, so Docker pulls \"latest\". Pin a version so redeploys are reproducible."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "s3",
+          "message": "\"chrislusf/seaweedfs\" has no version tag, so Docker pulls \"latest\". Pin a version so redeploys are reproducible."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "volume",
+          "message": "\"chrislusf/seaweedfs\" has no version tag, so Docker pulls \"latest\". Pin a version so redeploys are reproducible."
+        }
+      ],
+      "notes": [],
+      "imageChecks": {
+        "chrislusf/seaweedfs": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "signoz": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "signoz-frontend",
+          "message": "\"signoz/frontend:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "signoz/frontend:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "siyuan": {
+      "status": "warn",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T13:26:50.903Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "siyuan",
+          "message": "\"b3log/siyuan:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "b3log/siyuan:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "SIYUAN_ACCESS_AUTH_CODE"
+      ]
+    },
+    "tabby": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "tabby",
+          "message": "\"tabbyml/tabby:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "tabbyml/tabby:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "taiga": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 5,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "taiga-back",
+          "message": "\"taigaio/taiga-back:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "taiga-front",
+          "message": "\"taigaio/taiga-front:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        },
+        {
+          "rule": "stateful-no-volume",
+          "severity": "warn",
+          "service": "taiga-redis",
+          "message": "\"redis:6-alpine\" stores data but \"taiga-redis\" mounts no volume, so the data is lost when the container is recreated."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "taigaio/taiga-front:latest": {
+          "exists": true
+        },
+        "taigaio/taiga-back:latest": {
+          "exists": true
+        },
+        "postgres:13-alpine": {
+          "exists": true
+        },
+        "rabbitmq:3.8-management-alpine": {
+          "exists": true
+        },
+        "redis:6-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "TAIGA_DB_PASSWORD",
+        "TAIGA_SECRET_KEY",
+        "TAIGA_RABBITMQ_ERLANG_COOKIE"
+      ]
+    },
+    "tooljet": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 2,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "client",
+          "message": "\"tooljet/tooljet-ce:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "tooljet/tooljet-ce:latest": {
+          "exists": true
+        },
+        "postgres:15-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "TOOLJET_DB_PASSWORD"
+      ]
+    },
+    "trilium": {
+      "status": "warn",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T13:19:34.111Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "trilium",
+          "message": "\"zadam/trilium:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "zadam/trilium:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "twenty": {
+      "status": "warn",
+      "bootTested": false,
+      "services": 4,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "stateful-no-volume",
+          "severity": "warn",
+          "service": "redis",
+          "message": "\"redis:8\" stores data but \"redis\" mounts no volume, so the data is lost when the container is recreated."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "twentycrm/twenty:v2.74.0": {
+          "exists": true
+        },
+        "postgres:16": {
+          "exists": true
+        },
+        "redis:8": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "PG_DATABASE_PASSWORD",
+        "ENCRYPTION_KEY"
+      ]
+    },
+    "uptime-kuma": {
+      "status": "pass",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T11:28:39.581Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "louislam/uptime-kuma:1": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "vaultwarden": {
+      "status": "warn",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T11:30:52.682Z",
+      "bootHttp": "responds",
+      "services": 1,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "image-unpinned",
+          "severity": "warn",
+          "service": "vaultwarden",
+          "message": "\"vaultwarden/server:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
+        }
+      ],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "vaultwarden/server:latest": {
+          "exists": true
+        }
+      },
+      "requiredEnv": []
+    },
+    "zammad": {
+      "status": "pass",
+      "bootTested": false,
+      "services": 9,
+      "composeConfig": "ok",
+      "errors": [],
+      "warnings": [],
+      "notes": [
+        {
+          "rule": "obsolete-version",
+          "severity": "info",
+          "service": null,
+          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
+        }
+      ],
+      "imageChecks": {
+        "ghcr.io/zammad/zammad:7.3.1-0044": {
+          "exists": true
+        },
+        "postgres:17.12-alpine": {
+          "exists": true
+        },
+        "elasticsearch:9.5.7": {
+          "exists": true
+        },
+        "memcached:1.6.47-alpine": {
+          "exists": true
+        },
+        "redis:8.12.2-alpine": {
+          "exists": true
+        }
+      },
+      "requiredEnv": [
+        "ZAMMAD_DB_PASSWORD"
+      ]
+    }
+  }
+}

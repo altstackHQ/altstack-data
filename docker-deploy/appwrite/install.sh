@@ -31,7 +31,7 @@ cat << 'INNER_EOF' > docker-compose.yml
 
 # Docker Compose for Appwrite
 # Note: Appwrite is a complex multi-service system. 
-# This is a production-ready configuration for the core services.
+# Unverified draft covering the core services.
 version: '3.8'
 
 services:
@@ -45,7 +45,7 @@ services:
       - _APP_ENV=production
       - _APP_DB_HOST=db
       - _APP_DB_USER=appwrite
-      - _APP_DB_PASS=${DB_PASSWORD:-password}
+      - _APP_DB_PASS=${DB_PASSWORD:?Set DB_PASSWORD in .env}
       - _APP_REDIS_HOST=redis
     depends_on:
       db:
@@ -65,15 +65,15 @@ services:
     container_name: appwrite-db
     environment:
       MARIADB_USER: appwrite
-      MARIADB_PASSWORD: ${DB_PASSWORD:-password}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       MARIADB_DATABASE: appwrite
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
     volumes:
       - appwrite_db_data:/var/lib/mysql
     networks:
       - appwrite_net
     healthcheck:
-      test: [ "CMD-SHELL", "mysqladmin ping -h localhost -u root -p${DB_ROOT_PASSWORD:-rootpassword}" ]
+      test: [ "CMD-SHELL", "mysqladmin ping -h localhost -u root -p${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -99,10 +99,24 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "DB_PASSWORD=$(new_secret)"
+        echo "DB_ROOT_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your appwrite stack is running."

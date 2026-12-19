@@ -38,7 +38,7 @@ services:
     container_name: posthog-db
     restart: unless-stopped
     environment:
-      - POSTGRES_PASSWORD=posthog
+      - POSTGRES_PASSWORD=${POSTHOG_DB_PASSWORD:?Set POSTHOG_DB_PASSWORD in .env}
       - POSTGRES_DB=posthog
       - POSTGRES_USER=posthog
     volumes:
@@ -93,11 +93,11 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgres://posthog:posthog@db:5432/posthog
+      - DATABASE_URL=postgres://posthog:${POSTHOG_DB_PASSWORD:?Set POSTHOG_DB_PASSWORD in .env}@db:5432/posthog
       - REDIS_URL=redis://redis:6379/
       - CLICKHOUSE_HOST=clickhouse
       - KAFKA_HOSTS=kafka:9092
-      - SECRET_KEY=please-change-this-secret-key-in-production-12345
+      - SECRET_KEY=${POSTHOG_SECRET_KEY:?Set POSTHOG_SECRET_KEY in .env}
       - SKIP_SERVICE_VERSION_REQUIREMENTS=1
     volumes:
       - ./uploads:/app/static/uploads
@@ -109,10 +109,24 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "POSTHOG_DB_PASSWORD=$(new_secret)"
+        echo "POSTHOG_SECRET_KEY=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your posthog stack is running."

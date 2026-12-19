@@ -9,46 +9,403 @@ version: '3.8'
 
 services:
   plane-web:
-    image: makeplane/plane-frontend:latest
-    container_name: plane-frontend
+    image: makeplane/plane-frontend:v1.5.2
+    container_name: plane-web
     restart: unless-stopped
+    networks:
+      plane:
+        aliases:
+          - web
     depends_on:
-      - plane-backend
-    ports:
-      - "3000:80"
+      - plane-api
+      - plane-worker
+    environment:
+      - WEB_ASSET_RATE_LIMIT=${WEB_ASSET_RATE_LIMIT:-3000}
 
-  plane-backend:
-    image: makeplane/plane-backend:latest
-    container_name: plane-backend
+  plane-space:
+    image: makeplane/plane-space:v1.5.2
+    container_name: plane-space
     restart: unless-stopped
+    networks:
+      plane:
+        aliases:
+          - space
+    depends_on:
+      - plane-api
+      - plane-worker
+      - plane-web
+
+  plane-admin:
+    image: makeplane/plane-admin:v1.5.2
+    container_name: plane-admin
+    restart: unless-stopped
+    networks:
+      plane:
+        aliases:
+          - admin
+    depends_on:
+      - plane-api
+      - plane-web
+    environment:
+      - ADMIN_ASSET_RATE_LIMIT=${ADMIN_ASSET_RATE_LIMIT:-3000}
+
+  plane-live:
+    image: makeplane/plane-live:v1.5.2
+    container_name: plane-live
+    restart: unless-stopped
+    stop_grace_period: 30s
+    networks:
+      plane:
+        aliases:
+          - live
+    depends_on:
+      - plane-api
+      - plane-web
+    environment:
+      - API_BASE_URL=${API_BASE_URL:-http://api:8000}
+      - LIVE_SERVER_SECRET_KEY=${LIVE_SERVER_SECRET_KEY:?Set LIVE_SERVER_SECRET_KEY in .env}
+      - REDIS_HOST=${REDIS_HOST:-plane-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_URL=${REDIS_URL:-redis://plane-redis:6379/}
+      - REDIS_SSL_CERT_REQS=${REDIS_SSL_CERT_REQS:-required}
+      - REDIS_SSL_CA_CERTS=${REDIS_SSL_CA_CERTS:-}
+
+  plane-api:
+    image: makeplane/plane-backend:v1.5.2
+    container_name: plane-api
+    restart: unless-stopped
+    networks:
+      plane:
+        aliases:
+          - api
+    command: ./bin/docker-entrypoint-api.sh
     depends_on:
       - plane-db
       - plane-redis
-    ports:
-      - "8000:8000"
+      - plane-mq
     environment:
-      - DATABASE_URL=postgres://plane:plane@plane-db:5432/plane
-      - REDIS_URL=redis://plane-redis:6379/
-      - SECRET_KEY=replace-me-with-a-secure-key
+      - WEB_URL=http://${APP_DOMAIN:-localhost}
+      - DEBUG=${DEBUG:-0}
+      - CORS_ALLOWED_ORIGINS=http://${APP_DOMAIN:-localhost}
+      - GUNICORN_WORKERS=${GUNICORN_WORKERS:-1}
+      - USE_MINIO=${USE_MINIO:-1}
+      - DATABASE_URL=postgresql://plane:${PLANE_DB_PASSWORD:?Set PLANE_DB_PASSWORD in .env}@plane-db:5432/plane
+      - SECRET_KEY=${SECRET_KEY:?Set SECRET_KEY in .env}
+      - AMQP_URL=amqp://plane:${PLANE_MQ_PASSWORD:?Set PLANE_MQ_PASSWORD in .env}@plane-mq:5672/plane
+      - API_KEY_RATE_LIMIT=${API_KEY_RATE_LIMIT:-60/minute}
+      - AUTHENTICATION_RATE_LIMIT=${AUTHENTICATION_RATE_LIMIT:-10/minute}
+      - NUM_PROXIES=${NUM_PROXIES:-}
+      - MINIO_ENDPOINT_SSL=${MINIO_ENDPOINT_SSL:-0}
+      - LIVE_SERVER_SECRET_KEY=${LIVE_SERVER_SECRET_KEY:?Set LIVE_SERVER_SECRET_KEY in .env}
+      - WEBHOOK_ALLOWED_IPS=${WEBHOOK_ALLOWED_IPS:-}
+      - WEBHOOK_ALLOWED_HOSTS=${WEBHOOK_ALLOWED_HOSTS:-}
+      - PGHOST=${PGHOST:-plane-db}
+      - PGDATABASE=${PGDATABASE:-plane}
+      - POSTGRES_USER=${POSTGRES_USER:-plane}
+      - POSTGRES_PASSWORD=${PLANE_DB_PASSWORD:?Set PLANE_DB_PASSWORD in .env}
+      - POSTGRES_DB=${POSTGRES_DB:-plane}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - PGDATA=${PGDATA:-/var/lib/postgresql/data}
+      - REDIS_HOST=${REDIS_HOST:-plane-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_URL=${REDIS_URL:-redis://plane-redis:6379/}
+      - REDIS_SSL_CERT_REQS=${REDIS_SSL_CERT_REQS:-required}
+      - REDIS_SSL_CA_CERTS=${REDIS_SSL_CA_CERTS:-}
+      - MINIO_ROOT_USER=${PLANE_MINIO_ACCESS_KEY:?Set PLANE_MINIO_ACCESS_KEY in .env}
+      - MINIO_ROOT_PASSWORD=${PLANE_MINIO_SECRET_KEY:?Set PLANE_MINIO_SECRET_KEY in .env}
+      - AWS_REGION=${AWS_REGION:-}
+      - AWS_ACCESS_KEY_ID=${PLANE_MINIO_ACCESS_KEY:?Set PLANE_MINIO_ACCESS_KEY in .env}
+      - AWS_SECRET_ACCESS_KEY=${PLANE_MINIO_SECRET_KEY:?Set PLANE_MINIO_SECRET_KEY in .env}
+      - AWS_S3_ENDPOINT_URL=${AWS_S3_ENDPOINT_URL:-http://plane-minio:9000}
+      - AWS_S3_BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
+      - APP_DOMAIN=${APP_DOMAIN:-localhost}
+      - FILE_SIZE_LIMIT=${FILE_SIZE_LIMIT:-5242880}
+      - CERT_EMAIL=${CERT_EMAIL:-}
+      - CERT_ACME_CA=${CERT_ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+      - CERT_ACME_DNS=${CERT_ACME_DNS:-}
+      - LISTEN_HTTP_PORT=${LISTEN_HTTP_PORT:-80}
+      - LISTEN_HTTPS_PORT=${LISTEN_HTTPS_PORT:-443}
+      - BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
+      - SITE_ADDRESS=${SITE_ADDRESS:-:80}
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-0.0.0.0/0}
+    volumes:
+      - plane_logs_api:/code/plane/logs
+
+  plane-worker:
+    image: makeplane/plane-backend:v1.5.2
+    container_name: plane-worker
+    restart: unless-stopped
+    networks:
+      - plane
+    command: ./bin/docker-entrypoint-worker.sh
+    depends_on:
+      - plane-api
+      - plane-db
+      - plane-redis
+      - plane-mq
+    environment:
+      - WEB_URL=http://${APP_DOMAIN:-localhost}
+      - DEBUG=${DEBUG:-0}
+      - CORS_ALLOWED_ORIGINS=http://${APP_DOMAIN:-localhost}
+      - GUNICORN_WORKERS=${GUNICORN_WORKERS:-1}
+      - USE_MINIO=${USE_MINIO:-1}
+      - DATABASE_URL=postgresql://plane:${PLANE_DB_PASSWORD:?Set PLANE_DB_PASSWORD in .env}@plane-db:5432/plane
+      - SECRET_KEY=${SECRET_KEY:?Set SECRET_KEY in .env}
+      - AMQP_URL=amqp://plane:${PLANE_MQ_PASSWORD:?Set PLANE_MQ_PASSWORD in .env}@plane-mq:5672/plane
+      - API_KEY_RATE_LIMIT=${API_KEY_RATE_LIMIT:-60/minute}
+      - AUTHENTICATION_RATE_LIMIT=${AUTHENTICATION_RATE_LIMIT:-10/minute}
+      - NUM_PROXIES=${NUM_PROXIES:-}
+      - MINIO_ENDPOINT_SSL=${MINIO_ENDPOINT_SSL:-0}
+      - LIVE_SERVER_SECRET_KEY=${LIVE_SERVER_SECRET_KEY:?Set LIVE_SERVER_SECRET_KEY in .env}
+      - WEBHOOK_ALLOWED_IPS=${WEBHOOK_ALLOWED_IPS:-}
+      - WEBHOOK_ALLOWED_HOSTS=${WEBHOOK_ALLOWED_HOSTS:-}
+      - PGHOST=${PGHOST:-plane-db}
+      - PGDATABASE=${PGDATABASE:-plane}
+      - POSTGRES_USER=${POSTGRES_USER:-plane}
+      - POSTGRES_PASSWORD=${PLANE_DB_PASSWORD:?Set PLANE_DB_PASSWORD in .env}
+      - POSTGRES_DB=${POSTGRES_DB:-plane}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - PGDATA=${PGDATA:-/var/lib/postgresql/data}
+      - REDIS_HOST=${REDIS_HOST:-plane-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_URL=${REDIS_URL:-redis://plane-redis:6379/}
+      - REDIS_SSL_CERT_REQS=${REDIS_SSL_CERT_REQS:-required}
+      - REDIS_SSL_CA_CERTS=${REDIS_SSL_CA_CERTS:-}
+      - MINIO_ROOT_USER=${PLANE_MINIO_ACCESS_KEY:?Set PLANE_MINIO_ACCESS_KEY in .env}
+      - MINIO_ROOT_PASSWORD=${PLANE_MINIO_SECRET_KEY:?Set PLANE_MINIO_SECRET_KEY in .env}
+      - AWS_REGION=${AWS_REGION:-}
+      - AWS_ACCESS_KEY_ID=${PLANE_MINIO_ACCESS_KEY:?Set PLANE_MINIO_ACCESS_KEY in .env}
+      - AWS_SECRET_ACCESS_KEY=${PLANE_MINIO_SECRET_KEY:?Set PLANE_MINIO_SECRET_KEY in .env}
+      - AWS_S3_ENDPOINT_URL=${AWS_S3_ENDPOINT_URL:-http://plane-minio:9000}
+      - AWS_S3_BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
+      - APP_DOMAIN=${APP_DOMAIN:-localhost}
+      - FILE_SIZE_LIMIT=${FILE_SIZE_LIMIT:-5242880}
+      - CERT_EMAIL=${CERT_EMAIL:-}
+      - CERT_ACME_CA=${CERT_ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+      - CERT_ACME_DNS=${CERT_ACME_DNS:-}
+      - LISTEN_HTTP_PORT=${LISTEN_HTTP_PORT:-80}
+      - LISTEN_HTTPS_PORT=${LISTEN_HTTPS_PORT:-443}
+      - BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
+      - SITE_ADDRESS=${SITE_ADDRESS:-:80}
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-0.0.0.0/0}
+    volumes:
+      - plane_logs_worker:/code/plane/logs
+
+  plane-beat-worker:
+    image: makeplane/plane-backend:v1.5.2
+    container_name: plane-beat-worker
+    restart: unless-stopped
+    networks:
+      - plane
+    command: ./bin/docker-entrypoint-beat.sh
+    depends_on:
+      - plane-api
+      - plane-db
+      - plane-redis
+      - plane-mq
+    environment:
+      - WEB_URL=http://${APP_DOMAIN:-localhost}
+      - DEBUG=${DEBUG:-0}
+      - CORS_ALLOWED_ORIGINS=http://${APP_DOMAIN:-localhost}
+      - GUNICORN_WORKERS=${GUNICORN_WORKERS:-1}
+      - USE_MINIO=${USE_MINIO:-1}
+      - DATABASE_URL=postgresql://plane:${PLANE_DB_PASSWORD:?Set PLANE_DB_PASSWORD in .env}@plane-db:5432/plane
+      - SECRET_KEY=${SECRET_KEY:?Set SECRET_KEY in .env}
+      - AMQP_URL=amqp://plane:${PLANE_MQ_PASSWORD:?Set PLANE_MQ_PASSWORD in .env}@plane-mq:5672/plane
+      - API_KEY_RATE_LIMIT=${API_KEY_RATE_LIMIT:-60/minute}
+      - AUTHENTICATION_RATE_LIMIT=${AUTHENTICATION_RATE_LIMIT:-10/minute}
+      - NUM_PROXIES=${NUM_PROXIES:-}
+      - MINIO_ENDPOINT_SSL=${MINIO_ENDPOINT_SSL:-0}
+      - LIVE_SERVER_SECRET_KEY=${LIVE_SERVER_SECRET_KEY:?Set LIVE_SERVER_SECRET_KEY in .env}
+      - WEBHOOK_ALLOWED_IPS=${WEBHOOK_ALLOWED_IPS:-}
+      - WEBHOOK_ALLOWED_HOSTS=${WEBHOOK_ALLOWED_HOSTS:-}
+      - PGHOST=${PGHOST:-plane-db}
+      - PGDATABASE=${PGDATABASE:-plane}
+      - POSTGRES_USER=${POSTGRES_USER:-plane}
+      - POSTGRES_PASSWORD=${PLANE_DB_PASSWORD:?Set PLANE_DB_PASSWORD in .env}
+      - POSTGRES_DB=${POSTGRES_DB:-plane}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - PGDATA=${PGDATA:-/var/lib/postgresql/data}
+      - REDIS_HOST=${REDIS_HOST:-plane-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_URL=${REDIS_URL:-redis://plane-redis:6379/}
+      - REDIS_SSL_CERT_REQS=${REDIS_SSL_CERT_REQS:-required}
+      - REDIS_SSL_CA_CERTS=${REDIS_SSL_CA_CERTS:-}
+      - MINIO_ROOT_USER=${PLANE_MINIO_ACCESS_KEY:?Set PLANE_MINIO_ACCESS_KEY in .env}
+      - MINIO_ROOT_PASSWORD=${PLANE_MINIO_SECRET_KEY:?Set PLANE_MINIO_SECRET_KEY in .env}
+      - AWS_REGION=${AWS_REGION:-}
+      - AWS_ACCESS_KEY_ID=${PLANE_MINIO_ACCESS_KEY:?Set PLANE_MINIO_ACCESS_KEY in .env}
+      - AWS_SECRET_ACCESS_KEY=${PLANE_MINIO_SECRET_KEY:?Set PLANE_MINIO_SECRET_KEY in .env}
+      - AWS_S3_ENDPOINT_URL=${AWS_S3_ENDPOINT_URL:-http://plane-minio:9000}
+      - AWS_S3_BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
+      - APP_DOMAIN=${APP_DOMAIN:-localhost}
+      - FILE_SIZE_LIMIT=${FILE_SIZE_LIMIT:-5242880}
+      - CERT_EMAIL=${CERT_EMAIL:-}
+      - CERT_ACME_CA=${CERT_ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+      - CERT_ACME_DNS=${CERT_ACME_DNS:-}
+      - LISTEN_HTTP_PORT=${LISTEN_HTTP_PORT:-80}
+      - LISTEN_HTTPS_PORT=${LISTEN_HTTPS_PORT:-443}
+      - BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
+      - SITE_ADDRESS=${SITE_ADDRESS:-:80}
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-0.0.0.0/0}
+    volumes:
+      - plane_logs_beat_worker:/code/plane/logs
+
+  plane-migrator:
+    image: makeplane/plane-backend:v1.5.2
+    container_name: plane-migrator
+    restart: on-failure
+    networks:
+      - plane
+    command: ./bin/docker-entrypoint-migrator.sh
+    depends_on:
+      - plane-db
+      - plane-redis
+    environment:
+      - WEB_URL=http://${APP_DOMAIN:-localhost}
+      - DEBUG=${DEBUG:-0}
+      - CORS_ALLOWED_ORIGINS=http://${APP_DOMAIN:-localhost}
+      - GUNICORN_WORKERS=${GUNICORN_WORKERS:-1}
+      - USE_MINIO=${USE_MINIO:-1}
+      - DATABASE_URL=postgresql://plane:${PLANE_DB_PASSWORD:?Set PLANE_DB_PASSWORD in .env}@plane-db:5432/plane
+      - SECRET_KEY=${SECRET_KEY:?Set SECRET_KEY in .env}
+      - AMQP_URL=amqp://plane:${PLANE_MQ_PASSWORD:?Set PLANE_MQ_PASSWORD in .env}@plane-mq:5672/plane
+      - API_KEY_RATE_LIMIT=${API_KEY_RATE_LIMIT:-60/minute}
+      - AUTHENTICATION_RATE_LIMIT=${AUTHENTICATION_RATE_LIMIT:-10/minute}
+      - NUM_PROXIES=${NUM_PROXIES:-}
+      - MINIO_ENDPOINT_SSL=${MINIO_ENDPOINT_SSL:-0}
+      - LIVE_SERVER_SECRET_KEY=${LIVE_SERVER_SECRET_KEY:?Set LIVE_SERVER_SECRET_KEY in .env}
+      - WEBHOOK_ALLOWED_IPS=${WEBHOOK_ALLOWED_IPS:-}
+      - WEBHOOK_ALLOWED_HOSTS=${WEBHOOK_ALLOWED_HOSTS:-}
+      - PGHOST=${PGHOST:-plane-db}
+      - PGDATABASE=${PGDATABASE:-plane}
+      - POSTGRES_USER=${POSTGRES_USER:-plane}
+      - POSTGRES_PASSWORD=${PLANE_DB_PASSWORD:?Set PLANE_DB_PASSWORD in .env}
+      - POSTGRES_DB=${POSTGRES_DB:-plane}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - PGDATA=${PGDATA:-/var/lib/postgresql/data}
+      - REDIS_HOST=${REDIS_HOST:-plane-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_URL=${REDIS_URL:-redis://plane-redis:6379/}
+      - REDIS_SSL_CERT_REQS=${REDIS_SSL_CERT_REQS:-required}
+      - REDIS_SSL_CA_CERTS=${REDIS_SSL_CA_CERTS:-}
+      - MINIO_ROOT_USER=${PLANE_MINIO_ACCESS_KEY:?Set PLANE_MINIO_ACCESS_KEY in .env}
+      - MINIO_ROOT_PASSWORD=${PLANE_MINIO_SECRET_KEY:?Set PLANE_MINIO_SECRET_KEY in .env}
+      - AWS_REGION=${AWS_REGION:-}
+      - AWS_ACCESS_KEY_ID=${PLANE_MINIO_ACCESS_KEY:?Set PLANE_MINIO_ACCESS_KEY in .env}
+      - AWS_SECRET_ACCESS_KEY=${PLANE_MINIO_SECRET_KEY:?Set PLANE_MINIO_SECRET_KEY in .env}
+      - AWS_S3_ENDPOINT_URL=${AWS_S3_ENDPOINT_URL:-http://plane-minio:9000}
+      - AWS_S3_BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
+      - APP_DOMAIN=${APP_DOMAIN:-localhost}
+      - FILE_SIZE_LIMIT=${FILE_SIZE_LIMIT:-5242880}
+      - CERT_EMAIL=${CERT_EMAIL:-}
+      - CERT_ACME_CA=${CERT_ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+      - CERT_ACME_DNS=${CERT_ACME_DNS:-}
+      - LISTEN_HTTP_PORT=${LISTEN_HTTP_PORT:-80}
+      - LISTEN_HTTPS_PORT=${LISTEN_HTTPS_PORT:-443}
+      - BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
+      - SITE_ADDRESS=${SITE_ADDRESS:-:80}
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-0.0.0.0/0}
+    volumes:
+      - plane_logs_migrator:/code/plane/logs
 
   plane-db:
-    image: postgres:15-alpine
+    image: postgres:15.7-alpine
     container_name: plane-db
     restart: unless-stopped
+    networks:
+      - plane
+    command: postgres -c 'max_connections=1000'
     environment:
-      - POSTGRES_USER=plane
-      - POSTGRES_PASSWORD=plane
-      - POSTGRES_DB=plane
+      - PGHOST=${PGHOST:-plane-db}
+      - PGDATABASE=${PGDATABASE:-plane}
+      - POSTGRES_USER=${POSTGRES_USER:-plane}
+      - POSTGRES_PASSWORD=${PLANE_DB_PASSWORD:?Set PLANE_DB_PASSWORD in .env}
+      - POSTGRES_DB=${POSTGRES_DB:-plane}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - PGDATA=${PGDATA:-/var/lib/postgresql/data}
     volumes:
-      - plane_db_data:/var/lib/postgresql/data
+      - plane_pgdata:/var/lib/postgresql/data
 
   plane-redis:
-    image: redis:7-alpine
+    image: valkey/valkey:7.2.11-alpine
     container_name: plane-redis
     restart: unless-stopped
+    networks:
+      - plane
     volumes:
-      - plane_redis_data:/data
+      - plane_redisdata:/data
+
+  plane-mq:
+    image: rabbitmq:3.13.6-management-alpine
+    container_name: plane-mq
+    restart: unless-stopped
+    networks:
+      - plane
+    environment:
+      - RABBITMQ_HOST=${RABBITMQ_HOST:-plane-mq}
+      - RABBITMQ_PORT=${RABBITMQ_PORT:-5672}
+      - RABBITMQ_DEFAULT_USER=${RABBITMQ_USER:-plane}
+      - RABBITMQ_DEFAULT_PASS=${PLANE_MQ_PASSWORD:?Set PLANE_MQ_PASSWORD in .env}
+      - RABBITMQ_DEFAULT_VHOST=${RABBITMQ_VHOST:-plane}
+      - RABBITMQ_VHOST=${RABBITMQ_VHOST:-plane}
+    volumes:
+      - plane_rabbitmq_data:/var/lib/rabbitmq
+
+  plane-minio:
+    image: docker.io/pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+    container_name: plane-minio
+    restart: unless-stopped
+    networks:
+      - plane
+    command: server /export --console-address ":9090"
+    environment:
+      - MINIO_ROOT_USER=${PLANE_MINIO_ACCESS_KEY:?Set PLANE_MINIO_ACCESS_KEY in .env}
+      - MINIO_ROOT_PASSWORD=${PLANE_MINIO_SECRET_KEY:?Set PLANE_MINIO_SECRET_KEY in .env}
+    volumes:
+      - plane_uploads:/export
+
+  plane-proxy:
+    image: makeplane/plane-proxy:v1.5.2
+    container_name: plane-proxy
+    restart: unless-stopped
+    networks:
+      - plane
+    depends_on:
+      - plane-web
+      - plane-api
+      - plane-space
+      - plane-admin
+      - plane-live
+    ports:
+      - "${LISTEN_HTTP_PORT:-80}:80"
+      - "${LISTEN_HTTPS_PORT:-443}:443"
+    environment:
+      - APP_DOMAIN=${APP_DOMAIN:-localhost}
+      - FILE_SIZE_LIMIT=${FILE_SIZE_LIMIT:-5242880}
+      - CERT_EMAIL=${CERT_EMAIL:-}
+      - CERT_ACME_CA=${CERT_ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+      - CERT_ACME_DNS=${CERT_ACME_DNS:-}
+      - LISTEN_HTTP_PORT=${LISTEN_HTTP_PORT:-80}
+      - LISTEN_HTTPS_PORT=${LISTEN_HTTPS_PORT:-443}
+      - BUCKET_NAME=${AWS_S3_BUCKET_NAME:-uploads}
+      - SITE_ADDRESS=${SITE_ADDRESS:-:80}
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-0.0.0.0/0}
+    volumes:
+      - plane_proxy_config:/config
+      - plane_proxy_data:/data
 
 volumes:
-  plane_db_data:
-  plane_redis_data:
+  plane_pgdata:
+  plane_redisdata:
+  plane_uploads:
+  plane_logs_api:
+  plane_logs_worker:
+  plane_logs_beat_worker:
+  plane_logs_migrator:
+  plane_rabbitmq_data:
+  plane_proxy_config:
+  plane_proxy_data:
+
+networks:
+  plane:

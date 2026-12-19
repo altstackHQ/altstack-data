@@ -31,8 +31,8 @@ services:
     environment:
       - POSTGRES_DB=taiga
       - POSTGRES_USER=taiga
-      - POSTGRES_PASSWORD=taiga
-      - TAIGA_SECRET_KEY=exe3quu8Su2wohx0uNgo0eif4wohphah
+      - POSTGRES_PASSWORD=${TAIGA_DB_PASSWORD:?Set TAIGA_DB_PASSWORD in .env}
+      - TAIGA_SECRET_KEY=${TAIGA_SECRET_KEY:?Set TAIGA_SECRET_KEY in .env}
 
   taiga-db:
     image: postgres:13-alpine
@@ -41,7 +41,7 @@ services:
     environment:
       - POSTGRES_DB=taiga
       - POSTGRES_USER=taiga
-      - POSTGRES_PASSWORD=taiga
+      - POSTGRES_PASSWORD=${TAIGA_DB_PASSWORD:?Set TAIGA_DB_PASSWORD in .env}
     volumes:
       - taiga_db_data:/var/lib/postgresql/data
 
@@ -50,9 +50,9 @@ services:
     container_name: taiga-rabbitmq
     restart: unless-stopped
     environment:
-      - RABBITMQ_ERLANG_COOKIE=secret-cookie
+      - RABBITMQ_ERLANG_COOKIE=${TAIGA_RABBITMQ_ERLANG_COOKIE:?Set TAIGA_RABBITMQ_ERLANG_COOKIE in .env}
       - RABBITMQ_DEFAULT_USER=taiga
-      - RABBITMQ_DEFAULT_PASS=taiga
+      - RABBITMQ_DEFAULT_PASS=${TAIGA_DB_PASSWORD:?Set TAIGA_DB_PASSWORD in .env}
 
   taiga-redis:
     image: redis:6-alpine

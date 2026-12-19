@@ -47,7 +47,8 @@ services:
       - DB_HOST=db
       - DB_DATABASE=mixpost
       - DB_USERNAME=mixpost
-      - DB_PASSWORD=mixpost
+      - APP_KEY=${MIXPOST_APP_KEY:?Set MIXPOST_APP_KEY in .env}
+      - DB_PASSWORD=${MIXPOST_DB_PASSWORD:?Set MIXPOST_DB_PASSWORD in .env}
       - REDIS_HOST=redis
 
   db:
@@ -57,8 +58,8 @@ services:
     environment:
       - MYSQL_DATABASE=mixpost
       - MYSQL_USER=mixpost
-      - MYSQL_PASSWORD=mixpost
-      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_PASSWORD=${MIXPOST_DB_PASSWORD:?Set MIXPOST_DB_PASSWORD in .env}
+      - MYSQL_ROOT_PASSWORD=${MIXPOST_DB_ROOT_PASSWORD:?Set MIXPOST_DB_ROOT_PASSWORD in .env}
     volumes:
       - mixpost_db_data:/var/lib/mysql
 
@@ -72,10 +73,26 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret_b6432() { openssl rand -base64 32 2>/dev/null || head -c 32 /dev/urandom | base64 | tr -d "\n"; }
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "MIXPOST_APP_KEY=base64:$(new_secret_b6432)"
+        echo "MIXPOST_DB_PASSWORD=$(new_secret)"
+        echo "MIXPOST_DB_ROOT_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your mixpost stack is running."

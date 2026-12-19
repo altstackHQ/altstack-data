@@ -13,7 +13,7 @@ services:
     container_name: posthog-db
     restart: unless-stopped
     environment:
-      - POSTGRES_PASSWORD=posthog
+      - POSTGRES_PASSWORD=${POSTHOG_DB_PASSWORD:?Set POSTHOG_DB_PASSWORD in .env}
       - POSTGRES_DB=posthog
       - POSTGRES_USER=posthog
     volumes:
@@ -68,11 +68,11 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgres://posthog:posthog@db:5432/posthog
+      - DATABASE_URL=postgres://posthog:${POSTHOG_DB_PASSWORD:?Set POSTHOG_DB_PASSWORD in .env}@db:5432/posthog
       - REDIS_URL=redis://redis:6379/
       - CLICKHOUSE_HOST=clickhouse
       - KAFKA_HOSTS=kafka:9092
-      - SECRET_KEY=please-change-this-secret-key-in-production-12345
+      - SECRET_KEY=${POSTHOG_SECRET_KEY:?Set POSTHOG_SECRET_KEY in .env}
       - SKIP_SERVICE_VERSION_REQUIREMENTS=1
     volumes:
       - ./uploads:/app/static/uploads

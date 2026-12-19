@@ -22,8 +22,9 @@ services:
       - DB_HOST=db
       - DB_DATABASE=mixpost
       - DB_USERNAME=mixpost
-      - DB_PASSWORD=mixpost
+      - DB_PASSWORD=${MIXPOST_DB_PASSWORD:?Set MIXPOST_DB_PASSWORD in .env}
       - REDIS_HOST=redis
+      - APP_KEY=${MIXPOST_APP_KEY:?Set MIXPOST_APP_KEY in .env}
 
   db:
     image: mysql:8.0
@@ -32,8 +33,8 @@ services:
     environment:
       - MYSQL_DATABASE=mixpost
       - MYSQL_USER=mixpost
-      - MYSQL_PASSWORD=mixpost
-      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_PASSWORD=${MIXPOST_DB_PASSWORD:?Set MIXPOST_DB_PASSWORD in .env}
+      - MYSQL_ROOT_PASSWORD=${MIXPOST_DB_ROOT_PASSWORD:?Set MIXPOST_DB_ROOT_PASSWORD in .env}
     volumes:
       - mixpost_db_data:/var/lib/mysql
 

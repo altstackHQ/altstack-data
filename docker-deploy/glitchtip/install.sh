@@ -43,9 +43,9 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgres://glitchtip:glitchtip@db:5432/glitchtip
+      - DATABASE_URL=postgres://glitchtip:${GLITCHTIP_DB_PASSWORD:?Set GLITCHTIP_DB_PASSWORD in .env}@db:5432/glitchtip
       - REDIS_URL=redis://redis:6379
-      - SECRET_KEY=change_me_to_something_random
+      - SECRET_KEY=${GLITCHTIP_SECRET_KEY:?Set GLITCHTIP_SECRET_KEY in .env}
       - PORT=8000
 
   db:
@@ -54,7 +54,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=glitchtip
-      - POSTGRES_PASSWORD=glitchtip
+      - POSTGRES_PASSWORD=${GLITCHTIP_DB_PASSWORD:?Set GLITCHTIP_DB_PASSWORD in .env}
       - POSTGRES_DB=glitchtip
     volumes:
       - glitchtip_db_data:/var/lib/postgresql/data
@@ -69,10 +69,24 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "GLITCHTIP_DB_PASSWORD=$(new_secret)"
+        echo "GLITCHTIP_SECRET_KEY=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your glitchtip stack is running."

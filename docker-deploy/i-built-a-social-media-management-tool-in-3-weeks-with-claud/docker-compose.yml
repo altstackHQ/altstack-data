@@ -25,12 +25,10 @@ services:
     image: postgres:latest
     container_name: brightbean-studio-postgres
     restart: unless-stopped
-    ports:
-      - "5432:5432"
     environment:
       - POSTGRES_DB=brightbean
       - POSTGRES_USER=brightbean
-      - POSTGRES_PASSWORD=brightbean
+      - POSTGRES_PASSWORD=${BRIGHTBEAN_DB_PASSWORD:?Set BRIGHTBEAN_DB_PASSWORD in .env}
     volumes:
       - brightbean-studio_postgres:/var/lib/postgresql/data
 

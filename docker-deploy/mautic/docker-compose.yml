@@ -19,7 +19,7 @@ services:
     environment:
       - MAUTIC_DB_HOST=db
       - MAUTIC_DB_USER=mautic
-      - MAUTIC_DB_PASSWORD=mautic
+      - MAUTIC_DB_PASSWORD=${MAUTIC_DB_PASSWORD:?Set MAUTIC_DB_PASSWORD in .env}
       - MAUTIC_DB_NAME=mautic
       - MAUTIC_RUN_CRON_JOBS=true
     volumes:
@@ -31,9 +31,9 @@ services:
     restart: unless-stopped
     command: --default-authentication-plugin=mysql_native_password
     environment:
-      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_ROOT_PASSWORD=${MAUTIC_DB_ROOT_PASSWORD:?Set MAUTIC_DB_ROOT_PASSWORD in .env}
       - MYSQL_USER=mautic
-      - MYSQL_PASSWORD=mautic
+      - MYSQL_PASSWORD=${MAUTIC_DB_PASSWORD:?Set MAUTIC_DB_PASSWORD in .env}
       - MYSQL_DATABASE=mautic
     volumes:
       - mautic_db_data:/var/lib/mysql

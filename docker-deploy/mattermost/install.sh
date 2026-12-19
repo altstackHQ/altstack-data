@@ -43,7 +43,7 @@ services:
       - "8065:8065"
     environment:
       - MM_SQLSETTINGS_DRIVERNAME=postgres
-      - MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mmuser_password@db:5432/mattermost?sslmode=disable&connect_timeout=10
+      - MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:${MATTERMOST_DB_PASSWORD:?Set MATTERMOST_DB_PASSWORD in .env}@db:5432/mattermost?sslmode=disable&connect_timeout=10
       - MM_SERVICESETTINGS_SITEURL=http://localhost:8065
     volumes:
       - ./volumes/app/config:/mattermost/config
@@ -56,7 +56,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=mmuser
-      - POSTGRES_PASSWORD=mmuser_password
+      - POSTGRES_PASSWORD=${MATTERMOST_DB_PASSWORD:?Set MATTERMOST_DB_PASSWORD in .env}
       - POSTGRES_DB=mattermost
     volumes:
       - ./volumes/db/var/lib/postgresql/data:/var/lib/postgresql/data
@@ -64,10 +64,23 @@ services:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "MATTERMOST_DB_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your mattermost stack is running."

@@ -42,9 +42,9 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DATABASE_URL=postgresql://documenso:documenso@db:5432/documenso
+      - DATABASE_URL=postgresql://documenso:${DOCUMENSO_DB_PASSWORD:?Set DOCUMENSO_DB_PASSWORD in .env}@db:5432/documenso
       - NEXTAUTH_URL=http://localhost:3000
-      - NEXTAUTH_SECRET=supersecret
+      - NEXTAUTH_SECRET=${DOCUMENSO_NEXTAUTH_SECRET:?Set DOCUMENSO_NEXTAUTH_SECRET in .env}
 
   db:
     image: postgres:15-alpine
@@ -52,7 +52,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=documenso
-      - POSTGRES_PASSWORD=documenso
+      - POSTGRES_PASSWORD=${DOCUMENSO_DB_PASSWORD:?Set DOCUMENSO_DB_PASSWORD in .env}
       - POSTGRES_DB=documenso
     volumes:
       - documenso_db_data:/var/lib/postgresql/data
@@ -62,10 +62,24 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "DOCUMENSO_DB_PASSWORD=$(new_secret)"
+        echo "DOCUMENSO_NEXTAUTH_SECRET=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your documenso stack is running."

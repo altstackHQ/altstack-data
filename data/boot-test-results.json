@@ -1,0 +1,118 @@
+{
+  "testedAt": "2026-12-19T14:13:10.318Z",
+  "docker": {
+    "compose": "5.8.1",
+    "server": "29.10.2",
+    "memGB": 11.6
+  },
+  "recipes": {
+    "archivebox": {
+      "result": "fail",
+      "composeHash": "01419e2b82bbc72f",
+      "testedAt": "2026-12-19T14:00:22.763Z",
+      "seconds": 579,
+      "http": "none",
+      "reason": "archivebox: health check failing"
+    },
+    "changedetectionio": {
+      "result": "pass",
+      "composeHash": "e746f1ed76f6b0ec",
+      "testedAt": "2026-12-19T13:15:33.816Z",
+      "seconds": 74,
+      "http": "responds"
+    },
+    "dashy": {
+      "result": "pass",
+      "composeHash": "4527233f976c7295",
+      "testedAt": "2026-12-19T11:25:28.075Z",
+      "seconds": 31,
+      "http": "responds"
+    },
+    "filebrowser": {
+      "result": "pass",
+      "composeHash": "5ce1efb9a7183b04",
+      "testedAt": "2026-12-19T11:26:28.170Z",
+      "seconds": 27,
+      "http": "responds"
+    },
+    "flowise": {
+      "result": "fail",
+      "composeHash": "5b074c2772e24d36",
+      "testedAt": "2026-12-19T14:07:11.576Z",
+      "seconds": 339,
+      "http": "none",
+      "reason": "flowise: restarted again during the settle period (1 restarts), so it is crash-looping"
+    },
+    "garage": {
+      "result": "fail",
+      "composeHash": "9356da05378750d0",
+      "testedAt": "2026-12-19T14:07:56.136Z",
+      "seconds": 2,
+      "http": "n/a",
+      "reason": "image pull failed: denied\nError response from daemon: error from registry: denied\ndenied"
+    },
+    "gogs": {
+      "result": "pass",
+      "composeHash": "df492e1f11e7ba39",
+      "testedAt": "2026-12-19T14:09:31.210Z",
+      "seconds": 62,
+      "http": "responds"
+    },
+    "homepage": {
+      "result": "pass",
+      "composeHash": "aa7c2847ae9f4c68",
+      "testedAt": "2026-12-19T11:27:32.522Z",
+      "seconds": 30,
+      "http": "responds"
+    },
+    "n8n": {
+      "result": "pass",
+      "composeHash": "616150a4efdb3b5d",
+      "testedAt": "2026-12-19T14:11:46.683Z",
+      "seconds": 101,
+      "http": "responds"
+    },
+    "pocketbase": {
+      "result": "pass",
+      "composeHash": "158283aaa30e6236",
+      "testedAt": "2026-12-19T13:17:06.797Z",
+      "seconds": 60,
+      "http": "responds"
+    },
+    "rustfs": {
+      "result": "pass",
+      "composeHash": "85422dfd0c53da60",
+      "testedAt": "2026-12-19T14:13:10.318Z",
+      "seconds": 52,
+      "http": "responds"
+    },
+    "siyuan": {
+      "result": "pass",
+      "composeHash": "be62f3fd0794f82a",
+      "testedAt": "2026-12-19T13:26:50.903Z",
+      "seconds": 37,
+      "http": "responds"
+    },
+    "trilium": {
+      "result": "pass",
+      "composeHash": "e90893725e7bbdc5",
+      "testedAt": "2026-12-19T13:19:34.111Z",
+      "seconds": 46,
+      "http": "responds"
+    },
+    "uptime-kuma": {
+      "result": "pass",
+      "composeHash": "ca2e4bb7083c2788",
+      "testedAt": "2026-12-19T11:28:39.581Z",
+      "seconds": 31,
+      "http": "responds"
+    },
+    "vaultwarden": {
+      "result": "pass",
+      "composeHash": "7bb38488b6459dee",
+      "testedAt": "2026-12-19T11:30:52.682Z",
+      "seconds": 85,
+      "http": "responds"
+    }
+  }
+}

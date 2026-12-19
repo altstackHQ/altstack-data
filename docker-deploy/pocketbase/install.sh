@@ -33,17 +33,21 @@ version: '3.8'
 
 services:
   pocketbase:
-    image: pocketbase/pocketbase:latest
+    image: ghcr.io/muchobien/pocketbase:0.43.3
     container_name: pocketbase
     restart: unless-stopped
-    command: serve --http=0.0.0.0:8090
+    healthcheck:
+      test: ["CMD","wget","--no-verbose","--tries=1","--spider","http://localhost:8090/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
     ports:
-      - "8090:8090"
+      - "127.0.0.1:8090:8090"
     volumes:
-      - pb_data:/pb/pb_data
+      - pocketbase_data:/pb_data
 
 volumes:
-  pb_data:
+  pocketbase_data:
 
 INNER_EOF
 
@@ -54,3 +58,4 @@ docker compose up -d
 echo ""
 echo "✅ Deployment Complete!"
 echo "👉 Your pocketbase stack is running."
+echo "🔑 Create your admin account now (see the guide): docker compose exec pocketbase pocketbase superuser create EMAIL PASSWORD --dir /pb_data"

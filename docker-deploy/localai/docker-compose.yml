@@ -9,9 +9,22 @@ version: '3.8'
 
 services:
   localai:
-    image: mudler/localai:latest
+    image: localai/localai:v5.2.0
     container_name: localai
     restart: unless-stopped
+    init: true
     ports:
       - "8080:8080"
+    environment:
+      - LOCALAI_API_KEY=${LOCALAI_API_KEY:?Set LOCALAI_API_KEY in .env}
+    volumes:
+      - localai_models:/models
+      - localai_backends:/backends
+      - localai_data:/data
+      - localai_configuration:/configuration
 
+volumes:
+  localai_models:
+  localai_backends:
+  localai_data:
+  localai_configuration:

@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=listmonk
-      - POSTGRES_PASSWORD=listmonk
+      - POSTGRES_PASSWORD=${LISTMONK_DB_PASSWORD:?Set LISTMONK_DB_PASSWORD in .env}
       - POSTGRES_DB=listmonk
     volumes:
       - listmonk_db_data:/var/lib/postgresql/data

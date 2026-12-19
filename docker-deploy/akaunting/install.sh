@@ -45,7 +45,7 @@ services:
       - DB_HOST=db
       - DB_DATABASE=akaunting
       - DB_USERNAME=akaunting
-      - DB_PASSWORD=akaunting
+      - DB_PASSWORD=${AKAUNTING_DB_PASSWORD:?Set AKAUNTING_DB_PASSWORD in .env}
 
   db:
     image: mariadb:10.6
@@ -54,8 +54,8 @@ services:
     environment:
       - MYSQL_DATABASE=akaunting
       - MYSQL_USER=akaunting
-      - MYSQL_PASSWORD=akaunting
-      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_PASSWORD=${AKAUNTING_DB_PASSWORD:?Set AKAUNTING_DB_PASSWORD in .env}
+      - MYSQL_ROOT_PASSWORD=${AKAUNTING_DB_ROOT_PASSWORD:?Set AKAUNTING_DB_ROOT_PASSWORD in .env}
     volumes:
       - akaunting_db_data:/var/lib/mysql
 
@@ -64,10 +64,24 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "AKAUNTING_DB_PASSWORD=$(new_secret)"
+        echo "AKAUNTING_DB_ROOT_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your akaunting stack is running."

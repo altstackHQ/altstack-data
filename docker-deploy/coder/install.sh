@@ -42,7 +42,7 @@ services:
     ports:
       - "7080:7080"
     environment:
-      - CODER_PG_CONNECTION_URL=postgresql://coder:coder@db:5432/coder
+      - CODER_PG_CONNECTION_URL=postgresql://coder:${CODER_DB_PASSWORD:?Set CODER_DB_PASSWORD in .env}@db:5432/coder
       - CODER_ACCESS_URL=http://localhost:7080
       - CODER_HTTP_ADDRESS=0.0.0.0:7080
     volumes:
@@ -54,7 +54,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=coder
-      - POSTGRES_PASSWORD=coder
+      - POSTGRES_PASSWORD=${CODER_DB_PASSWORD:?Set CODER_DB_PASSWORD in .env}
       - POSTGRES_DB=coder
     volumes:
       - coder_db_data:/var/lib/postgresql/data
@@ -64,10 +64,23 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "CODER_DB_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your coder stack is running."

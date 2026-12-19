@@ -18,7 +18,7 @@ services:
       - "8065:8065"
     environment:
       - MM_SQLSETTINGS_DRIVERNAME=postgres
-      - MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mmuser_password@db:5432/mattermost?sslmode=disable&connect_timeout=10
+      - MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:${MATTERMOST_DB_PASSWORD:?Set MATTERMOST_DB_PASSWORD in .env}@db:5432/mattermost?sslmode=disable&connect_timeout=10
       - MM_SERVICESETTINGS_SITEURL=http://localhost:8065
     volumes:
       - ./volumes/app/config:/mattermost/config
@@ -31,7 +31,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=mmuser
-      - POSTGRES_PASSWORD=mmuser_password
+      - POSTGRES_PASSWORD=${MATTERMOST_DB_PASSWORD:?Set MATTERMOST_DB_PASSWORD in .env}
       - POSTGRES_DB=mattermost
     volumes:
       - ./volumes/db/var/lib/postgresql/data:/var/lib/postgresql/data

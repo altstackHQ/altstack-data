@@ -17,7 +17,7 @@ services:
     ports:
       - "7080:7080"
     environment:
-      - CODER_PG_CONNECTION_URL=postgresql://coder:coder@db:5432/coder
+      - CODER_PG_CONNECTION_URL=postgresql://coder:${CODER_DB_PASSWORD:?Set CODER_DB_PASSWORD in .env}@db:5432/coder
       - CODER_ACCESS_URL=http://localhost:7080
       - CODER_HTTP_ADDRESS=0.0.0.0:7080
     volumes:
@@ -29,7 +29,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=coder
-      - POSTGRES_PASSWORD=coder
+      - POSTGRES_PASSWORD=${CODER_DB_PASSWORD:?Set CODER_DB_PASSWORD in .env}
       - POSTGRES_DB=coder
     volumes:
       - coder_db_data:/var/lib/postgresql/data

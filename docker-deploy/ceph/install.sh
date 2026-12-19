@@ -45,7 +45,7 @@ services:
       - CEPH_PUBLIC_NETWORK=0.0.0.0/0
       - CEPH_DEMO_UID=demo
       - CEPH_DEMO_ACCESS_KEY=demo
-      - CEPH_DEMO_SECRET_KEY=demo
+      - CEPH_DEMO_SECRET_KEY=${CEPH_DEMO_SECRET_KEY:?Set CEPH_DEMO_SECRET_KEY in .env}
       - CEPH_DEMO_BUCKET=demobucket
       - DEMO_DAEMONS=all
     volumes:
@@ -58,12 +58,25 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "CEPH_DEMO_SECRET_KEY=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your Ceph demo stack is running."
 echo "   Dashboard:  http://localhost:5000"
 echo "   S3 Gateway: http://localhost:8080"

@@ -48,7 +48,7 @@ services:
       - AP_POSTGRES_HOST=db
       - AP_POSTGRES_PORT=5432
       - AP_POSTGRES_USERNAME=activepieces
-      - AP_POSTGRES_PASSWORD=activepieces
+      - AP_POSTGRES_PASSWORD=${ACTIVEPIECES_DB_PASSWORD:?Set ACTIVEPIECES_DB_PASSWORD in .env}
       - AP_REDIS_HOST=redis
       - AP_REDIS_PORT=6379
 
@@ -58,7 +58,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=activepieces
-      - POSTGRES_PASSWORD=activepieces
+      - POSTGRES_PASSWORD=${ACTIVEPIECES_DB_PASSWORD:?Set ACTIVEPIECES_DB_PASSWORD in .env}
       - POSTGRES_DB=activepieces
     volumes:
       - activepieces_db_data:/var/lib/postgresql/data
@@ -73,10 +73,23 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "ACTIVEPIECES_DB_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your activepieces stack is running."

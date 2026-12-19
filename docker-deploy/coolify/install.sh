@@ -45,7 +45,7 @@ services:
       - DB_HOST=db
       - DB_DATABASE=coolify
       - DB_USERNAME=coolify
-      - DB_PASSWORD=${DB_PASSWORD:-password}
+      - DB_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:
       - coolify_data:/var/www/html/storage
       - /var/run/docker.sock:/var/run/docker.sock # Essential for controlling Docker
@@ -66,7 +66,7 @@ services:
     container_name: coolify-db
     environment:
       POSTGRES_USER: coolify
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-password}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       POSTGRES_DB: coolify
     volumes:
       - coolify_db_data:/var/lib/postgresql/data
@@ -90,10 +90,23 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "DB_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your coolify stack is running."

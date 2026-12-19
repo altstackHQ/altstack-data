@@ -15,7 +15,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - PGRST_DB_URI=postgres://tooljet:tooljet@db:5432/tooljet
+      - PGRST_DB_URI=postgres://tooljet:${TOOLJET_DB_PASSWORD:?Set TOOLJET_DB_PASSWORD in .env}@db:5432/tooljet
 
   db:
     image: postgres:15-alpine
@@ -23,6 +23,10 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=tooljet
-      - POSTGRES_PASSWORD=tooljet
+      - POSTGRES_PASSWORD=${TOOLJET_DB_PASSWORD:?Set TOOLJET_DB_PASSWORD in .env}
       - POSTGRES_DB=tooljet
+    volumes:
+      - tooljet_db_data:/var/lib/postgresql/data
 
+volumes:
+  tooljet_db_data:

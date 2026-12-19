@@ -12,8 +12,13 @@ services:
     image: b3log/siyuan:latest
     container_name: siyuan
     restart: unless-stopped
+    command: ["serve","--workspace=/siyuan/workspace/"]
     ports:
       - "6806:6806"
+    environment:
+      - SIYUAN_ACCESS_AUTH_CODE=${SIYUAN_ACCESS_AUTH_CODE:?Set SIYUAN_ACCESS_AUTH_CODE in .env}
     volumes:
-      - ./siyuan:/siyuan
+      - siyuan_data:/siyuan/workspace
 
+volumes:
+  siyuan_data:

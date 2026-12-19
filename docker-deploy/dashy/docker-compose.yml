@@ -13,9 +13,9 @@ services:
     container_name: dashy
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "8080:8080"
     volumes:
-      - dashy_data:/app/data
+      - dashy_data:/app/user-data
 
 volumes:
   dashy_data:

@@ -44,7 +44,7 @@ services:
     environment:
       - MAUTIC_DB_HOST=db
       - MAUTIC_DB_USER=mautic
-      - MAUTIC_DB_PASSWORD=mautic
+      - MAUTIC_DB_PASSWORD=${MAUTIC_DB_PASSWORD:?Set MAUTIC_DB_PASSWORD in .env}
       - MAUTIC_DB_NAME=mautic
       - MAUTIC_RUN_CRON_JOBS=true
     volumes:
@@ -56,9 +56,9 @@ services:
     restart: unless-stopped
     command: --default-authentication-plugin=mysql_native_password
     environment:
-      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_ROOT_PASSWORD=${MAUTIC_DB_ROOT_PASSWORD:?Set MAUTIC_DB_ROOT_PASSWORD in .env}
       - MYSQL_USER=mautic
-      - MYSQL_PASSWORD=mautic
+      - MYSQL_PASSWORD=${MAUTIC_DB_PASSWORD:?Set MAUTIC_DB_PASSWORD in .env}
       - MYSQL_DATABASE=mautic
     volumes:
       - mautic_db_data:/var/lib/mysql
@@ -69,10 +69,24 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "MAUTIC_DB_PASSWORD=$(new_secret)"
+        echo "MAUTIC_DB_ROOT_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your mautic stack is running."

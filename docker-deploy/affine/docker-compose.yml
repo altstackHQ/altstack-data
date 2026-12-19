@@ -9,20 +9,68 @@ version: '3.8'
 
 services:
   affine:
-    image: toeverything/affine-graphql:latest
-    container_name: affine
+    image: ghcr.io/toeverything/affine:0.27.4
+    container_name: affine_server
     restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      affine_migration:
+        condition: service_completed_successfully
     ports:
       - "3010:3010"
     environment:
-      - DATABASE_URL=postgres://affine:affine@db:5432/affine
+      - REDIS_SERVER_HOST=redis
+      - DATABASE_URL=postgresql://affine:${AFFINE_DB_PASSWORD:?Set AFFINE_DB_PASSWORD in .env}@postgres:5432/affine
+      - AFFINE_INDEXER_ENABLED=false
+    volumes:
+      - ./data/storage:/root/.affine/storage
+      - ./config:/root/.affine/config
 
-  db:
-    image: postgres:15-alpine
-    container_name: affine-db
+  affine_migration:
+    image: ghcr.io/toeverything/affine:0.27.4
+    container_name: affine_migration_job
+    restart: "no"
+    command: ["sh","-c","node ./scripts/self-host-predeploy.js"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - REDIS_SERVER_HOST=redis
+      - DATABASE_URL=postgresql://affine:${AFFINE_DB_PASSWORD:?Set AFFINE_DB_PASSWORD in .env}@postgres:5432/affine
+      - AFFINE_INDEXER_ENABLED=false
+    volumes:
+      - ./data/storage:/root/.affine/storage
+      - ./config:/root/.affine/config
+
+  redis:
+    image: redis:7-alpine
+    container_name: affine_redis
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD","redis-cli","--raw","incr","ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: affine_postgres
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","pg_isready","-U","affine","-d","affine"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     environment:
       - POSTGRES_USER=affine
-      - POSTGRES_PASSWORD=affine
       - POSTGRES_DB=affine
+      - POSTGRES_PASSWORD=${AFFINE_DB_PASSWORD:?Set AFFINE_DB_PASSWORD in .env}
+      - POSTGRES_INITDB_ARGS=--data-checksums
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
 

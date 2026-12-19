@@ -33,24 +33,159 @@ cat << 'INNER_EOF' > docker-compose.yml
 version: '3.8'
 
 services:
+  jitsi-init:
+    image: busybox:1.37
+    container_name: jitsi-init
+    restart: "no"
+    command: ["sh","-c","chown -R 1000:1000 /v/*"]
+    volumes:
+      - jitsi_web_config:/v/web-config
+      - jitsi_web_storage:/v/web-storage
+      - jitsi_prosody_config:/v/prosody-config
+      - jitsi_prosody_plugins:/v/prosody-plugins
+      - jitsi_prosody_data:/v/prosody-data
+      - jitsi_jicofo_config:/v/jicofo-config
+      - jitsi_jvb_config:/v/jvb-config
+
   jitsi-web:
-    image: jitsi/web:latest
+    image: ghcr.io/jitsi/web:stable-11248
     container_name: jitsi-web
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - "/run:size=16M,mode=1750,exec"
+      - "/tmp:size=16M,mode=1777,noexec"
+    networks:
+      - meet.jitsi
+    depends_on:
+      jitsi-init:
+        condition: service_completed_successfully
     ports:
-      - "8000:80"
-      - "8443:443"
+      - "8000:8000"
+      - "8443:8443"
     environment:
-      - PUBLIC_URL=https://localhost:8443
-      - XMPP_SERVER=xmpp.meet.jitsi
+      - PUBLIC_URL=${PUBLIC_URL:-https://localhost:8443}
+      - TZ=${TZ:-UTC}
+      - ENABLE_AUTH=${ENABLE_AUTH:-0}
+      - ENABLE_GUESTS=${ENABLE_GUESTS:-0}
+      - AUTH_TYPE=${AUTH_TYPE:-internal}
+    volumes:
+      - jitsi_web_config:/config
+      - jitsi_web_storage:/storage
 
+  jitsi-prosody:
+    image: ghcr.io/jitsi/prosody:stable-11248
+    container_name: jitsi-prosody
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - "/run:size=16M,mode=1750,exec"
+      - "/tmp:size=16M,mode=1777,noexec"
+    expose:
+      - "5222"
+      - "5269"
+      - "5347"
+      - "5280"
+    networks:
+      meet.jitsi:
+        aliases:
+          - xmpp.meet.jitsi
+    depends_on:
+      jitsi-init:
+        condition: service_completed_successfully
+    environment:
+      - PUBLIC_URL=${PUBLIC_URL:-https://localhost:8443}
+      - TZ=${TZ:-UTC}
+      - JICOFO_AUTH_PASSWORD=${JICOFO_AUTH_PASSWORD:?Set JICOFO_AUTH_PASSWORD in .env}
+      - JVB_AUTH_PASSWORD=${JVB_AUTH_PASSWORD:?Set JVB_AUTH_PASSWORD in .env}
+      - ENABLE_AUTH=${ENABLE_AUTH:-0}
+      - ENABLE_GUESTS=${ENABLE_GUESTS:-0}
+      - AUTH_TYPE=${AUTH_TYPE:-internal}
+    volumes:
+      - jitsi_prosody_config:/config
+      - jitsi_prosody_plugins:/prosody-plugins-custom
+      - jitsi_prosody_data:/var/lib/prosody
+
+  jitsi-jicofo:
+    image: ghcr.io/jitsi/jicofo:stable-11248
+    container_name: jitsi-jicofo
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - "/run:size=32M,mode=1750,exec"
+      - "/tmp:size=16M,mode=1777,noexec"
+    networks:
+      - meet.jitsi
+    depends_on:
+      jitsi-init:
+        condition: service_completed_successfully
+      jitsi-prosody:
+        condition: service_started
+    environment:
+      - TZ=${TZ:-UTC}
+      - JICOFO_AUTH_PASSWORD=${JICOFO_AUTH_PASSWORD:?Set JICOFO_AUTH_PASSWORD in .env}
+      - ENABLE_AUTH=${ENABLE_AUTH:-0}
+      - ENABLE_GUESTS=${ENABLE_GUESTS:-0}
+      - AUTH_TYPE=${AUTH_TYPE:-internal}
+    volumes:
+      - jitsi_jicofo_config:/config
+
+  jitsi-jvb:
+    image: ghcr.io/jitsi/jvb:stable-11248
+    container_name: jitsi-jvb
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - "/run:size=32M,mode=1750,exec"
+      - "/tmp:size=16M,mode=1777,noexec"
+    networks:
+      - meet.jitsi
+    depends_on:
+      jitsi-init:
+        condition: service_completed_successfully
+      jitsi-prosody:
+        condition: service_started
+    ports:
+      - "10000:10000/udp"
+    environment:
+      - TZ=${TZ:-UTC}
+      - JVB_AUTH_PASSWORD=${JVB_AUTH_PASSWORD:?Set JVB_AUTH_PASSWORD in .env}
+      - JVB_ADVERTISE_IPS=${JVB_ADVERTISE_IPS:-}
+    volumes:
+      - jitsi_jvb_config:/config
+
+volumes:
+  jitsi_web_config:
+  jitsi_web_storage:
+  jitsi_prosody_config:
+  jitsi_prosody_plugins:
+  jitsi_prosody_data:
+  jitsi_jicofo_config:
+  jitsi_jvb_config:
+
+networks:
+  meet.jitsi:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "JICOFO_AUTH_PASSWORD=$(new_secret)"
+        echo "JVB_AUTH_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your jitsi-meet stack is running."

@@ -17,9 +17,9 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DATABASE_URL=postgresql://documenso:documenso@db:5432/documenso
+      - DATABASE_URL=postgresql://documenso:${DOCUMENSO_DB_PASSWORD:?Set DOCUMENSO_DB_PASSWORD in .env}@db:5432/documenso
       - NEXTAUTH_URL=http://localhost:3000
-      - NEXTAUTH_SECRET=supersecret
+      - NEXTAUTH_SECRET=${DOCUMENSO_NEXTAUTH_SECRET:?Set DOCUMENSO_NEXTAUTH_SECRET in .env}
 
   db:
     image: postgres:15-alpine
@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=documenso
-      - POSTGRES_PASSWORD=documenso
+      - POSTGRES_PASSWORD=${DOCUMENSO_DB_PASSWORD:?Set DOCUMENSO_DB_PASSWORD in .env}
       - POSTGRES_DB=documenso
     volumes:
       - documenso_db_data:/var/lib/postgresql/data

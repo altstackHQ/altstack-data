@@ -66,11 +66,7 @@
       "agent": "sentinel",
       "timestamp": "2026-03-30T15:26:16.816Z"
     },
-    "_request_heal": "missing_infrastructure",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/supabase"
-    }
+    "_request_heal": "missing_infrastructure"
   },
   {
     "slug": "appwrite",
@@ -127,8 +123,8 @@
     "cons": [
       "SQLite only (for now)"
     ],
-    "stars": 61514,
-    "last_commit": "2026-10-14T18:45:14Z",
+    "stars": 61632,
+    "last_commit": "2026-10-26T18:07:11Z",
     "language": "Go",
     "license": "MIT",
     "logo_url": "/logos/pocketbase.svg",
@@ -311,8 +307,8 @@
     "cons": [
       "Still relatively new"
     ],
-    "stars": 61198,
-    "last_commit": "2026-10-19T09:15:32Z",
+    "stars": 63701,
+    "last_commit": "2026-12-03T09:00:07Z",
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "logo_url": "/logos/plane.svg",
@@ -523,8 +519,7 @@
     "website": "https://www.figma.com",
     "description": "Collaborative interface design tool.",
     "alternatives": [
-      "penpot",
-      "feega"
+      "penpot"
     ],
     "logo_url": "/logos/figma.svg",
     "avg_monthly_cost": 15,
@@ -557,8 +552,8 @@
     "cons": [
       "Newer ecosystem"
     ],
-    "stars": 61438,
-    "last_commit": "2026-10-20T22:00:17Z",
+    "stars": 63136,
+    "last_commit": "2026-12-04T10:18:35Z",
     "language": "Clojure",
     "license": "MPL-2.0",
     "logo_url": "/logos/penpot.svg",
@@ -622,10 +617,6 @@
     "language": "Dart",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=www.appflowy.io",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/appflowy"
-    },
     "referral_url": "https://m.do.co/c/2ed27757a361",
     "sentinel_verdict": {
       "status": "approved",
@@ -668,34 +659,6 @@
       "timestamp": "2026-03-30T15:26:16.816Z"
     },
     "_request_heal": "missing_infrastructure"
-  },
-  {
-    "slug": "slatebox",
-    "name": "Slatebox",
-    "category": "Productivity",
-    "is_open_source": true,
-    "github_repo": "Slatebox/slatebox",
-    "website": "https://slatebox.com",
-    "description": "Free, open-source team canvas (a Miro alternative) for mind maps, flowcharts, diagrams, boards and presentations, edited live together; agents such as Claude, ChatGPT or Cursor join the same canvas over MCP. Self-host as one container with npx slatebox install.",
-    "pros": [
-      "Real-time collaborative canvas with named cursors",
-      "Built-in MCP server so agents can create and edit slates",
-      "Imports Mermaid, draw.io and Visio; exports Mermaid",
-      "One-container self-host (app, live relay and MongoDB)"
-    ],
-    "cons": [
-      "Small GitHub community so far",
-      "Agent features need a model key when self-hosted"
-    ],
-    "language": "TypeScript",
-    "license": "MIT",
-    "tags": [
-      "Whiteboard",
-      "Diagrams",
-      "Self-Hosted"
-    ],
-    "hosting_type": "both",
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=slatebox.com"
   },
   {
     "slug": "google-analytics",
@@ -780,8 +743,8 @@
     "cons": [
       "Complex to self-host"
     ],
-    "stars": 40366,
-    "last_commit": "2026-10-21T03:41:49Z",
+    "stars": 41343,
+    "last_commit": "2026-12-03T16:16:46Z",
     "language": "Python",
     "license": "Other",
     "logo_url": "/logos/posthog.svg",
@@ -968,8 +931,8 @@
     "cons": [
       "One-man project (mostly)"
     ],
-    "stars": 63303,
-    "last_commit": "2026-10-20T21:40:19Z",
+    "stars": 67667,
+    "last_commit": "2026-12-03T20:08:03Z",
     "language": "PHP",
     "license": "Apache-2.0",
     "tags": [
@@ -1096,8 +1059,7 @@
     "description": "Professional computer-aided design (CAD) and drafting software.",
     "alternatives": [
       "librecad",
-      "freecad",
-      "truedraft-cad"
+      "freecad"
     ],
     "logo_url": "/logos/autocad.svg",
     "avg_monthly_cost": 75,
@@ -1136,10 +1098,6 @@
     "license": "GPLv2",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=librecad.org",
     "referral_url": "https://m.do.co/c/2ed27757a361",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/librecad"
-    },
     "sentinel_verdict": {
       "status": "approved",
       "message": "High signal. 6,500 stars, active within 53d.",
@@ -1213,7 +1171,7 @@
     "category": "Automation",
     "is_open_source": true,
     "github_repo": "n8n-io/n8n",
-    "stars": 208165,
+    "stars": 213081,
     "website": "https://n8n.io",
     "description": "Fair-code workflow automation tool. Easily automate tasks across different services.",
     "pros": [
@@ -1224,7 +1182,7 @@
     "cons": [
       "Requires hosting knowledge"
     ],
-    "last_commit": "2026-10-21T03:30:23Z",
+    "last_commit": "2026-12-04T10:22:30Z",
     "language": "TypeScript",
     "license": "Sustainable Use License",
     "logo_url": "/logos/n8n.svg",
@@ -1353,10 +1311,6 @@
     "language": "Python",
     "license": "Apache-2.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=superset.apache.org",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/superset"
-    },
     "referral_url": "https://m.do.co/c/2ed27757a361",
     "sentinel_verdict": {
       "status": "approved",
@@ -1797,10 +1751,6 @@
     "language": "TypeScript",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=medusajs.com",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/medusa"
-    },
     "referral_url": "https://m.do.co/c/2ed27757a361",
     "sentinel_verdict": {
       "status": "approved",
@@ -2551,8 +2501,7 @@
     "alternatives": [
       "twenty",
       "customermates",
-      "relaticle",
-      "nolvi"
+      "relaticle"
     ],
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=pipedrive.com",
     "avg_monthly_cost": 15,
@@ -2851,10 +2800,6 @@
     "language": "Ruby",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=postalserver.io",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/postal"
-    },
     "referral_url": "https://m.do.co/c/2ed27757a361",
     "sentinel_verdict": {
       "status": "approved",
@@ -2909,10 +2854,6 @@
     "language": "TypeScript",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=jitsu.com",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/jitsu"
-    },
     "referral_url": "https://m.do.co/c/2ed27757a361",
     "sentinel_verdict": {
       "status": "approved",
@@ -3322,10 +3263,6 @@
     "hardware_req": "8GB VRAM (Medium), 16GB+ VRAM (Large)",
     "hosting_type": "self-hosted",
     "logo_url": "/logos/stability.svg",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/stable-diffusion"
-    },
     "referral_url": "https://m.do.co/c/2ed27757a361",
     "sentinel_verdict": {
       "status": "observation",
@@ -3364,10 +3301,6 @@
     "hosting_type": "both",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=genmo.ai",
     "referral_url": "https://m.do.co/c/2ed27757a361",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/mochi-1"
-    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 999d ago. Monitoring for decay.",
@@ -3403,10 +3336,6 @@
     "hosting_type": "both",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=tencent.com",
     "referral_url": "https://m.do.co/c/2ed27757a361",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/hunyuan-video"
-    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 999d ago. Monitoring for decay.",
@@ -3444,10 +3373,6 @@
     "hosting_type": "both",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=blackforestlabs.ai",
     "referral_url": "https://m.do.co/c/2ed27757a361",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/flux"
-    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 999d ago. Monitoring for decay.",
@@ -3520,10 +3445,6 @@
     "hosting_type": "both",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=continue.dev",
     "referral_url": "https://m.do.co/c/2ed27757a361",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/continue-dev"
-    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 999d ago. Monitoring for decay.",
@@ -3740,10 +3661,6 @@
     "hosting_type": "self-hosted",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=jan.ai",
     "referral_url": "https://m.do.co/c/2ed27757a361",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/jan"
-    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 999d ago. Monitoring for decay.",
@@ -3846,7 +3763,6 @@
     ],
     "hosting_type": "self-hosted",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=gpt4all.io",
-    "deployment": null,
     "referral_url": "https://m.do.co/c/2ed27757a361",
     "sentinel_verdict": {
       "status": "observation",
@@ -3969,10 +3885,6 @@
     },
     "logo_url": "/logos/meta.svg",
     "referral_url": "https://m.do.co/c/2ed27757a361",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/llama-4"
-    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 999d ago. Monitoring for decay.",
@@ -4015,10 +3927,6 @@
     },
     "logo_url": "/logos/gemma.svg",
     "referral_url": "https://m.do.co/c/2ed27757a361",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/gemma-3"
-    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 999d ago. Monitoring for decay.",
@@ -4061,10 +3969,6 @@
     },
     "logo_url": "/logos/qwen.svg",
     "referral_url": "https://m.do.co/c/2ed27757a361",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/qwen-3"
-    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 999d ago. Monitoring for decay.",
@@ -4113,10 +4017,6 @@
     },
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=deepseek.com",
     "referral_url": "https://m.do.co/c/2ed27757a361",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/deepseek-v3-1"
-    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 999d ago. Monitoring for decay.",
@@ -4216,7 +4116,10 @@
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=github.com/seaweedfs",
     "last_commit": "2026-10-21T02:17:03Z",
     "hosting_type": "self-hosted",
-    "deployment": null,
+    "deployment": {
+      "type": "docker-compose",
+      "local_path": "./docker-deploy/seaweedfs"
+    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 394d ago. Monitoring for decay.",
@@ -4247,7 +4150,10 @@
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=ceph.io",
     "last_commit": "2026-10-20T22:43:14Z",
     "hosting_type": "self-hosted",
-    "deployment": null,
+    "deployment": {
+      "type": "docker-compose",
+      "local_path": "./docker-deploy/ceph"
+    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 394d ago. Monitoring for decay.",
@@ -4278,7 +4184,10 @@
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=rustfs.com",
     "last_commit": "2026-10-21T03:32:01Z",
     "hosting_type": "self-hosted",
-    "deployment": null,
+    "deployment": {
+      "type": "docker-compose",
+      "local_path": "./docker-deploy/rustfs"
+    },
     "sentinel_verdict": {
       "status": "observation",
       "message": "Last activity 408d ago. Monitoring for decay.",
@@ -4315,11 +4224,7 @@
       "agent": "sentinel",
       "timestamp": "2026-03-30T15:26:17.103Z"
     },
-    "_request_heal": "missing_infrastructure",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/forward-email"
-    }
+    "_request_heal": "missing_infrastructure"
   },
   {
     "slug": "gmail",
@@ -4975,47 +4880,6 @@
     }
   },
   {
-    "slug": "codex-console",
-    "name": "codex-console",
-    "category": "DevOps",
-    "is_open_source": true,
-    "github_repo": "dou-jiang/codex-console",
-    "stars": 2228,
-    "website": "https://github.com/dou-jiang/codex-console",
-    "description": "codex-console 是一个集成化控制台项目，支持任务管理、批量处理、数据导出、自动上传、日志查看与打包支持。",
-    "pros": [
-      "Open source and self-hostable"
-    ],
-    "cons": [
-      "Requires self-hosting setup"
-    ],
-    "last_commit": "2026-08-06T05:59:19Z",
-    "language": "Python",
-    "license": "MIT",
-    "tags": [],
-    "logo_url": "https://unavatar.io/github/dou-jiang?fallback=https://www.google.com/s2/favicons?sz=128%26domain=github.com",
-    "alternatives": [
-      "coolify",
-      "coder",
-      "dokku",
-      "heroku",
-      "codespaces"
-    ],
-    "hosting_type": "both",
-    "avg_monthly_cost": 0,
-    "sentinel_verdict": {
-      "status": "approved",
-      "message": "High signal. 631 stars, active within 7d.",
-      "agent": "sentinel",
-      "timestamp": "2026-03-30T15:26:17.103Z"
-    },
-    "_request_heal": "missing_infrastructure",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/codex-console"
-    }
-  },
-  {
     "slug": "microwarp",
     "name": "MicroWARP",
     "category": "Uncategorized",
@@ -5079,46 +4943,7 @@
       "agent": "sentinel",
       "timestamp": "2026-03-30T15:26:17.103Z"
     },
-    "_request_heal": "missing_infrastructure",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/weclaw"
-    }
-  },
-  {
-    "slug": "regplatformm",
-    "name": "regplatformm",
-    "category": "Uncategorized",
-    "is_open_source": true,
-    "github_repo": "xiaolajiaoyyds/regplatformm",
-    "stars": 672,
-    "website": "https://github.com/xiaolajiaoyyds/regplatformm",
-    "description": "A registration platform for managing events and attendee data.",
-    "pros": [
-      "Open source and self-hostable"
-    ],
-    "cons": [
-      "Requires self-hosting setup"
-    ],
-    "last_commit": "2026-04-12T15:16:17Z",
-    "language": "Go",
-    "license": "MIT",
-    "tags": [],
-    "logo_url": "https://unavatar.io/github/xiaolajiaoyyds?fallback=https://www.google.com/s2/favicons?sz=128%26domain=github.com",
-    "alternatives": [],
-    "hosting_type": "both",
-    "avg_monthly_cost": 0,
-    "sentinel_verdict": {
-      "status": "approved",
-      "message": "Active development. Signal confirmed.",
-      "agent": "sentinel",
-      "timestamp": "2026-03-30T15:26:17.103Z"
-    },
-    "_request_heal": "missing_infrastructure",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/regplatformm"
-    }
+    "_request_heal": "missing_infrastructure"
   },
   {
     "slug": "kalfa",
@@ -5148,10 +4973,6 @@
       "Assistant"
     ],
     "logo_url": "https://unavatar.io/komunite.com.tr?fallback=https://www.google.com/s2/favicons?sz=128%26domain=komunite.com.tr",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/kalfa"
-    },
     "alternatives": [],
     "hosting_type": "self-hosted",
     "avg_monthly_cost": 0,
@@ -5191,10 +5012,6 @@
       "SDK"
     ],
     "logo_url": "https://unavatar.io/hub.openilink.com?fallback=https://www.google.com/s2/favicons?sz=128%26domain=hub.openilink.com",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/openilink-hub"
-    },
     "alternatives": [
       "n8n",
       "activepieces",
@@ -5378,34 +5195,6 @@
     "github_repo": "simstudioai/sim",
     "stars": 29856,
     "last_commit": "2026-10-21T03:38:45Z"
-  },
-  {
-    "slug": "tulipfarm",
-    "name": "TulipFarm",
-    "category": "Automation",
-    "is_open_source": true,
-    "github_repo": "TulipFarm/tulipfarm",
-    "website": "https://tulipfarm.ai",
-    "description": "Open-source, self-hostable workspace where AI agents run business operations from shared data tables, files and knowledge, with approval-gated workflows on Temporal and Slack, Google Workspace, GitHub and MCP integrations.",
-    "pros": [
-      "Agents propose changes and people approve the steps they choose",
-      "Data tables, knowledge, agents and workflows share one workspace",
-      "Self-host free under AGPL-3.0 or use the hosted cloud"
-    ],
-    "cons": [
-      "Research preview that changes quickly",
-      "Small community so far",
-      "Self-hosting needs Docker with Postgres and Temporal"
-    ],
-    "language": "TypeScript",
-    "license": "AGPL-3.0-only",
-    "tags": [
-      "AI",
-      "Automation",
-      "Self-Hosted"
-    ],
-    "hosting_type": "both",
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=tulipfarm.ai"
   },
   {
     "slug": "orbit",
@@ -5819,157 +5608,6 @@
       "Needs a Linux server (Debian 12/13 or Ubuntu 24.04 with systemd) or Docker",
       "Needs a Claude or OpenAI API key, or an account whose terms allow it",
       "Young project with a small community"
-    ],
-    "language": "TypeScript",
-    "license": "AGPL-3.0",
-    "hosting_type": "self-hosted"
-  },
-  {
-    "slug": "truedraft-cad",
-    "name": "TrueDraft CAD",
-    "category": "CAD",
-    "is_open_source": true,
-    "github_repo": "truedraftcad/truedraft-cad",
-    "stars": 7,
-    "website": "https://www.truedraftcad.com",
-    "description": "Open-source browser-native 2D/3D architectural floor plan CAD studio with multi-story drafting, live material takeoffs, and CAD/3D-print exports (DXF, scaled PDF, OBJ, STL).",
-    "pros": [
-      "Runs in any desktop browser with zero install, zero signup, and instant 2D/3D split viewport",
-      "Pure TypeScript CAD geometry engine with snap-to-wall drafting, door/window miter cutouts, and automatic material takeoffs",
-      "Native AutoCAD DXF import and clean vector PDF, DXF, Wavefront OBJ, and watertight 3D-print STL exports",
-      "Self-hostable SvelteKit + Three.js codebase under GNU AGPL-3.0"
-    ],
-    "cons": [
-      "Focused on residential and commercial architectural floor plans rather than mechanical parametric CAD",
-      "Optional hosted AI floor-plan image tracing requires a model API key when self-hosted"
-    ],
-    "language": "TypeScript",
-    "license": "AGPL-3.0",
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=truedraftcad.com",
-    "last_commit": "2026-12-10T11:42:00Z"
-  },
-  {
-    "slug": "qrdx",
-    "name": "QRdx",
-    "category": "Marketing",
-    "is_open_source": true,
-    "github_repo": "qrdxinc/qrdx",
-    "website": "https://qrdx.dev",
-    "description": "QR code platform: static QR codes with no signup or watermark, dynamic codes with hosted pages and scan analytics, barcodes, a REST API, a CLI and a React library. Self-hostable with Docker Compose, which runs the app and Postgres together.",
-    "pros": [
-      "The web app is AGPL-3.0; the qrdx library, CLI and plugins are MIT",
-      "The commercial licence key is checked offline, with no licence server",
-      "REST API with an OpenAPI 3.1 spec, an image API that needs no key, and a remote MCP server"
-    ],
-    "cons": [
-      "SSO, the audit log, the client portal, white-label pages and conversion tracking need a commercial licence key when self-hosted",
-      "Without Docker Compose, plain Postgres needs a Neon-compatible HTTP proxy in front of it",
-      "Maintained by one person, with a small community so far"
-    ],
-    "language": "TypeScript",
-    "license": "AGPL-3.0",
-    "tags": [
-      "QR Codes",
-      "Analytics",
-      "Marketing",
-      "Self-Hosted"
-    ],
-    "hosting_type": "both",
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=qrdx.dev"
-  },
-  {
-    "slug": "knovum",
-    "name": "Knovum",
-    "category": "Productivity",
-    "is_open_source": true,
-    "pricing_model": "Free/Open Source",
-    "github_repo": "madebyzan/knovum",
-    "stars": 154,
-    "website": "https://madebyzan.github.io/knovum/",
-    "description": "Desktop knowledge workspace that keeps notes, PDFs and recordings on your machine, transcribes and OCRs them locally, and returns answers that cite the page, paragraph or timestamp they came from.",
-    "tags": [
-      "AI",
-      "Desktop",
-      "Notes",
-      "Local-first"
-    ],
-    "logo_url": "https://raw.githubusercontent.com/madebyzan/knovum/main/src-tauri/icons/128x128.png",
-    "avg_monthly_cost": 0,
-    "pros": [
-      "Transcription and OCR run on the device, so raw audio and scans never go to a vendor",
-      "Every answer carries a citation you can click back to the source",
-      "Generation is bring-your-own, Ollama or any OpenAI-compatible endpoint",
-      "Ships an MCP server bound to loopback, so local agents can read the same library"
-    ],
-    "cons": [
-      "Desktop only, macOS 14+ and Windows 10+ x64, no Linux build and no mobile app",
-      "No sync or collaboration, one library per machine",
-      "No hosted version, so setup and model quality are your responsibility"
-    ],
-    "language": "Rust",
-    "license": "MIT",
-    "last_commit": "2026-12-07T17:06:09Z"
-  },
-  {
-    "slug": "feega",
-    "name": "Feega",
-    "category": "Design",
-    "is_open_source": true,
-    "pricing_model": "Free/Open Source",
-    "github_repo": "andreabuttarelli/feega",
-    "website": "https://www.feega.app",
-    "description": "Visual editor for a running web app. Select an element, edit it like in Figma, and the change is written to the source as a diff.",
-    "tags": [
-      "Design",
-      "Frontend",
-      "Open Source"
-    ],
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=feega.app",
-    "avg_monthly_cost": 0,
-    "pros": [
-      "Edits are written to the source as a Tailwind class or a CSS rule, so every change is a diff",
-      "Works with React, Next.js, Vue, SvelteKit, Nuxt, Astro and plain Vite projects",
-      "Runs as a VS Code extension or with npx feega"
-    ],
-    "cons": [
-      "Edits an existing app, so it does not replace Figma for drawing designs from scratch",
-      "Angular and Create React App are not supported",
-      "Needs Node 20 or newer and a running dev server"
-    ],
-    "language": "TypeScript",
-    "license": "Apache-2.0",
-    "hosting_type": "self-hosted"
-  },
-  {
-    "slug": "nolvi",
-    "name": "Nolvi",
-    "category": "CRM",
-    "is_open_source": true,
-    "pricing_model": "Free/Open Source",
-    "github_repo": "nolvihq/nolvi",
-    "stars": 2,
-    "website": "https://github.com/nolvihq/nolvi",
-    "description": "Self-hosted CRM for agencies and freelancers: deal pipeline, proposals with e-signature, projects, time tracking and Factur-X invoicing.",
-    "alternatives": [
-      "pipedrive"
-    ],
-    "tags": [
-      "CRM",
-      "Invoicing",
-      "Proposals",
-      "Open Source",
-      "Self-Hosted"
-    ],
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=solidscale.tech",
-    "avg_monthly_cost": 0,
-    "pros": [
-      "Deal pipeline, proposals, time tracking and invoicing in one application",
-      "Factur-X invoices (PDF/A-3b, EN 16931 profile)",
-      "Self-hosted with Docker Compose"
-    ],
-    "cons": [
-      "New project with a very small community (first public release in November 2026)",
-      "Images for linux/amd64 only"
     ],
     "language": "TypeScript",
     "license": "AGPL-3.0",

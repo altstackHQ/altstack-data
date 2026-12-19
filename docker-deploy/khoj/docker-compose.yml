@@ -8,21 +8,84 @@
 version: '3.8'
 
 services:
-  khoj:
-    image: khoj/khoj:latest
-    container_name: khoj
-    restart: unless-stopped
-    ports:
-      - "8001:8000"
-    environment:
-      - DATABASE_URL=postgresql://khoj:khoj@db:5432/khoj
-
-  db:
-    image: postgres:15-alpine
+  khoj-db:
+    image: pgvector/pgvector:pg15
     container_name: khoj-db
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
     environment:
-      - POSTGRES_USER=khoj
-      - POSTGRES_PASSWORD=khoj
-      - POSTGRES_DB=khoj
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${KHOJ_DB_PASSWORD:?Set KHOJ_DB_PASSWORD in .env}
+      - POSTGRES_DB=postgres
+    volumes:
+      - khoj_db:/var/lib/postgresql/data/
 
+  khoj-sandbox:
+    image: ghcr.io/khoj-ai/terrarium:latest
+    container_name: khoj-sandbox
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL","curl -f http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 2
+
+  khoj-search:
+    image: searxng/searxng:latest
+    container_name: khoj-search
+    restart: unless-stopped
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
+    volumes:
+      - khoj_search:/etc/searxng
+
+  khoj-computer:
+    image: ghcr.io/khoj-ai/khoj-computer:latest
+    container_name: khoj-computer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5900:5900"
+    volumes:
+      - khoj_computer:/home/operator
+
+  khoj:
+    image: ghcr.io/khoj-ai/khoj:2.0.0-beta.28
+    container_name: khoj
+    restart: unless-stopped
+    working_dir: /app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: --host="0.0.0.0" --port=42110 -vv --anonymous-mode --non-interactive
+    depends_on:
+      khoj-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:42110:42110"
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${KHOJ_DB_PASSWORD:?Set KHOJ_DB_PASSWORD in .env}
+      - POSTGRES_HOST=khoj-db
+      - POSTGRES_PORT=5432
+      - KHOJ_DJANGO_SECRET_KEY=${KHOJ_DJANGO_SECRET_KEY:?Set KHOJ_DJANGO_SECRET_KEY in .env}
+      - KHOJ_DEBUG=False
+      - KHOJ_ADMIN_EMAIL=${KHOJ_ADMIN_EMAIL:-admin@example.com}
+      - KHOJ_ADMIN_PASSWORD=${KHOJ_ADMIN_PASSWORD:?Set KHOJ_ADMIN_PASSWORD in .env}
+      - KHOJ_DOMAIN=${KHOJ_DOMAIN:-localhost}
+      - KHOJ_TERRARIUM_URL=http://khoj-sandbox:8080
+      - KHOJ_SEARXNG_URL=http://khoj-search:8080
+    volumes:
+      - khoj_config:/root/.khoj/
+      - khoj_models:/root/.cache/torch/sentence_transformers
+      - khoj_models:/root/.cache/huggingface
+
+volumes:
+  khoj_config:
+  khoj_db:
+  khoj_models:
+  khoj_search:
+  khoj_computer:

@@ -9,7 +9,9 @@ version: '3.8'
 
 services:
   homebutler:
-    image: undefined
+    build:
+      context: https://github.com/Higangssh/homebutler.git
+      dockerfile: Dockerfile
     container_name: homebutler
     restart: unless-stopped
     ports:

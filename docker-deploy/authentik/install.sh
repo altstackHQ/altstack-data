@@ -33,66 +33,89 @@ cat << 'INNER_EOF' > docker-compose.yml
 version: '3.8'
 
 services:
+  postgresql:
+    image: postgres:16-alpine
+    container_name: authentik-db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -d authentik -U authentik"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    environment:
+      - POSTGRES_DB=authentik
+      - POSTGRES_USER=authentik
+      - POSTGRES_PASSWORD=${PG_PASS:?Set PG_PASS in .env}
+    volumes:
+      - authentik_db_data:/var/lib/postgresql/data
+
   server:
-    image: ghcr.io/goauthentik/server:latest
+    image: ghcr.io/goauthentik/server:2026.11.1
     container_name: authentik-server
     restart: unless-stopped
+    shm_size: 512mb
     command: server
     depends_on:
-      - db
-      - redis
+      postgresql:
+        condition: service_healthy
     ports:
       - "9000:9000"
       - "9443:9443"
     environment:
-      - AUTHENTIK_REDIS__HOST=redis
-      - AUTHENTIK_POSTGRESQL__HOST=db
-      - AUTHENTIK_POSTGRESQL__USER=authentik
+      - AUTHENTIK_POSTGRESQL__HOST=postgresql
       - AUTHENTIK_POSTGRESQL__NAME=authentik
-      - AUTHENTIK_POSTGRESQL__PASSWORD=authentik
-      - AUTHENTIK_SECRET_KEY=generate-a-random-secret-key
+      - AUTHENTIK_POSTGRESQL__USER=authentik
+      - AUTHENTIK_POSTGRESQL__PASSWORD=${PG_PASS:?Set PG_PASS in .env}
+      - AUTHENTIK_SECRET_KEY=${AUTHENTIK_SECRET_KEY:?Set AUTHENTIK_SECRET_KEY in .env}
+    volumes:
+      - ./data:/data
+      - ./custom-templates:/templates
 
   worker:
-    image: ghcr.io/goauthentik/server:latest
+    image: ghcr.io/goauthentik/server:2026.11.1
     container_name: authentik-worker
     restart: unless-stopped
+    user: root
+    shm_size: 512mb
     command: worker
     depends_on:
-      - db
-      - redis
+      postgresql:
+        condition: service_healthy
     environment:
-      - AUTHENTIK_REDIS__HOST=redis
-      - AUTHENTIK_POSTGRESQL__HOST=db
-      - AUTHENTIK_POSTGRESQL__USER=authentik
+      - AUTHENTIK_POSTGRESQL__HOST=postgresql
       - AUTHENTIK_POSTGRESQL__NAME=authentik
-      - AUTHENTIK_POSTGRESQL__PASSWORD=authentik
-      - AUTHENTIK_SECRET_KEY=generate-a-random-secret-key
-
-  db:
-    image: postgres:12-alpine
-    container_name: authentik-db
-    restart: unless-stopped
-    environment:
-      - POSTGRES_PASSWORD=authentik
-      - POSTGRES_USER=authentik
-      - POSTGRES_DB=authentik
+      - AUTHENTIK_POSTGRESQL__USER=authentik
+      - AUTHENTIK_POSTGRESQL__PASSWORD=${PG_PASS:?Set PG_PASS in .env}
+      - AUTHENTIK_SECRET_KEY=${AUTHENTIK_SECRET_KEY:?Set AUTHENTIK_SECRET_KEY in .env}
     volumes:
-      - authentik_db_data:/var/lib/postgresql/data
-
-  redis:
-    image: redis:6-alpine
-    container_name: authentik-redis
-    restart: unless-stopped
+      - ./data:/data
+      - ./certs:/certs
+      - ./custom-templates:/templates
 
 volumes:
   authentik_db_data:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "PG_PASS=$(new_secret)"
+        echo "AUTHENTIK_SECRET_KEY=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your authentik stack is running."

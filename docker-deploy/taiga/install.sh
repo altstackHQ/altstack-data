@@ -56,8 +56,8 @@ services:
     environment:
       - POSTGRES_DB=taiga
       - POSTGRES_USER=taiga
-      - POSTGRES_PASSWORD=taiga
-      - TAIGA_SECRET_KEY=exe3quu8Su2wohx0uNgo0eif4wohphah
+      - POSTGRES_PASSWORD=${TAIGA_DB_PASSWORD:?Set TAIGA_DB_PASSWORD in .env}
+      - TAIGA_SECRET_KEY=${TAIGA_SECRET_KEY:?Set TAIGA_SECRET_KEY in .env}
 
   taiga-db:
     image: postgres:13-alpine
@@ -66,7 +66,7 @@ services:
     environment:
       - POSTGRES_DB=taiga
       - POSTGRES_USER=taiga
-      - POSTGRES_PASSWORD=taiga
+      - POSTGRES_PASSWORD=${TAIGA_DB_PASSWORD:?Set TAIGA_DB_PASSWORD in .env}
     volumes:
       - taiga_db_data:/var/lib/postgresql/data
 
@@ -75,9 +75,9 @@ services:
     container_name: taiga-rabbitmq
     restart: unless-stopped
     environment:
-      - RABBITMQ_ERLANG_COOKIE=secret-cookie
+      - RABBITMQ_ERLANG_COOKIE=${TAIGA_RABBITMQ_ERLANG_COOKIE:?Set TAIGA_RABBITMQ_ERLANG_COOKIE in .env}
       - RABBITMQ_DEFAULT_USER=taiga
-      - RABBITMQ_DEFAULT_PASS=taiga
+      - RABBITMQ_DEFAULT_PASS=${TAIGA_DB_PASSWORD:?Set TAIGA_DB_PASSWORD in .env}
 
   taiga-redis:
     image: redis:6-alpine
@@ -89,10 +89,25 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "TAIGA_DB_PASSWORD=$(new_secret)"
+        echo "TAIGA_SECRET_KEY=$(new_secret)"
+        echo "TAIGA_RABBITMQ_ERLANG_COOKIE=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your taiga stack is running."

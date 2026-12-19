@@ -24,7 +24,7 @@ services:
       - GITEA__database__HOST=db:5432
       - GITEA__database__NAME=gitea
       - GITEA__database__USER=gitea
-      - GITEA__database__PASSWD=gitea
+      - GITEA__database__PASSWD=${GITEA_DB_PASSWORD:?Set GITEA_DB_PASSWORD in .env}
     volumes:
       - ./data:/data
       - /etc/timezone:/etc/timezone:ro
@@ -36,7 +36,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=gitea
-      - POSTGRES_PASSWORD=gitea
+      - POSTGRES_PASSWORD=${GITEA_DB_PASSWORD:?Set GITEA_DB_PASSWORD in .env}
       - POSTGRES_DB=gitea
     volumes:
       - gitea_db:/var/lib/postgresql/data

@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "codex-console",
+    "github_repo": "dou-jiang/codex-console",
+    "reason": "Tool for mass-registering accounts. Not something a one-click recipe should offer.",
+    "added": "2026-12-18"
+  },
+  {
+    "slug": "regplatformm",
+    "github_repo": "xiaolajiaoyyds/regplatformm",
+    "reason": "Mass account registration with Cloudflare Turnstile bypass solvers.",
+    "added": "2026-12-18"
+  }
+]

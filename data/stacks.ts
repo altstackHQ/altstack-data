@@ -9,7 +9,7 @@ export const STACKS: Stack[] = [
         description: 'Everything you need to build, ship, and manage a SaaS product without spending a dime on software. Perfect for solo founders and early-stage startups.',
         monthlySaved: 310,
         tools: [
-            { category: 'Database & Auth', toolSlug: 'supabase' },
+            { category: 'Database & Auth', toolSlug: 'pocketbase' },
             { category: 'Project Mgmt', toolSlug: 'plane' },
             { category: 'Communication', toolSlug: 'rocketchat' },
             { category: 'Deployment', toolSlug: 'coolify' },
@@ -30,7 +30,7 @@ export const STACKS: Stack[] = [
             { category: 'UI/UX Design', toolSlug: 'penpot' },
             { category: 'Photo Editing', toolSlug: 'gimp' },
             { category: 'Digital Art', toolSlug: 'krita' },
-            { category: 'Knowledge Base', toolSlug: 'appflowy' }
+            { category: 'Knowledge Base', toolSlug: 'affine' }
         ],
         seo_title: 'Open Source Design Stack - Adobe Alternatives',
         seo_description: 'Free, professional design tools to replace Adobe Creative Cloud. Penpot, GIMP, Krita, and more.'
@@ -40,17 +40,15 @@ export const STACKS: Stack[] = [
         name: 'The AI-First Stack',
         emoji: '🤖',
         tagline: 'Own your AI',
-        description: 'Run powerful AI locally. No API keys, no usage limits, no data leaving your machine. LLMs, image generation, and code completion — all self-hosted.',
-        monthlySaved: 69,
+        description: 'Run powerful AI locally. No API keys, no usage limits, no data leaving your machine. LLMs and code completion — all self-hosted.',
+        monthlySaved: 49,
         tools: [
             { category: 'LLM Inference', toolSlug: 'llama' },
             { category: 'Coding Model', toolSlug: 'deepseek' },
-            { category: 'Image Generation', toolSlug: 'stable-diffusion' },
-            { category: 'IDE Assistant', toolSlug: 'continue-dev' },
             { category: 'Autocomplete', toolSlug: 'tabby' }
         ],
         seo_title: 'Local AI Stack - Self-Hosted LLMs & Tools',
-        seo_description: 'Run AI locally with this curated stack. Llama 3, Stable Diffusion, and coding assistants that respect your privacy.'
+        seo_description: 'Run AI locally with this curated stack. Llama 3 and coding assistants that respect your privacy.'
     },
     {
         id: 'devops',
@@ -60,14 +58,14 @@ export const STACKS: Stack[] = [
         description: 'From backend to hosting to monitoring — deploy and manage your entire infrastructure on your own terms. Zero vendor lock-in.',
         monthlySaved: 375,
         tools: [
-            { category: 'Backend as a Service', toolSlug: 'supabase' },
+            { category: 'Backend as a Service', toolSlug: 'pocketbase' },
             { category: 'PaaS (Vercel Alt)', toolSlug: 'coolify' },
             { category: 'Git Deployment', toolSlug: 'dokku' },
             { category: 'Web Analytics', toolSlug: 'plausible' },
             { category: 'Product Analytics', toolSlug: 'posthog' }
         ],
         seo_title: 'Open Source DevOps Stack - Self-Hosted PaaS',
-        seo_description: 'Deploy like a pro with tools like Coolify, Dokku, and Supabase. The ultimate self-hosted infrastructure stack.'
+        seo_description: 'Deploy like a pro with tools like Coolify, Dokku, and PocketBase. The ultimate self-hosted infrastructure stack.'
     },
     {
         id: 'privacy',
@@ -79,9 +77,8 @@ export const STACKS: Stack[] = [
         tools: [
             { category: 'Password Manager', toolSlug: 'bitwarden' },
             { category: 'Team Chat', toolSlug: 'mattermost' },
-            { category: 'Video Calls', toolSlug: 'jitsi' },
+            { category: 'Video Calls', toolSlug: 'jitsi-meet' },
             { category: 'Analytics', toolSlug: 'matomo' },
-            { category: 'Notes & Docs', toolSlug: 'appflowy' },
             { category: 'Knowledge Base', toolSlug: 'affine' }
         ],
         seo_title: 'Privacy-First Software Stack - Secure Alternatives',

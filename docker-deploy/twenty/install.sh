@@ -33,38 +33,105 @@ cat << 'INNER_EOF' > docker-compose.yml
 version: '3.8'
 
 services:
-  twenty:
-    image: twentyhq/twenty:latest
-    container_name: twenty
+  server:
+    image: twentycrm/twenty:v2.74.0
+    container_name: twenty-server
     restart: unless-stopped
+    stop_grace_period: 120s
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL","curl --fail http://localhost:3000/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
     ports:
       - "3000:3000"
     environment:
-      - PG_DATABASE_URL=postgres://twenty:twenty@db:5432/twenty
-      - FRONTEND_URL=http://localhost:3000
+      - NODE_PORT=3000
+      - PG_DATABASE_URL=postgres://postgres:${PG_DATABASE_PASSWORD:?Set PG_DATABASE_PASSWORD in .env}@db:5432/default
+      - SERVER_URL=${SERVER_URL:-http://localhost:3000}
+      - REDIS_URL=redis://redis:6379
+      - STORAGE_TYPE=local
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
+    volumes:
+      - twenty_server_data:/app/packages/twenty-server/.local-storage
+
+  worker:
+    image: twentycrm/twenty:v2.74.0
+    container_name: twenty-worker
+    restart: unless-stopped
+    command: ["yarn","worker:prod"]
+    depends_on:
+      db:
+        condition: service_healthy
+      server:
+        condition: service_healthy
+    environment:
+      - PG_DATABASE_URL=postgres://postgres:${PG_DATABASE_PASSWORD:?Set PG_DATABASE_PASSWORD in .env}@db:5432/default
+      - SERVER_URL=${SERVER_URL:-http://localhost:3000}
+      - REDIS_URL=redis://redis:6379
+      - STORAGE_TYPE=local
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
+      - DISABLE_DB_MIGRATIONS=true
+      - DISABLE_CRON_JOBS_REGISTRATION=true
+    volumes:
+      - twenty_server_data:/app/packages/twenty-server/.local-storage
 
   db:
-    image: postgres:15-alpine
+    image: postgres:16
     container_name: twenty-db
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -h localhost -d default"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     environment:
-      - POSTGRES_USER=twenty
-      - POSTGRES_PASSWORD=twenty
-      - POSTGRES_DB=twenty
+      - POSTGRES_DB=default
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${PG_DATABASE_PASSWORD:?Set PG_DATABASE_PASSWORD in .env}
     volumes:
       - twenty_db_data:/var/lib/postgresql/data
 
+  redis:
+    image: redis:8
+    container_name: twenty-redis
+    restart: unless-stopped
+    command: ["--maxmemory-policy","noeviction"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   twenty_db_data:
+  twenty_server_data:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "PG_DATABASE_PASSWORD=$(new_secret)"
+        echo "ENCRYPTION_KEY=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your twenty stack is running."

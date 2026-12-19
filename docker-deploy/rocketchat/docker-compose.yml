@@ -8,34 +8,101 @@
 version: '3.8'
 
 services:
+  rocketchat-nats:
+    image: docker.io/nats:2.11-alpine
+    container_name: rocketchat-nats
+    restart: unless-stopped
+    expose:
+      - "4222"
+      - "8222"
+      - "6222"
+    networks:
+      rocketchat:
+        aliases:
+          - nats
+    command: --http_port 8222
+
+  rocketchat-mongodb-fix-permission:
+    image: docker.io/mongodb/mongodb-community-server:8.2-ubi8
+    container_name: rocketchat-mongodb-fix-permission
+    restart: on-failure
+    user: "0"
+    networks:
+      - rocketchat
+    entrypoint: ["sh","-xc","owner=\"$(stat -c %u /data/db)\";\nif [ \"$$owner\" != \"$$MONGODB_USER_ID\" ]; then\n  echo \"=====> Fixing directory ownership to uid $$MONGODB_USER_ID\"\n  chown -R \"$$MONGODB_USER_ID\" /data/db;\nelse echo \"=====> Nothing to do\"; fi;"]
+    environment:
+      - MONGODB_USER_ID=1001
+    volumes:
+      - rocketchat_mongodb_data:/data/db
+
+  rocketchat-mongodb:
+    image: docker.io/mongodb/mongodb-community-server:8.2-ubi8
+    container_name: rocketchat-mongodb
+    restart: unless-stopped
+    user: "1001"
+    expose:
+      - "27017"
+    networks:
+      rocketchat:
+        aliases:
+          - mongodb
+    entrypoint: ["sh","-ec","echo \"=====> Waiting for /data/db to be owned by uid=$$MONGODB_USER_ID (mongodb user) ...\";\nfor i in $(seq 1 60); do\n  owner=\"$(stat -c %u /data/db 2>/dev/null || true)\";\n  if [ \"$$owner\" = \"$$MONGODB_USER_ID\" ]; then\n    echo \"=====> /data/db ownership OK ($$owner) - starting MongoDB\";\n    exec mongod --replSet \"$$MONGODB_REPLICA_SET_NAME\" --bind_ip_all;\n  fi;\n  echo \"=====> /data/db owner is '$$owner' (expected $$MONGODB_USER_ID), retrying in 5 seconds...\";\n  sleep 5;\ndone;\necho \"=====> Giving up waiting for /data/db ownership after 5 minutes\";\nexit 1"]
+    healthcheck:
+      test: ["CMD","mongosh","mongodb://mongodb:27017/?directConnection=true","--eval","db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    environment:
+      - MONGODB_USER_ID=1001
+      - MONGODB_REPLICA_SET_NAME=rs0
+      - MONGODB_PORT_NUMBER=27017
+      - MONGODB_ADVERTISED_HOSTNAME=mongodb
+      - ALLOW_EMPTY_PASSWORD=yes
+    volumes:
+      - rocketchat_mongodb_data:/data/db
+
+  rocketchat-mongodb-init:
+    image: docker.io/mongodb/mongodb-community-server:8.2-ubi8
+    container_name: rocketchat-mongodb-init
+    restart: on-failure
+    user: "0"
+    networks:
+      - rocketchat
+    entrypoint: ["sh","-xc","echo \"=====> Waiting for MongoDB to be healthy before initiating replica set...\";\nuntil mongosh \"$$MONGODB_URI\" --eval \"db.adminCommand(\\\"ping\\\")\" >/dev/null 2>&1; do\n  echo \"=====> MongoDB not ready yet, retrying in 5 seconds...\";\n  sleep 5;\ndone;\necho \"=====> Initiating ReplSet $$MONGODB_REPLICA_SET_NAME at $$MONGODB_ADVERTISED_HOSTNAME:$$MONGODB_PORT_NUMBER...\";\nmongosh \"$$MONGODB_URI\" --eval \"rs.initiate({_id: \\\"$$MONGODB_REPLICA_SET_NAME\\\", members: [{ _id: 0, host: \\\"$$MONGODB_ADVERTISED_HOSTNAME:$$MONGODB_PORT_NUMBER\\\" }]})\";\necho \"=====> Initiating ReplSet done...\";"]
+    depends_on:
+      - rocketchat-mongodb
+    environment:
+      - MONGODB_REPLICA_SET_NAME=rs0
+      - MONGODB_PORT_NUMBER=27017
+      - MONGODB_URI=mongodb://mongodb:27017/?directConnection=true
+      - MONGODB_ADVERTISED_HOSTNAME=mongodb
+    volumes:
+      - rocketchat_mongodb_data:/data/db
+
   rocketchat:
-    image: registry.rocket.chat/rocketchat/rocket.chat:latest
+    image: registry.rocket.chat/rocketchat/rocket.chat:8.0.1
     container_name: rocketchat
     restart: unless-stopped
+    networks:
+      - rocketchat
     depends_on:
-      - mongo
+      rocketchat-mongodb:
+        condition: service_healthy
+      rocketchat-nats:
+        condition: service_started
     ports:
-      - "3002:3000"
+      - "3000:3000"
     environment:
-      - MONGO_URL=mongodb://mongo:27017/rocketchat
-      - ROOT_URL=http://localhost:3002
+      - ROOT_URL=${ROOT_URL:-http://localhost:3000}
       - PORT=3000
+      - DEPLOY_METHOD=docker
+      - DEPLOY_PLATFORM=compose
+      - MONGO_URL=mongodb://mongodb:27017/rocketchat?replicaSet=rs0
+      - TRANSPORTER=monolith+nats://nats:4222
 
-  mongo:
-    image: mongo:5.0
-    container_name: rocketchat-mongo
-    restart: unless-stopped
-    command: mongod --oplogSize 128 --replSet rs0 --storageEngine=wiredTiger
-    volumes:
-      - ./data/db:/data/db
+volumes:
+  rocketchat_mongodb_data:
 
-  mongo-init-replica:
-    image: mongo:5.0
-    container_name: mongo-init-replica
-    restart: unless-stopped
-    command: bash /init-replica.sh
-    depends_on:
-      - mongo
-    volumes:
-      - ./init-replica.sh:/init-replica.sh
-
+networks:
+  rocketchat:

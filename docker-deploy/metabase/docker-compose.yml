@@ -21,7 +21,7 @@ services:
       - MB_DB_DBNAME=metabase
       - MB_DB_PORT=5432
       - MB_DB_USER=metabase
-      - MB_DB_PASS=metabase
+      - MB_DB_PASS=${METABASE_DB_PASSWORD:?Set METABASE_DB_PASSWORD in .env}
       - MB_DB_HOST=db
 
   db:
@@ -30,7 +30,7 @@ services:
     restart: unless-stopped
     environment:
       - POSTGRES_USER=metabase
-      - POSTGRES_PASSWORD=metabase
+      - POSTGRES_PASSWORD=${METABASE_DB_PASSWORD:?Set METABASE_DB_PASSWORD in .env}
       - POSTGRES_DB=metabase
     volumes:
       - metabase_db_data:/var/lib/postgresql/data

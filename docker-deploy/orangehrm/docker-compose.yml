@@ -19,7 +19,7 @@ services:
     environment:
       - ORANGEHRM_DATABASE_HOST=db
       - ORANGEHRM_DATABASE_USER=orangehrm
-      - ORANGEHRM_DATABASE_PASSWORD=orangehrm
+      - ORANGEHRM_DATABASE_PASSWORD=${ORANGEHRM_DATABASE_PASSWORD:?Set ORANGEHRM_DATABASE_PASSWORD in .env}
       - ORANGEHRM_DATABASE_NAME=orangehrm
 
   db:
@@ -27,9 +27,9 @@ services:
     container_name: orangehrm-db
     restart: unless-stopped
     environment:
-      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_ROOT_PASSWORD=${ORANGEHRM_DB_ROOT_PASSWORD:?Set ORANGEHRM_DB_ROOT_PASSWORD in .env}
       - MYSQL_USER=orangehrm
-      - MYSQL_PASSWORD=orangehrm
+      - MYSQL_PASSWORD=${ORANGEHRM_DATABASE_PASSWORD:?Set ORANGEHRM_DATABASE_PASSWORD in .env}
       - MYSQL_DATABASE=orangehrm
     volumes:
       - orangehrm_db_data:/var/lib/mysql

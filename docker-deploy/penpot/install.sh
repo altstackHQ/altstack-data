@@ -58,7 +58,7 @@ services:
       - PENPOT_FLAGS=disable-registration disable-login-with-password
       - PENPOT_DATABASE_URI=postgresql://penpot-postgres/penpot
       - PENPOT_DATABASE_USERNAME=penpot
-      - PENPOT_DATABASE_PASSWORD=penpot
+      - PENPOT_DATABASE_PASSWORD=${PENPOT_DB_PASSWORD:?Set PENPOT_DB_PASSWORD in .env}
       - PENPOT_REDIS_URI=redis://penpot-redis/0
       - PENPOT_ASSETS_STORAGE_BACKEND=assets-fs
       - PENPOT_STORAGE_ASSETS_FS_DIRECTORY=/opt/data/assets
@@ -73,7 +73,7 @@ services:
     environment:
       - PENPOT_DATABASE_URI=postgresql://penpot-postgres/penpot
       - PENPOT_DATABASE_USERNAME=penpot
-      - PENPOT_DATABASE_PASSWORD=penpot
+      - PENPOT_DATABASE_PASSWORD=${PENPOT_DB_PASSWORD:?Set PENPOT_DB_PASSWORD in .env}
       - PENPOT_REDIS_URI=redis://penpot-redis/0
 
   penpot-postgres:
@@ -84,7 +84,7 @@ services:
       - POSTGRES_INITDB_ARGS=--data-checksums
       - POSTGRES_DB=penpot
       - POSTGRES_USER=penpot
-      - POSTGRES_PASSWORD=penpot
+      - POSTGRES_PASSWORD=${PENPOT_DB_PASSWORD:?Set PENPOT_DB_PASSWORD in .env}
     volumes:
       - penpot_postgres_v15:/var/lib/postgresql/data
 
@@ -99,10 +99,23 @@ volumes:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "PENPOT_DB_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your penpot stack is running."

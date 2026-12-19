@@ -16,7 +16,7 @@ services:
       - "3000:3000"
     environment:
       - USER=gogs
-      - PASSWD=gogs
+      - PASSWD=${GOGS_DB_PASSWORD:?Set GOGS_DB_PASSWORD in .env}
     volumes:
       - gogs_data:/data
 

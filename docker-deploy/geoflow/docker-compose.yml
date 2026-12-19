@@ -27,11 +27,9 @@ services:
     image: postgres:latest
     container_name: geoflow_postgres
     restart: unless-stopped
-    ports:
-      - "5432:5432"
     environment:
       - POSTGRES_USER=geoflow
-      - POSTGRES_PASSWORD=geoflow
+      - POSTGRES_PASSWORD=${GEOFLOW_DB_PASSWORD:?Set GEOFLOW_DB_PASSWORD in .env}
       - POSTGRES_DB=geoflow
     volumes:
       - geoflow_postgres_data:/var/lib/postgresql/data

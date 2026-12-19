@@ -23,7 +23,7 @@ services:
     container_name: appwrite-mariadb
     restart: unless-stopped
     environment:
-      - MYSQL_ROOT_PASSWORD=appwrite
+      - MYSQL_ROOT_PASSWORD=${APPWRITE_DB_ROOT_PASSWORD:?Set APPWRITE_DB_ROOT_PASSWORD in .env}
       - MYSQL_DATABASE=appwrite
     volumes:
       - appwrite_db_data:/var/lib/mysql

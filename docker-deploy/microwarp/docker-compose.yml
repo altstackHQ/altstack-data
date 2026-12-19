@@ -9,9 +9,26 @@ version: '3.8'
 
 services:
   microwarp:
-    image: pion/microwarp:latest
+    image: ghcr.io/ccbkkb/microwarp:0.3.1
     container_name: microwarp
-    restart: unless-stopped
+    restart: always
+    cap_add:
+      - "NET_ADMIN"
+      - "SYS_MODULE"
+    sysctls:
+      - "net.ipv4.conf.all.src_valid_mark=1"
+      - "net.ipv6.conf.all.disable_ipv6=0"
+      - "net.ipv6.conf.default.disable_ipv6=0"
+      - "net.ipv6.conf.all.forwarding=1"
+    logging:
+      driver: json-file
+      options:
+        max-size: "3m"
+        max-file: "3"
     ports:
-      - "8080:8080"
+      - "127.0.0.1:1080:1080"
+    volumes:
+      - warp-data:/etc/wireguard
 
+volumes:
+  warp-data:

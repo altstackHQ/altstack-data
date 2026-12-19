@@ -8,32 +8,58 @@
 version: '3.8'
 
 services:
-  web:
-    image: ghcr.io/immich-app/immich-server:release
+  immich-server:
+    image: ghcr.io/immich-app/immich-server:v4.0.0
     container_name: immich-server
     restart: unless-stopped
     depends_on:
-      - db
-      - redis
+      - immich-redis
+      - immich-db
     ports:
       - "2283:2283"
     environment:
-      - DB_HOSTNAME=db
-      - REDIS_HOSTNAME=redis
+      - DB_HOSTNAME=immich-db
+      - DB_USERNAME=immich
+      - DB_PASSWORD=${IMMICH_DB_PASSWORD:?Set IMMICH_DB_PASSWORD in .env}
+      - DB_DATABASE_NAME=immich
+      - REDIS_HOSTNAME=immich-redis
+      - TZ=${TZ:-UTC}
     volumes:
-      - ./photos:/usr/src/app/upload
+      - immich_upload:/data
 
-  db:
-    image: postgres:15-alpine
-    container_name: immich-db
+  immich-machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.0
+    container_name: immich-machine-learning
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=immich
-      - POSTGRES_PASSWORD=immich
-      - POSTGRES_DB=immich
+      - TZ=${TZ:-UTC}
+    volumes:
+      - immich_model_cache:/cache
 
-  redis:
-    image: redis:alpine
+  immich-redis:
+    image: docker.io/valkey/valkey:9
     container_name: immich-redis
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL","redis-cli ping | grep -q PONG || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
 
+  immich-db:
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+    container_name: immich-db
+    restart: unless-stopped
+    shm_size: 128mb
+    environment:
+      - POSTGRES_USER=immich
+      - POSTGRES_PASSWORD=${IMMICH_DB_PASSWORD:?Set IMMICH_DB_PASSWORD in .env}
+      - POSTGRES_DB=immich
+      - POSTGRES_INITDB_ARGS=--data-checksums
+    volumes:
+      - immich_postgres:/var/lib/postgresql/data
+
+volumes:
+  immich_upload:
+  immich_model_cache:
+  immich_postgres:
