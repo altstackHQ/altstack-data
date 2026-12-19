@@ -5378,6 +5378,34 @@
     "last_commit": "2026-10-21T03:38:45Z"
   },
   {
+    "slug": "tulipfarm",
+    "name": "TulipFarm",
+    "category": "Automation",
+    "is_open_source": true,
+    "github_repo": "TulipFarm/tulipfarm",
+    "website": "https://tulipfarm.ai",
+    "description": "Open-source, self-hostable workspace where AI agents run business operations from shared data tables, files and knowledge, with approval-gated workflows on Temporal and Slack, Google Workspace, GitHub and MCP integrations.",
+    "pros": [
+      "Agents propose changes and people approve the steps they choose",
+      "Data tables, knowledge, agents and workflows share one workspace",
+      "Self-host free under AGPL-3.0 or use the hosted cloud"
+    ],
+    "cons": [
+      "Research preview that changes quickly",
+      "Small community so far",
+      "Self-hosting needs Docker with Postgres and Temporal"
+    ],
+    "language": "TypeScript",
+    "license": "AGPL-3.0-only",
+    "tags": [
+      "AI",
+      "Automation",
+      "Self-Hosted"
+    ],
+    "hosting_type": "both",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=tulipfarm.ai"
+  },
+  {
     "slug": "orbit",
     "name": "Orbit by Noveum",
     "category": "Project Management",
