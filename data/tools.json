@@ -523,7 +523,8 @@
     "website": "https://www.figma.com",
     "description": "Collaborative interface design tool.",
     "alternatives": [
-      "penpot"
+      "penpot",
+      "feega"
     ],
     "logo_url": "/logos/figma.svg",
     "avg_monthly_cost": 15,
@@ -667,6 +668,34 @@
       "timestamp": "2026-03-30T15:26:16.816Z"
     },
     "_request_heal": "missing_infrastructure"
+  },
+  {
+    "slug": "slatebox",
+    "name": "Slatebox",
+    "category": "Productivity",
+    "is_open_source": true,
+    "github_repo": "Slatebox/slatebox",
+    "website": "https://slatebox.com",
+    "description": "Free, open-source team canvas (a Miro alternative) for mind maps, flowcharts, diagrams, boards and presentations, edited live together; agents such as Claude, ChatGPT or Cursor join the same canvas over MCP. Self-host as one container with npx slatebox install.",
+    "pros": [
+      "Real-time collaborative canvas with named cursors",
+      "Built-in MCP server so agents can create and edit slates",
+      "Imports Mermaid, draw.io and Visio; exports Mermaid",
+      "One-container self-host (app, live relay and MongoDB)"
+    ],
+    "cons": [
+      "Small GitHub community so far",
+      "Agent features need a model key when self-hosted"
+    ],
+    "language": "TypeScript",
+    "license": "MIT",
+    "tags": [
+      "Whiteboard",
+      "Diagrams",
+      "Self-Hosted"
+    ],
+    "hosting_type": "both",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=slatebox.com"
   },
   {
     "slug": "google-analytics",
@@ -2521,7 +2550,8 @@
     "alternatives": [
       "twenty",
       "customermates",
-      "relaticle"
+      "relaticle",
+      "nolvi"
     ],
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=pipedrive.com",
     "avg_monthly_cost": 15,
@@ -5349,6 +5379,34 @@
     "last_commit": "2026-10-21T03:38:45Z"
   },
   {
+    "slug": "tulipfarm",
+    "name": "TulipFarm",
+    "category": "Automation",
+    "is_open_source": true,
+    "github_repo": "TulipFarm/tulipfarm",
+    "website": "https://tulipfarm.ai",
+    "description": "Open-source, self-hostable workspace where AI agents run business operations from shared data tables, files and knowledge, with approval-gated workflows on Temporal and Slack, Google Workspace, GitHub and MCP integrations.",
+    "pros": [
+      "Agents propose changes and people approve the steps they choose",
+      "Data tables, knowledge, agents and workflows share one workspace",
+      "Self-host free under AGPL-3.0 or use the hosted cloud"
+    ],
+    "cons": [
+      "Research preview that changes quickly",
+      "Small community so far",
+      "Self-hosting needs Docker with Postgres and Temporal"
+    ],
+    "language": "TypeScript",
+    "license": "AGPL-3.0-only",
+    "tags": [
+      "AI",
+      "Automation",
+      "Self-Hosted"
+    ],
+    "hosting_type": "both",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=tulipfarm.ai"
+  },
+  {
     "slug": "orbit",
     "name": "Orbit by Noveum",
     "category": "Project Management",
@@ -5797,5 +5855,70 @@
     "language": "Rust",
     "license": "MIT",
     "last_commit": "2026-12-07T17:06:09Z"
+  },
+  {
+    "slug": "feega",
+    "name": "Feega",
+    "category": "Design",
+    "is_open_source": true,
+    "pricing_model": "Free/Open Source",
+    "github_repo": "andreabuttarelli/feega",
+    "website": "https://www.feega.app",
+    "description": "Visual editor for a running web app. Select an element, edit it like in Figma, and the change is written to the source as a diff.",
+    "tags": [
+      "Design",
+      "Frontend",
+      "Open Source"
+    ],
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=feega.app",
+    "avg_monthly_cost": 0,
+    "pros": [
+      "Edits are written to the source as a Tailwind class or a CSS rule, so every change is a diff",
+      "Works with React, Next.js, Vue, SvelteKit, Nuxt, Astro and plain Vite projects",
+      "Runs as a VS Code extension or with npx feega"
+    ],
+    "cons": [
+      "Edits an existing app, so it does not replace Figma for drawing designs from scratch",
+      "Angular and Create React App are not supported",
+      "Needs Node 20 or newer and a running dev server"
+    ],
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "nolvi",
+    "name": "Nolvi",
+    "category": "CRM",
+    "is_open_source": true,
+    "pricing_model": "Free/Open Source",
+    "github_repo": "nolvihq/nolvi",
+    "stars": 2,
+    "website": "https://github.com/nolvihq/nolvi",
+    "description": "Self-hosted CRM for agencies and freelancers: deal pipeline, proposals with e-signature, projects, time tracking and Factur-X invoicing.",
+    "alternatives": [
+      "pipedrive"
+    ],
+    "tags": [
+      "CRM",
+      "Invoicing",
+      "Proposals",
+      "Open Source",
+      "Self-Hosted"
+    ],
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=solidscale.tech",
+    "avg_monthly_cost": 0,
+    "pros": [
+      "Deal pipeline, proposals, time tracking and invoicing in one application",
+      "Factur-X invoices (PDF/A-3b, EN 16931 profile)",
+      "Self-hosted with Docker Compose"
+    ],
+    "cons": [
+      "New project with a very small community (first public release in November 2026)",
+      "Images for linux/amd64 only"
+    ],
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "hosting_type": "self-hosted"
   }
 ]
