@@ -523,7 +523,8 @@
     "website": "https://www.figma.com",
     "description": "Collaborative interface design tool.",
     "alternatives": [
-      "penpot"
+      "penpot",
+      "feega"
     ],
     "logo_url": "/logos/figma.svg",
     "avg_monthly_cost": 15,
@@ -5820,6 +5821,36 @@
     ],
     "language": "TypeScript",
     "license": "AGPL-3.0",
+    "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "feega",
+    "name": "Feega",
+    "category": "Design",
+    "is_open_source": true,
+    "pricing_model": "Free/Open Source",
+    "github_repo": "andreabuttarelli/feega",
+    "website": "https://www.feega.app",
+    "description": "Visual editor for a running web app. Select an element, edit it like in Figma, and the change is written to the source as a diff.",
+    "tags": [
+      "Design",
+      "Frontend",
+      "Open Source"
+    ],
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=feega.app",
+    "avg_monthly_cost": 0,
+    "pros": [
+      "Edits are written to the source as a Tailwind class or a CSS rule, so every change is a diff",
+      "Works with React, Next.js, Vue, SvelteKit, Nuxt, Astro and plain Vite projects",
+      "Runs as a VS Code extension or with npx feega"
+    ],
+    "cons": [
+      "Edits an existing app, so it does not replace Figma for drawing designs from scratch",
+      "Angular and Create React App are not supported",
+      "Needs Node 20 or newer and a running dev server"
+    ],
+    "language": "TypeScript",
+    "license": "Apache-2.0",
     "hosting_type": "self-hosted"
   },
   {
