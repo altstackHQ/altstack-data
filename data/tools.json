@@ -2521,7 +2521,8 @@
     "alternatives": [
       "twenty",
       "customermates",
-      "relaticle"
+      "relaticle",
+      "nolvi"
     ],
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=pipedrive.com",
     "avg_monthly_cost": 15,
@@ -5760,6 +5761,41 @@
       "Needs a Linux server (Debian 12/13 or Ubuntu 24.04 with systemd) or Docker",
       "Needs a Claude or OpenAI API key, or an account whose terms allow it",
       "Young project with a small community"
+    ],
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "nolvi",
+    "name": "Nolvi",
+    "category": "CRM",
+    "is_open_source": true,
+    "pricing_model": "Free/Open Source",
+    "github_repo": "nolvihq/nolvi",
+    "stars": 2,
+    "website": "https://github.com/nolvihq/nolvi",
+    "description": "Self-hosted CRM for agencies and freelancers: deal pipeline, proposals with e-signature, projects, time tracking and Factur-X invoicing.",
+    "alternatives": [
+      "pipedrive"
+    ],
+    "tags": [
+      "CRM",
+      "Invoicing",
+      "Proposals",
+      "Open Source",
+      "Self-Hosted"
+    ],
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=solidscale.tech",
+    "avg_monthly_cost": 0,
+    "pros": [
+      "Deal pipeline, proposals, time tracking and invoicing in one application",
+      "Factur-X invoices (PDF/A-3b, EN 16931 profile)",
+      "Self-hosted with Docker Compose"
+    ],
+    "cons": [
+      "New project with a very small community (first public release in November 2026)",
+      "Images for linux/amd64 only"
     ],
     "language": "TypeScript",
     "license": "AGPL-3.0",
