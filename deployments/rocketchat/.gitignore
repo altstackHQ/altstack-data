@@ -1,0 +1,2 @@
+# Runtime state created by Docker Compose. Never commit MongoDB data files.
+data/db/
