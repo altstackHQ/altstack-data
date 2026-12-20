@@ -324,7 +324,7 @@ Yes. Fork the repo, add an entry to `data/tools.json` following the [vetting cri
 - `tools_expanded.json` — Expanded version with enriched metadata.
 
 **Are the Docker configs production-ready?**
-Each config in `docker-deploy/` is a `docker-compose.yml` + `install.sh` pair. They are checked against their image registries and with `docker compose config`, but none has been boot-tested yet. Review environment variables, secrets, and resource limits before pointing them at production.
+Each config in `docker-deploy/` is a `docker-compose.yml` + `install.sh` pair. They are checked against their image registries and with `docker compose config`; only some have been started in a boot test so far. Review environment variables, secrets, and resource limits before pointing them at production.
 
 ## Roadmap
 
