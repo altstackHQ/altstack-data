@@ -1,12 +1,12 @@
 # AltStack Data
 
-**The open dataset behind [The AltStack](https://thealtstack.com): 170 curated records mapping proprietary SaaS products to self-hostable open-source alternatives — plus 153 Docker Compose configs so you can deploy them yourself.**
+**The open dataset behind [The AltStack](https://thealtstack.com): 168 curated records mapping proprietary SaaS products to self-hostable open-source alternatives — plus 85 Docker Compose recipes so you can deploy them yourself.**
 
 [![AltStack — open-source alternatives to SaaS](assets/banner.jpg)](https://thealtstack.com)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Records: 170](https://img.shields.io/badge/Records-170-brightgreen.svg)](data/tools.json)
-[![Open-source alternatives: 120](https://img.shields.io/badge/Open--source-120-blueviolet.svg)](data/tools.json)
+[![Records: 168](https://img.shields.io/badge/Records-168-brightgreen.svg)](data/tools.json)
+[![Open-source alternatives: 118](https://img.shields.io/badge/Open--source-118-blueviolet.svg)](data/tools.json)
 [![Proprietary products: 50](https://img.shields.io/badge/Proprietary-50-orange.svg)](data/tools.json)
 [![Format: JSON](https://img.shields.io/badge/Format-JSON-yellow.svg)](data/tools.json)
 [![CI: validate-data](https://img.shields.io/github/actions/workflow/status/altstackHQ/altstack-data/validate-data.yml?label=CI)](https://github.com/altstackHQ/altstack-data/actions)
@@ -22,10 +22,10 @@ AltStack Data does that work once, in plain JSON and Docker Compose. Every recor
 
 | | Metric | Detail |
 |---|---|---|
-| 📦 | **170 records** | 50 proprietary products + 120 open-source alternatives |
-| 🏷️ | **33 categories** | From AI & LLMs to CRM, analytics, and design tools |
-| 🐳 | **153 Docker Compose configs** | 100 catalog-linked configs + 53 standalone recipes |
-| 📚 | **65 deployment guides** | Nextra docs source, per-tool setup walkthroughs |
+| 📦 | **168 records** | 50 proprietary products + 118 open-source alternatives |
+| 🏷️ | **32 categories** | From AI & LLMs to CRM, analytics, and design tools |
+| 🐳 | **85 Docker Compose recipes** | 76 linked to a catalog record + 9 standalone (91 Compose files in all) |
+| 📚 | **51 deployment guides** | Nextra docs source, per-tool setup walkthroughs for recipes in `docker-deploy/` |
 | 📝 | **18 blog posts + 5 curated stacks** | Long-form comparisons and opinionated starter bundles |
 | 🔄 | **Source of truth** | [`data/tools.json`](data/tools.json), refreshed nightly |
 
@@ -151,18 +151,18 @@ All records share `slug`, `name`, `category`, `is_open_source`, `description`, `
 
 | Field | Type | Present | Meaning |
 |---|---|---|---|
-| `slug` | string | 162 | Stable identifier used by cross-links |
-| `name` | string | 162 | Display name |
-| `category` | string | 162 | One of 32 named categories or `Uncategorized` |
-| `is_open_source` | boolean | 162 | `false` marks the proprietary reference product |
-| `alternatives` | string[] | 63 | Open-source slugs that replace this record |
-| `deployment` | object | 94 | `{ type, local_path }`; `type` is `docker-compose` |
-| `stars` | number | 114 | GitHub stars at last refresh (open-source records) |
+| `slug` | string | 168 | Stable identifier used by cross-links |
+| `name` | string | 168 | Display name |
+| `category` | string | 168 | One of 32 named categories or `Uncategorized` |
+| `is_open_source` | boolean | 168 | `false` marks the proprietary reference product |
+| `alternatives` | string[] | 78 | Open-source slugs that replace this record |
+| `deployment` | object | 76 | `{ type, local_path }`; `type` is `docker-compose` |
+| `stars` | number | 117 | GitHub stars at last refresh (open-source records) |
 | `last_commit` | ISO date | 107 | Upstream last-commit timestamp at last refresh |
-| `github_repo` | string | 114 | Upstream `owner/repo` |
-| `license` | string | 114 | Upstream project license (not this repository's license) |
-| `website` | string | 160 | Canonical site |
-| `pricing_model` / `avg_monthly_cost` | string / number | 54 / 73 | Pricing for proprietary records |
+| `github_repo` | string | 118 | Upstream `owner/repo` |
+| `license` | string | 118 | Upstream project license (not this repository's license) |
+| `website` | string | 168 | Canonical site |
+| `pricing_model` / `avg_monthly_cost` | string / number | 59 / 76 | Pricing for proprietary records |
 
 The data is a graph, not a flat list: a proprietary record points to open-source records by `slug`.
 
@@ -303,7 +303,7 @@ If you use this dataset in research or a product, please cite it:
 - **Deployment configs are not tested in CI.** Treat them as reviewed starting points, not guarantees. Change default credentials.
 - **Some links are partner links.** 73 records include an optional `referral_url`; it does not affect inclusion and can be removed.
 - **Trademarks belong to their owners.** Names and logos in [`assets/logos/`](assets/logos) identify third-party projects and are not licensed with this repository.
-- **Coverage is curated, not exhaustive.** 162 records is a selected catalog, not every open-source project.
+- **Coverage is curated, not exhaustive.** 168 records is a selected catalog, not every open-source project.
 
 Found an error? Open an issue or send a one-record pull request. Small, targeted fixes are the fastest to review.
 
@@ -319,12 +319,12 @@ The Sentinel Engine runs nightly via GitHub Actions (discovery, validation, enri
 Yes. Fork the repo, add an entry to `data/tools.json` following the [vetting criteria](CRITERIA.md), and open a PR. Prefer to just request one? Open an issue instead.
 
 **What's the difference between `tools.json`, `tools-min.json`, and `tools_expanded.json`?**
-- `tools.json` — The master database, every field (162 records).
+- `tools.json` — The master database, every field (168 records).
 - `tools-min.json` — Minified, smaller payload for client-side / faster loads.
 - `tools_expanded.json` — Expanded version with enriched metadata.
 
 **Are the Docker configs production-ready?**
-Each config in `docker-deploy/` is a `docker-compose.yml` + `install.sh` pair tested before merging. Review environment variables, secrets, and resource limits before pointing them at production.
+Each config in `docker-deploy/` is a `docker-compose.yml` + `install.sh` pair. They are checked against their image registries and with `docker compose config`, but none has been boot-tested yet. Review environment variables, secrets, and resource limits before pointing them at production.
 
 ## Roadmap
 
