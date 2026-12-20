@@ -10,9 +10,6 @@ const meta: MetaRecord = {
   "akaunting": {
     "title": "Akaunting"
   },
-  "appflowy": {
-    "title": "AppFlowy"
-  },
   "appwrite": {
     "title": "Appwrite"
   },
@@ -31,9 +28,6 @@ const meta: MetaRecord = {
   "coder": {
     "title": "Coder"
   },
-  "continue-dev": {
-    "title": "Continue"
-  },
   "coolify": {
     "title": "Coolify"
   },
@@ -49,9 +43,6 @@ const meta: MetaRecord = {
   "erpnext": {
     "title": "ERPNext"
   },
-  "flux": {
-    "title": "FLUX"
-  },
   "freecad": {
     "title": "FreeCAD"
   },
@@ -64,17 +55,8 @@ const meta: MetaRecord = {
   "glitchtip": {
     "title": "GlitchTip"
   },
-  "gpt4all": {
-    "title": "GPT4All"
-  },
-  "hunyuan-video": {
-    "title": "HunyuanVideo 1.5"
-  },
   "jitsi-meet": {
     "title": "Jitsi Meet"
-  },
-  "jitsu": {
-    "title": "Jitsu"
   },
   "kdenlive": {
     "title": "Kdenlive"
@@ -87,9 +69,6 @@ const meta: MetaRecord = {
   },
   "krita": {
     "title": "Krita"
-  },
-  "librecad": {
-    "title": "LibreCAD"
   },
   "listmonk": {
     "title": "Listmonk"
@@ -106,23 +85,14 @@ const meta: MetaRecord = {
   "mautic": {
     "title": "Mautic"
   },
-  "medusa": {
-    "title": "Medusa.js"
-  },
   "metabase": {
     "title": "Metabase"
-  },
-  "minio": {
-    "title": "MinIO"
   },
   "mistral": {
     "title": "Mistral Large 2"
   },
   "mixpost": {
     "title": "Mixpost"
-  },
-  "mochi-1": {
-    "title": "Mochi-1"
   },
   "n8n": {
     "title": "n8n"
@@ -154,9 +124,6 @@ const meta: MetaRecord = {
   "pocketbase": {
     "title": "PocketBase"
   },
-  "postal": {
-    "title": "Postal"
-  },
   "posthog": {
     "title": "PostHog"
   },
@@ -168,15 +135,6 @@ const meta: MetaRecord = {
   },
   "signoz": {
     "title": "SigNoz"
-  },
-  "stable-diffusion": {
-    "title": "Stable Diffusion 3.5"
-  },
-  "supabase": {
-    "title": "Supabase"
-  },
-  "superset": {
-    "title": "Apache Superset"
   },
   "tabby": {
     "title": "TabbyML"

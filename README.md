@@ -25,7 +25,7 @@ AltStack Data does that work once, in plain JSON and Docker Compose. Every recor
 | 📦 | **175 records** | 50 proprietary products + 125 open-source alternatives |
 | 🏷️ | **32 categories** (plus `Uncategorized`) | From AI & LLMs to CRM, analytics, and design tools |
 | 🐳 | **85 Docker Compose configs** | 76 catalog-linked configs + 9 standalone recipes |
-| 📚 | **65 deployment guides** | Nextra docs source, per-tool setup walkthroughs |
+| 📚 | **51 deployment guides** | Nextra docs source, one setup walkthrough per recipe in `docker-deploy/` |
 | 📝 | **18 blog posts + 5 curated stacks** | Long-form comparisons and opinionated starter bundles |
 | 🔄 | **Source of truth** | [`data/tools.json`](data/tools.json), refreshed nightly |
 
@@ -324,7 +324,7 @@ Yes. Fork the repo, add an entry to `data/tools.json` following the [vetting cri
 - `tools_expanded.json` — Expanded version with enriched metadata.
 
 **Are the Docker configs production-ready?**
-Each config in `docker-deploy/` is a `docker-compose.yml` + `install.sh` pair tested before merging. Review environment variables, secrets, and resource limits before pointing them at production.
+Each config in `docker-deploy/` is a `docker-compose.yml` + `install.sh` pair. They are checked against their image registries and with `docker compose config`, but none has been boot-tested yet. Review environment variables, secrets, and resource limits before pointing them at production.
 
 ## Roadmap
 
