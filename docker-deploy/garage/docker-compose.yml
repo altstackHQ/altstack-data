@@ -9,12 +9,32 @@ version: '3.8'
 
 services:
   garage:
-    image: ghcr.io/deuxfleurs-org/garage:latest
+    image: dxflrs/garage:v2.6.0
     container_name: garage
     restart: unless-stopped
+    command: ["/garage","server","--single-node"]
+    healthcheck:
+      test: ["CMD","/garage","status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    configs:
+      - source: garage_config
+        target: /etc/garage.toml
     ports:
       - "3900:3900"
     environment:
-      - RUST_LOG=info
-      - GARAGE_ENDPOINT=http://localhost:3900
+      - GARAGE_RPC_SECRET=${GARAGE_RPC_SECRET:?Set GARAGE_RPC_SECRET in .env}
+      - GARAGE_ADMIN_TOKEN=${GARAGE_ADMIN_TOKEN:?Set GARAGE_ADMIN_TOKEN in .env}
+    volumes:
+      - garage_meta:/var/lib/garage/meta
+      - garage_data:/var/lib/garage/data
 
+volumes:
+  garage_meta:
+  garage_data:
+
+configs:
+  garage_config:
+    content: "metadata_dir = \"/var/lib/garage/meta\"\ndata_dir = \"/var/lib/garage/data\"\ndb_engine = \"sqlite\"\nreplication_factor = 1\n\nrpc_bind_addr = \"[::]:3901\"\nrpc_public_addr = \"127.0.0.1:3901\"\n\n[s3_api]\ns3_region = \"garage\"\napi_bind_addr = \"[::]:3900\"\nroot_domain = \".s3.garage.localhost\"\n\n[s3_web]\nbind_addr = \"[::]:3902\"\nroot_domain = \".web.garage.localhost\"\nindex = \"index.html\"\n\n[admin]\napi_bind_addr = \"[::]:3903\"\n"

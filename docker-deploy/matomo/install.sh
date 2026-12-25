@@ -37,18 +37,62 @@ services:
     image: matomo:latest
     container_name: matomo
     restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "8080:80"
     environment:
       - MATOMO_DATABASE_HOST=db
+      - MATOMO_DATABASE_USERNAME=matomo
+      - MATOMO_DATABASE_PASSWORD=${MATOMO_DATABASE_PASSWORD:?Set MATOMO_DATABASE_PASSWORD in .env}
+      - MATOMO_DATABASE_DBNAME=matomo
+    volumes:
+      - matomo_data:/var/www/html
 
+  db:
+    image: mariadb:10.11
+    container_name: matomo-db
+    restart: unless-stopped
+    command: ["--max-allowed-packet=64MB"]
+    healthcheck:
+      test: ["CMD","healthcheck.sh","--connect","--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MATOMO_DB_ROOT_PASSWORD:?Set MATOMO_DB_ROOT_PASSWORD in .env}
+      - MYSQL_USER=matomo
+      - MYSQL_PASSWORD=${MATOMO_DATABASE_PASSWORD:?Set MATOMO_DATABASE_PASSWORD in .env}
+      - MYSQL_DATABASE=matomo
+    volumes:
+      - matomo_db_data:/var/lib/mysql
+
+volumes:
+  matomo_data:
+  matomo_db_data:
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "MATOMO_DATABASE_PASSWORD=$(new_secret)"
+        echo "MATOMO_DB_ROOT_PASSWORD=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
-echo "👉 Your matomo stack is running."
+echo "🔑 Your passwords are in .env. Keep that file private."
+echo "👉 Your matomo stack is running. Open http://localhost:8080 to finish setup."

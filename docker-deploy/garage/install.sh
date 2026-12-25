@@ -34,40 +34,59 @@ version: '3.8'
 
 services:
   garage:
-    image: dxflrs/garage:v1.0.1
+    image: dxflrs/garage:v2.6.0
     container_name: garage
     restart: unless-stopped
+    command: ["/garage","server","--single-node"]
+    healthcheck:
+      test: ["CMD","/garage","status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    configs:
+      - source: garage_config
+        target: /etc/garage.toml
     ports:
       - "3900:3900"
-      - "3901:3901"
-      - "3902:3902"
-      - "3903:3903"
     environment:
-      - GARAGE_RPC_BIND_ADDR=[::]:3903
-      - GARAGE_RPC_PUBLIC_ADDR=127.0.0.1:3903
-      - GARAGE_RPC_SECRET=YOUR_SECURE_RPC_SECRET_HERE
-      - GARAGE_S3_API_BIND_ADDR=[::]:3900
-      - GARAGE_S3_WEB_BIND_ADDR=[::]:3901
-      - GARAGE_ADMIN_API_BIND_ADDR=[::]:3902
-      - GARAGE_DATA_DIR=/var/lib/garage/data
-      - GARAGE_META_DIR=/var/lib/garage/meta
+      - GARAGE_RPC_SECRET=${GARAGE_RPC_SECRET:?Set GARAGE_RPC_SECRET in .env}
+      - GARAGE_ADMIN_TOKEN=${GARAGE_ADMIN_TOKEN:?Set GARAGE_ADMIN_TOKEN in .env}
     volumes:
-      - garage_data:/var/lib/garage/data
       - garage_meta:/var/lib/garage/meta
+      - garage_data:/var/lib/garage/data
 
 volumes:
-  garage_data:
   garage_meta:
+  garage_data:
+
+configs:
+  garage_config:
+    content: "metadata_dir = \"/var/lib/garage/meta\"\ndata_dir = \"/var/lib/garage/data\"\ndb_engine = \"sqlite\"\nreplication_factor = 1\n\nrpc_bind_addr = \"[::]:3901\"\nrpc_public_addr = \"127.0.0.1:3901\"\n\n[s3_api]\ns3_region = \"garage\"\napi_bind_addr = \"[::]:3900\"\nroot_domain = \".s3.garage.localhost\"\n\n[s3_web]\nbind_addr = \"[::]:3902\"\nroot_domain = \".web.garage.localhost\"\nindex = \"index.html\"\n\n[admin]\napi_bind_addr = \"[::]:3903\"\n"
 
 INNER_EOF
 
-# 4. Start Services
+# 4. Create passwords
+if [ ! -f .env ]; then
+    echo "🔑 Generating passwords in .env..."
+    new_secret() { openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    new_secret_hex32() { openssl rand -hex 32 2>/dev/null || head -c 32 /dev/urandom | od -An -tx1 | tr -d " \n"; }
+    ( umask 077
+      {
+        echo "GARAGE_RPC_SECRET=$(new_secret_hex32)"
+        echo "GARAGE_ADMIN_TOKEN=$(new_secret)"
+      } > .env )
+else
+    echo "🔑 Existing .env found; leaving it untouched."
+fi
+
+# 5. Start Services
 echo "🚀 Starting services..."
 docker compose up -d
 
 echo ""
 echo "✅ Deployment Complete!"
+echo "🔑 Your passwords are in .env. Keep that file private."
 echo "👉 Your Garage stack is running."
-echo "   S3 API:     http://localhost:3900"
-echo "   Web API:    http://localhost:3901"
-echo "   Admin API:  http://localhost:3902"
+echo "   S3 API:  http://localhost:3900"
+echo "   Next:    create a bucket and an access key (https://garagehq.deuxfleurs.fr/documentation/quick-start/)"

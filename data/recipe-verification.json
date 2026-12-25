@@ -1,18 +1,18 @@
 {
   "checkerVersion": 1,
-  "generatedAt": "2026-12-19T14:14:32.361Z",
+  "generatedAt": "2026-12-20T06:15:09.687Z",
   "mode": {
     "network": true,
     "composeConfig": true
   },
   "summary": {
     "recipes": 85,
-    "pass": 15,
-    "warn": 70,
+    "pass": 18,
+    "warn": 67,
     "fail": 0,
-    "bootTested": 12,
+    "bootTested": 21,
     "findingsByRule": {
-      "image-unpinned": 75,
+      "image-unpinned": 72,
       "stateful-no-volume": 8,
       "docker-socket": 3,
       "privileged": 1
@@ -198,19 +198,14 @@
       ]
     },
     "archivebox": {
-      "status": "warn",
-      "bootTested": false,
+      "status": "pass",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T14:44:36.071Z",
+      "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
-      "warnings": [
-        {
-          "rule": "image-unpinned",
-          "severity": "warn",
-          "service": "archivebox",
-          "message": "\"archivebox/archivebox:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
-        }
-      ],
+      "warnings": [],
       "notes": [
         {
           "rule": "obsolete-version",
@@ -220,7 +215,7 @@
         }
       ],
       "imageChecks": {
-        "archivebox/archivebox:latest": {
+        "archivebox/archivebox:0.9.77": {
           "exists": true
         }
       },
@@ -256,7 +251,9 @@
     },
     "bitwarden": {
       "status": "warn",
-      "bootTested": false,
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T16:24:40.324Z",
+      "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
@@ -404,7 +401,9 @@
     },
     "clickhouse": {
       "status": "pass",
-      "bootTested": false,
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T16:26:02.989Z",
+      "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
@@ -715,19 +714,14 @@
       "requiredEnv": []
     },
     "flowise": {
-      "status": "warn",
-      "bootTested": false,
+      "status": "pass",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T14:48:40.425Z",
+      "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
-      "warnings": [
-        {
-          "rule": "image-unpinned",
-          "severity": "warn",
-          "service": "flowise",
-          "message": "\"flowiseai/flowise:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
-        }
-      ],
+      "warnings": [],
       "notes": [
         {
           "rule": "obsolete-version",
@@ -737,7 +731,7 @@
         }
       ],
       "imageChecks": {
-        "flowiseai/flowise:latest": {
+        "flowiseai/flowise:3.1.3": {
           "exists": true
         }
       },
@@ -795,19 +789,14 @@
       "requiredEnv": []
     },
     "garage": {
-      "status": "warn",
-      "bootTested": false,
+      "status": "pass",
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T14:50:05.141Z",
+      "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
-      "warnings": [
-        {
-          "rule": "image-unpinned",
-          "severity": "warn",
-          "service": "garage",
-          "message": "\"ghcr.io/deuxfleurs-org/garage:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
-        }
-      ],
+      "warnings": [],
       "notes": [
         {
           "rule": "obsolete-version",
@@ -817,12 +806,14 @@
         }
       ],
       "imageChecks": {
-        "ghcr.io/deuxfleurs-org/garage:latest": {
-          "exists": null,
-          "reason": "requires-login"
+        "dxflrs/garage:v2.6.0": {
+          "exists": true
         }
       },
-      "requiredEnv": []
+      "requiredEnv": [
+        "GARAGE_RPC_SECRET",
+        "GARAGE_ADMIN_TOKEN"
+      ]
     },
     "gemma": {
       "status": "warn",
@@ -1224,7 +1215,9 @@
     },
     "keepassxc": {
       "status": "warn",
-      "bootTested": false,
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T16:27:17.816Z",
+      "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
@@ -1461,8 +1454,10 @@
     },
     "matomo": {
       "status": "warn",
-      "bootTested": false,
-      "services": 1,
+      "bootTested": true,
+      "bootTestedAt": "2026-12-20T06:13:00.740Z",
+      "bootHttp": "responds",
+      "services": 2,
       "composeConfig": "ok",
       "errors": [],
       "warnings": [
@@ -1484,9 +1479,15 @@
       "imageChecks": {
         "matomo:latest": {
           "exists": true
+        },
+        "mariadb:10.11": {
+          "exists": true
         }
       },
-      "requiredEnv": []
+      "requiredEnv": [
+        "MATOMO_DATABASE_PASSWORD",
+        "MATOMO_DB_ROOT_PASSWORD"
+      ]
     },
     "mattermost": {
       "status": "warn",
@@ -1749,7 +1750,9 @@
     },
     "new-api": {
       "status": "warn",
-      "bootTested": false,
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T16:29:48.586Z",
+      "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
@@ -1885,7 +1888,9 @@
     },
     "open-webui": {
       "status": "warn",
-      "bootTested": false,
+      "bootTested": true,
+      "bootTestedAt": "2026-12-19T16:52:41.087Z",
+      "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
@@ -1910,7 +1915,9 @@
           "exists": true
         }
       },
-      "requiredEnv": []
+      "requiredEnv": [
+        "WEBUI_SECRET_KEY"
+      ]
     },
     "orangehrm": {
       "status": "warn",

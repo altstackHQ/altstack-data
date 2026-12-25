@@ -13,5 +13,11 @@ services:
     container_name: open-webui
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "3000:8080"
+    environment:
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:?Set WEBUI_SECRET_KEY in .env}
+    volumes:
+      - open-webui_data:/app/backend/data
 
+volumes:
+  open-webui_data:

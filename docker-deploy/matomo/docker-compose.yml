@@ -12,8 +12,38 @@ services:
     image: matomo:latest
     container_name: matomo
     restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "8080:80"
     environment:
       - MATOMO_DATABASE_HOST=db
+      - MATOMO_DATABASE_USERNAME=matomo
+      - MATOMO_DATABASE_PASSWORD=${MATOMO_DATABASE_PASSWORD:?Set MATOMO_DATABASE_PASSWORD in .env}
+      - MATOMO_DATABASE_DBNAME=matomo
+    volumes:
+      - matomo_data:/var/www/html
 
+  db:
+    image: mariadb:10.11
+    container_name: matomo-db
+    restart: unless-stopped
+    command: ["--max-allowed-packet=64MB"]
+    healthcheck:
+      test: ["CMD","healthcheck.sh","--connect","--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MATOMO_DB_ROOT_PASSWORD:?Set MATOMO_DB_ROOT_PASSWORD in .env}
+      - MYSQL_USER=matomo
+      - MYSQL_PASSWORD=${MATOMO_DATABASE_PASSWORD:?Set MATOMO_DATABASE_PASSWORD in .env}
+      - MYSQL_DATABASE=matomo
+    volumes:
+      - matomo_db_data:/var/lib/mysql
+
+volumes:
+  matomo_data:
+  matomo_db_data:

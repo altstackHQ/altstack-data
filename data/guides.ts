@@ -38,7 +38,7 @@ export const GUIDES: Guide[] = [
                 body: 'Grab the production compose from the AltStack and bring it up. PostgreSQL is included — no external database needed.',
                 code: {
                     label: 'bash',
-                    content: 'mkdir mattermost && cd mattermost\ncurl -O https://raw.githubusercontent.com/aa-humaaan/thealtstack/main/docker-deploy/mattermost/docker-compose.yml\ndocker compose up -d',
+                    content: 'mkdir mattermost && cd mattermost\ncurl -O https://raw.githubusercontent.com/altstackHQ/altstack-data/main/docker-deploy/mattermost/docker-compose.yml\necho "MATTERMOST_DB_PASSWORD=$(openssl rand -hex 32)" > .env\ndocker compose up -d',
                 },
             },
             {
@@ -128,7 +128,7 @@ export const GUIDES: Guide[] = [
                 body: 'The AltStack compose includes Plane\'s web, API, worker and PostgreSQL stack. One command up.',
                 code: {
                     label: 'bash',
-                    content: 'mkdir plane && cd plane\ncurl -O https://raw.githubusercontent.com/aa-humaaan/thealtstack/main/docker-deploy/plane/docker-compose.yml\ndocker compose up -d',
+                    content: 'mkdir plane && cd plane\ncurl -O https://raw.githubusercontent.com/altstackHQ/altstack-data/main/docker-deploy/plane/docker-compose.yml\nfor v in PLANE_DB_PASSWORD PLANE_MQ_PASSWORD PLANE_MINIO_ACCESS_KEY PLANE_MINIO_SECRET_KEY SECRET_KEY LIVE_SERVER_SECRET_KEY; do echo "$v=$(openssl rand -hex 32)"; done > .env\ndocker compose up -d',
                 },
             },
             {
@@ -218,7 +218,7 @@ export const GUIDES: Guide[] = [
                 body: 'The AltStack compose ships Plausible with PostgreSQL + ClickHouse. Bring it up and point a subdomain (analytics.yourdomain.com) at it.',
                 code: {
                     label: 'bash',
-                    content: 'mkdir plausible && cd plausible\ncurl -O https://raw.githubusercontent.com/aa-humaaan/thealtstack/main/docker-deploy/plausible/docker-compose.yml\ndocker compose up -d',
+                    content: 'mkdir plausible && cd plausible\ncurl -O https://raw.githubusercontent.com/altstackHQ/altstack-data/main/docker-deploy/plausible/docker-compose.yml\nfor v in PLAUSIBLE_DB_PASSWORD SECRET_KEY_BASE; do echo "$v=$(openssl rand -hex 32)"; done > .env\ndocker compose up -d',
                 },
             },
             {
@@ -263,7 +263,7 @@ export const GUIDES: Guide[] = [
                 body: 'One container plus a volume for encrypted credentials. The AltStack compose persists everything under /home/node/.n8n.',
                 code: {
                     label: 'bash',
-                    content: 'mkdir n8n && cd n8n\ncurl -O https://raw.githubusercontent.com/aa-humaaan/thealtstack/main/docker-deploy/n8n/docker-compose.yml\ndocker compose up -d',
+                    content: 'mkdir n8n && cd n8n\ncurl -O https://raw.githubusercontent.com/altstackHQ/altstack-data/main/docker-deploy/n8n/docker-compose.yml\ndocker compose up -d',
                 },
             },
             {
@@ -357,7 +357,7 @@ export const GUIDES: Guide[] = [
                 body: 'The compose brings SigNoz, ClickHouse and the OpenTelemetry collector. One host handles small-to-medium fleets.',
                 code: {
                     label: 'bash',
-                    content: 'mkdir signoz && cd signoz\ncurl -O https://raw.githubusercontent.com/aa-humaaan/thealtstack/main/docker-deploy/signoz/docker-compose.yml\ndocker compose up -d',
+                    content: 'mkdir signoz && cd signoz\ncurl -O https://raw.githubusercontent.com/altstackHQ/altstack-data/main/docker-deploy/signoz/docker-compose.yml\ndocker compose up -d',
                 },
             },
             {
@@ -402,7 +402,7 @@ export const GUIDES: Guide[] = [
                 body: 'Vaultwarden is a lightweight Rust server compatible with all Bitwarden clients — perfect under 50 users. Put it behind your reverse proxy with TLS.',
                 code: {
                     label: 'bash',
-                    content: 'mkdir vaultwarden && cd vaultwarden\ncurl -O https://raw.githubusercontent.com/aa-humaaan/thealtstack/main/docker-deploy/vaultwarden/docker-compose.yml\ndocker compose up -d',
+                    content: 'mkdir vaultwarden && cd vaultwarden\ncurl -O https://raw.githubusercontent.com/altstackHQ/altstack-data/main/docker-deploy/vaultwarden/docker-compose.yml\ndocker compose up -d',
                 },
             },
             {
