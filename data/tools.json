@@ -5819,5 +5819,42 @@
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "podlocal",
+    "name": "PodLocal",
+    "category": "AI Tools",
+    "is_open_source": true,
+    "pricing_model": "Free/Open Source",
+    "github_repo": "JinghaoZhao/podlocal",
+    "stars": 7,
+    "website": "https://podlocal.madvincent.app/",
+    "description": "Open-source, local-first Podwise and Snipd alternative for Mac, Windows, Linux, iPhone, and Docker that turns podcast episodes into structured takeaways, 9-language bilingual notes, timestamp-cited library Q&A, a STDIO MCP server, and Obsidian/Notion/Anki exports.",
+    "alternatives": [
+      "podwise",
+      "snipd"
+    ],
+    "tags": [
+      "AI",
+      "Podcast",
+      "Self-Hosted",
+      "Transcription",
+      "Obsidian",
+      "MCP"
+    ],
+    "logo_url": "https://raw.githubusercontent.com/JinghaoZhao/podlocal/main/assets/icon.svg",
+    "avg_monthly_cost": 0,
+    "pros": [
+      "Zero external transcription API keys or HuggingFace tokens required (~75x real-time Apple Silicon CoreML + MLX, or cross-platform faster-whisper on Linux/Windows/Docker)",
+      "Native Apple-notarized SwiftUI macOS app, Windows/Linux installers, iOS TestFlight app, and zero-dependency STDIO MCP server",
+      "11 open export formats including dual-note split Obsidian Markdown, Notion, Readwise, Anki, Logseq, Tana, and SRT/VTT"
+    ],
+    "cons": [
+      "Multi-speaker CoreML/MLX diarization is Apple Silicon native (Linux/Windows/Docker uses faster-whisper)",
+      "First local transcription run downloads ~2 GB of local speech model weights"
+    ],
+    "language": "Python",
+    "license": "MIT",
+    "hosting_type": "self-hosted"
   }
 ]
