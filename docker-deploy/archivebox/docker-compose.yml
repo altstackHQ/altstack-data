@@ -9,11 +9,13 @@ version: '3.8'
 
 services:
   archivebox:
-    image: archivebox/archivebox:latest
+    image: archivebox/archivebox:0.9.77
     container_name: archivebox
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "5797:5797"
     volumes:
-      - ./data:/data
+      - archivebox_data:/data
 
+volumes:
+  archivebox_data:

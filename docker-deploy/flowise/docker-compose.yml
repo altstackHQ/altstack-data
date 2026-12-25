@@ -9,9 +9,13 @@ version: '3.8'
 
 services:
   flowise:
-    image: flowiseai/flowise:latest
+    image: flowiseai/flowise:3.1.3
     container_name: flowise
     restart: unless-stopped
     ports:
       - "3000:3000"
+    volumes:
+      - flowise_data:/root/.flowise
 
+volumes:
+  flowise_data:

@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-19T14:13:10.318Z",
+  "testedAt": "2026-12-20T06:13:00.740Z",
   "docker": {
     "compose": "5.8.1",
     "server": "29.10.2",
@@ -7,18 +7,31 @@
   },
   "recipes": {
     "archivebox": {
-      "result": "fail",
-      "composeHash": "01419e2b82bbc72f",
-      "testedAt": "2026-12-19T14:00:22.763Z",
-      "seconds": 579,
-      "http": "none",
-      "reason": "archivebox: health check failing"
+      "result": "pass",
+      "composeHash": "985592bb61d11054",
+      "testedAt": "2026-12-19T14:44:36.071Z",
+      "seconds": 172,
+      "http": "responds"
+    },
+    "bitwarden": {
+      "result": "pass",
+      "composeHash": "5970fa1f3cce1300",
+      "testedAt": "2026-12-19T16:24:40.324Z",
+      "seconds": 86,
+      "http": "responds"
     },
     "changedetectionio": {
       "result": "pass",
       "composeHash": "e746f1ed76f6b0ec",
       "testedAt": "2026-12-19T13:15:33.816Z",
       "seconds": 74,
+      "http": "responds"
+    },
+    "clickhouse": {
+      "result": "pass",
+      "composeHash": "f523f1c0ba8e9402",
+      "testedAt": "2026-12-19T16:26:02.989Z",
+      "seconds": 47,
       "http": "responds"
     },
     "dashy": {
@@ -36,20 +49,18 @@
       "http": "responds"
     },
     "flowise": {
-      "result": "fail",
-      "composeHash": "5b074c2772e24d36",
-      "testedAt": "2026-12-19T14:07:11.576Z",
-      "seconds": 339,
-      "http": "none",
-      "reason": "flowise: restarted again during the settle period (1 restarts), so it is crash-looping"
+      "result": "pass",
+      "composeHash": "a9b29ea73d1198e1",
+      "testedAt": "2026-12-19T14:48:40.425Z",
+      "seconds": 195,
+      "http": "responds"
     },
     "garage": {
-      "result": "fail",
-      "composeHash": "9356da05378750d0",
-      "testedAt": "2026-12-19T14:07:56.136Z",
-      "seconds": 2,
-      "http": "n/a",
-      "reason": "image pull failed: denied\nError response from daemon: error from registry: denied\ndenied"
+      "result": "pass",
+      "composeHash": "d3ed31d31730fab2",
+      "testedAt": "2026-12-19T14:50:05.141Z",
+      "seconds": 36,
+      "http": "responds"
     },
     "gogs": {
       "result": "pass",
@@ -65,11 +76,39 @@
       "seconds": 30,
       "http": "responds"
     },
+    "keepassxc": {
+      "result": "pass",
+      "composeHash": "591b1377a4de6895",
+      "testedAt": "2026-12-19T16:27:17.816Z",
+      "seconds": 40,
+      "http": "responds"
+    },
+    "matomo": {
+      "result": "pass",
+      "composeHash": "0643ca855ec07b33",
+      "testedAt": "2026-12-20T06:13:00.740Z",
+      "seconds": 65,
+      "http": "responds"
+    },
     "n8n": {
       "result": "pass",
       "composeHash": "616150a4efdb3b5d",
       "testedAt": "2026-12-19T14:11:46.683Z",
       "seconds": 101,
+      "http": "responds"
+    },
+    "new-api": {
+      "result": "pass",
+      "composeHash": "1e91b8c982a0d5de",
+      "testedAt": "2026-12-19T16:29:48.586Z",
+      "seconds": 33,
+      "http": "responds"
+    },
+    "open-webui": {
+      "result": "pass",
+      "composeHash": "ad39ad7143a160c9",
+      "testedAt": "2026-12-19T16:52:41.087Z",
+      "seconds": 117,
       "http": "responds"
     },
     "pocketbase": {
