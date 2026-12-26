@@ -282,6 +282,7 @@ export default async function RootLayout({
                     footer={footer}
                     pageMap={await getPageMap()}
                     editLink={null}
+                    copyPageButton={false}
                     feedback={{ content: null }}
                 >
                     {children}
