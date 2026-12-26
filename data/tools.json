@@ -180,7 +180,8 @@
     "description": "Team communication platform.",
     "alternatives": [
       "mattermost",
-      "rocketchat"
+      "rocketchat",
+      "alook"
     ],
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=slack.com",
     "avg_monthly_cost": 12,
@@ -5819,5 +5820,26 @@
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "alook",
+    "name": "Alook",
+    "category": "Communication",
+    "is_open_source": true,
+    "github_repo": "alookai/alook",
+    "website": "https://alook.ai/discord-alternative",
+    "description": "Free, open-source (Apache-2.0) team & community chat workspace (macOS, Windows, Linux, mobile) with zero per-seat fees. Works with zero AI agents required, and lets teammates optionally connect local Claude Code, Codex, OpenCode, and Gemini CLI agents into shared channels.",
+    "pros": [
+      "Apache-2.0 open source with zero per-seat fees",
+      "Works with zero AI agents required or connects local coding agents into shared rooms",
+      "Lightweight Tauri/Rust desktop & mobile clients"
+    ],
+    "cons": [
+      "Younger ecosystem than long-established enterprise chat suites"
+    ],
+    "stars": 1700,
+    "last_commit": "2026-12-26T04:54:59Z",
+    "language": "TypeScript",
+    "license": "Apache-2.0"
   }
 ]
