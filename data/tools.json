@@ -5826,7 +5826,7 @@
     "name": "Alook",
     "category": "Communication",
     "is_open_source": true,
-    "github_repo": "mattermost/mattermost",
+    "github_repo": "alookai/alook",
     "website": "https://alook.ai/discord-alternative",
     "description": "Free, open-source (Apache-2.0) team & community chat workspace (macOS, Windows, Linux, mobile) with zero per-seat fees. Works with zero AI agents required, and lets teammates optionally connect local Claude Code, Codex, OpenCode, and Gemini CLI agents into shared channels.",
     "pros": [
@@ -5838,20 +5838,8 @@
       "Younger ecosystem than long-established enterprise chat suites"
     ],
     "stars": 1700,
-    "last_commit": "2026-10-21T03:41:12Z",
+    "last_commit": "2026-12-26T04:54:59Z",
     "language": "TypeScript",
-    "license": "Apache-2.0",
-    "logo_url": "/logos/mattermost.svg",
-    "deployment": {
-      "type": "docker-compose",
-      "local_path": "./docker-deploy/mattermost"
-    },
-    "referral_url": "https://m.do.co/c/2ed27757a361",
-    "sentinel_verdict": {
-      "status": "approved",
-      "message": "High signal. 35,213 stars, active within 48d.",
-      "agent": "sentinel",
-      "timestamp": "2026-03-30T15:26:16.816Z"
-    }
+    "license": "Apache-2.0"
   }
 ]
