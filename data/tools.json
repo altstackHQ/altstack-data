@@ -5786,6 +5786,35 @@
     "hosting_type": "self-hosted"
   },
   {
+    "slug": "mirabase",
+    "name": "Mirabase",
+    "category": "AI Tools",
+    "is_open_source": true,
+    "github_repo": "mirabase/mirabase",
+    "website": "https://mirabase.io",
+    "description": "Open-source context system that AI agents share on your own server or on Mirabase Cloud: versioned files, full-text and semantic search, and long-term memory, compiled into one cited context pack per task.",
+    "tags": [
+      "AI Agents",
+      "MCP",
+      "Memory",
+      "Self-Hosted"
+    ],
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=mirabase.io",
+    "pros": [
+      "Immutable version for every change, with diff, revert, branches, and conditional writes",
+      "Extracted memories cite their source version and sentence and update when the file changes",
+      "Works with Claude Code, Codex, Cursor, and other MCP clients; REST API and TypeScript, Python, and Go SDKs",
+      "Deploys with Docker Compose, a single container, or a Helm chart, with no usage telemetry"
+    ],
+    "cons": [
+      "Local stack needs 6 GiB of memory and 12 GB of free disk",
+      "Memory extraction and cited answers need a model provider key or Ollama"
+    ],
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "hosting_type": "both"
+  },
+  {
     "slug": "nolvi",
     "name": "Nolvi",
     "category": "CRM",
