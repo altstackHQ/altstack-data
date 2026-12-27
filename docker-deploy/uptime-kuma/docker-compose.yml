@@ -1,21 +1,21 @@
-
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# 🚀 BUILT & MAINTAINED BY THE ALTSTACK
+# -------------------------------------------------------------------------
+# 🚀 Created and distributed by The AltStack
 # 🌍 https://thealtstack.com
-# 💡 Open-source deployment templates for modern self-hosting.
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-version: '3.8'
+# -------------------------------------------------------------------------
 
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:1
+    # Coming from version 1? Back up your data first and read:
+    # https://github.com/louislam/uptime-kuma/wiki/Migration-From-v1-To-v2
+    image: louislam/uptime-kuma:2
     container_name: uptime-kuma
     restart: unless-stopped
     ports:
-      - "3001:3001"
+      # Only this server can reach it. Put a reverse proxy with HTTPS in front.
+      - "127.0.0.1:3001:3001"
     volumes:
       - uptime_kuma_data:/app/data
 
 volumes:
   uptime_kuma_data:
+    name: uptime_kuma_data

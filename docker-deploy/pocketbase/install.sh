@@ -29,8 +29,6 @@ cat << 'INNER_EOF' > docker-compose.yml
 # 🌍 https://thealtstack.com
 # -------------------------------------------------------------------------
 
-version: '3.8'
-
 services:
   pocketbase:
     image: ghcr.io/muchobien/pocketbase:0.43.3
@@ -42,13 +40,13 @@ services:
       timeout: 10s
       retries: 3
     ports:
+      # Only this server can reach it. Put a reverse proxy with HTTPS in front.
       - "127.0.0.1:8090:8090"
     volumes:
       - pocketbase_data:/pb_data
 
 volumes:
   pocketbase_data:
-
 INNER_EOF
 
 # 4. Start Services

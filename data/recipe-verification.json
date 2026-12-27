@@ -1,18 +1,18 @@
 {
   "checkerVersion": 1,
-  "generatedAt": "2026-12-20T06:15:09.687Z",
+  "generatedAt": "2026-12-27T12:36:13.259Z",
   "mode": {
     "network": true,
     "composeConfig": true
   },
   "summary": {
     "recipes": 85,
-    "pass": 18,
-    "warn": 67,
+    "pass": 19,
+    "warn": 66,
     "fail": 0,
     "bootTested": 21,
     "findingsByRule": {
-      "image-unpinned": 72,
+      "image-unpinned": 71,
       "stateful-no-volume": 8,
       "docker-socket": 3,
       "privileged": 1
@@ -2198,20 +2198,13 @@
     "pocketbase": {
       "status": "pass",
       "bootTested": true,
-      "bootTestedAt": "2026-12-19T13:17:06.797Z",
+      "bootTestedAt": "2026-12-27T12:34:37.551Z",
       "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
       "warnings": [],
-      "notes": [
-        {
-          "rule": "obsolete-version",
-          "severity": "info",
-          "service": null,
-          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
-        }
-      ],
+      "notes": [],
       "imageChecks": {
         "ghcr.io/muchobien/pocketbase:0.43.3": {
           "exists": true
@@ -2695,53 +2688,32 @@
     "uptime-kuma": {
       "status": "pass",
       "bootTested": true,
-      "bootTestedAt": "2026-12-19T11:28:39.581Z",
+      "bootTestedAt": "2026-12-27T12:34:37.551Z",
       "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
       "warnings": [],
-      "notes": [
-        {
-          "rule": "obsolete-version",
-          "severity": "info",
-          "service": null,
-          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
-        }
-      ],
+      "notes": [],
       "imageChecks": {
-        "louislam/uptime-kuma:1": {
+        "louislam/uptime-kuma:2": {
           "exists": true
         }
       },
       "requiredEnv": []
     },
     "vaultwarden": {
-      "status": "warn",
+      "status": "pass",
       "bootTested": true,
-      "bootTestedAt": "2026-12-19T11:30:52.682Z",
+      "bootTestedAt": "2026-12-27T12:34:37.551Z",
       "bootHttp": "responds",
       "services": 1,
       "composeConfig": "ok",
       "errors": [],
-      "warnings": [
-        {
-          "rule": "image-unpinned",
-          "severity": "warn",
-          "service": "vaultwarden",
-          "message": "\"vaultwarden/server:latest\" is pinned to \"latest\". Pin a specific version so redeploys are reproducible."
-        }
-      ],
-      "notes": [
-        {
-          "rule": "obsolete-version",
-          "severity": "info",
-          "service": null,
-          "message": "The top-level `version:` key is obsolete; current Docker Compose ignores it and prints a warning."
-        }
-      ],
+      "warnings": [],
+      "notes": [],
       "imageChecks": {
-        "vaultwarden/server:latest": {
+        "vaultwarden/server:1.38.0": {
           "exists": true
         }
       },

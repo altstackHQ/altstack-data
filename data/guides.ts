@@ -399,10 +399,10 @@ export const GUIDES: Guide[] = [
         steps: [
             {
                 title: 'Deploy Vaultwarden (small teams) or Bitwarden RS',
-                body: 'Vaultwarden is a lightweight Rust server compatible with all Bitwarden clients — perfect under 50 users. Put it behind your reverse proxy with TLS.',
+                body: 'Vaultwarden is a lightweight Rust server compatible with all Bitwarden clients — perfect under 50 users. Put it behind your reverse proxy with TLS, because it refuses to create accounts without HTTPS. Once everyone has an account, set SIGNUPS_ALLOWED=false and run docker compose up -d again. Already running it? Keep your own file: a new one can point to another, empty volume.',
                 code: {
                     label: 'bash',
-                    content: 'mkdir vaultwarden && cd vaultwarden\ncurl -O https://raw.githubusercontent.com/altstackHQ/altstack-data/main/docker-deploy/vaultwarden/docker-compose.yml\ndocker compose up -d',
+                    content: 'mkdir vaultwarden && cd vaultwarden\ncurl -O https://raw.githubusercontent.com/altstackHQ/altstack-data/main/docker-deploy/vaultwarden/docker-compose.yml\nnano docker-compose.yml   # put your own address in DOMAIN\ndocker compose up -d',
                 },
             },
             {
@@ -421,7 +421,7 @@ export const GUIDES: Guide[] = [
         gotchas: [
             'Passkeys and SSH agent support: Bitwarden has them, Vaultwarden tracks upstream with a lag — check before you rely on them.',
             '1Password Travel Mode has no equivalent; plan offline access via client cache instead.',
-            'Set a backup cron of the vaultwarden data directory — a vault is the one database you always back up.',
+            'Set a backup cron of the Vaultwarden data volume (vw_data) — a vault is the one database you always back up.',
         ],
         verify: [
             'A credential autofills in the browser from your server',

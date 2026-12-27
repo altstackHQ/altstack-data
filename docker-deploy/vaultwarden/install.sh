@@ -15,11 +15,25 @@ else
     echo "✅ Docker is already installed."
 fi
 
+# Never touch an install that is already there: it can use another version or volume
+if docker ps -a --format '{{.Names}}' | grep -qx vaultwarden; then
+    echo "⚠️ A container named vaultwarden already exists. Nothing was changed."
+    echo "👉 To update, back up your data first and edit that install's docker-compose.yml."
+    exit 1
+fi
+
 # 2. Setup Directory
 APP_DIR="vaultwarden-deploy"
 mkdir -p $APP_DIR
 cd $APP_DIR
 echo "📂 Created directory: $APP_DIR"
+
+# An older install can use another version or volume name, so never replace its file
+if [ -f docker-compose.yml ]; then
+    echo "⚠️ $APP_DIR already has a docker-compose.yml. Nothing was changed."
+    echo "👉 To update, back up your data first and edit that file yourself."
+    exit 1
+fi
 
 # 3. Create docker-compose.yml
 echo "📄 Writing configuration..."
@@ -29,24 +43,24 @@ cat << 'INNER_EOF' > docker-compose.yml
 # 🌍 https://thealtstack.com
 # -------------------------------------------------------------------------
 
-version: '3.8'
-
 services:
   vaultwarden:
-    image: vaultwarden/server:latest
+    image: vaultwarden/server:1.38.0
     container_name: vaultwarden
     restart: unless-stopped
     ports:
-      - "8080:80"
+      # Only this server can reach it. Put a reverse proxy with HTTPS in front.
+      - "127.0.0.1:8080:80"
     volumes:
-      - vw-data:/data
+      - vw_data:/data
     environment:
-      - WEBSOCKET_ENABLED=true
+      # Your own address, starting with https://
+      - DOMAIN=https://vault.example.com
+      # Set this to false once your account exists, then run: docker compose up -d
       - SIGNUPS_ALLOWED=true
 
 volumes:
-  vw-data:
-
+  vw_data:
 INNER_EOF
 
 # 4. Start Services
@@ -56,3 +70,7 @@ docker compose up -d
 echo ""
 echo "✅ Deployment Complete!"
 echo "👉 Your vaultwarden stack is running."
+echo "👉 Next: 1. Put your own address in DOMAIN in vaultwarden-deploy/docker-compose.yml"
+echo "         2. Put a reverse proxy with HTTPS in front of port 8080 (only this server can reach it)"
+echo "         3. Create your account, then set SIGNUPS_ALLOWED=false"
+echo "   Run 'docker compose up -d' in that folder after every change."
