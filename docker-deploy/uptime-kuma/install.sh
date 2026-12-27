@@ -15,11 +15,25 @@ else
     echo "✅ Docker is already installed."
 fi
 
+# Never touch an install that is already there: it can use another version or volume
+if docker ps -a --format '{{.Names}}' | grep -qx uptime-kuma; then
+    echo "⚠️ A container named uptime-kuma already exists. Nothing was changed."
+    echo "👉 To update, back up your data first and edit that install's docker-compose.yml."
+    exit 1
+fi
+
 # 2. Setup Directory
 APP_DIR="uptime-kuma-deploy"
 mkdir -p $APP_DIR
 cd $APP_DIR
 echo "📂 Created directory: $APP_DIR"
+
+# An older install can use another version or volume name, so never replace its file
+if [ -f docker-compose.yml ]; then
+    echo "⚠️ $APP_DIR already has a docker-compose.yml. Nothing was changed."
+    echo "👉 To update, back up your data first and edit that file yourself."
+    exit 1
+fi
 
 # 3. Create docker-compose.yml
 echo "📄 Writing configuration..."
@@ -29,34 +43,22 @@ cat << 'INNER_EOF' > docker-compose.yml
 # 🌍 https://thealtstack.com
 # -------------------------------------------------------------------------
 
-# Docker Compose for Uptime Kuma
-version: '3.8'
-
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:1 # Official image is standard
+    # Coming from version 1? Back up your data first and read:
+    # https://github.com/louislam/uptime-kuma/wiki/Migration-From-v1-To-v2
+    image: louislam/uptime-kuma:2
     container_name: uptime-kuma
+    restart: unless-stopped
     ports:
-      - "3001:3001"
+      # Only this server can reach it. Put a reverse proxy with HTTPS in front.
+      - "127.0.0.1:3001:3001"
     volumes:
       - uptime_kuma_data:/app/data
-    networks:
-      - uptime_net
-    healthcheck:
-      test: [ "CMD", "curl", "-f", "http://localhost:3001/" ]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-    restart: unless-stopped
-
-networks:
-  uptime_net:
-    driver: bridge
 
 volumes:
   uptime_kuma_data:
     name: uptime_kuma_data
-
 INNER_EOF
 
 # 4. Start Services
@@ -66,3 +68,5 @@ docker compose up -d
 echo ""
 echo "✅ Deployment Complete!"
 echo "👉 Your uptime-kuma stack is running."
+echo "🔒 Only this server can reach it, on port 3001. Put a reverse proxy with HTTPS in front."
+echo "👉 Create your admin account right away. For the database, SQLite is the simplest choice."

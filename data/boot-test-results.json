@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-20T06:13:00.740Z",
+  "testedAt": "2026-12-27T12:34:37.551Z",
   "docker": {
     "compose": "5.8.1",
     "server": "29.10.2",
@@ -113,9 +113,9 @@
     },
     "pocketbase": {
       "result": "pass",
-      "composeHash": "158283aaa30e6236",
-      "testedAt": "2026-12-19T13:17:06.797Z",
-      "seconds": 60,
+      "composeHash": "a765bdd4940ea25d",
+      "testedAt": "2026-12-27T12:34:37.551Z",
+      "seconds": 54,
       "http": "responds"
     },
     "rustfs": {
@@ -141,16 +141,16 @@
     },
     "uptime-kuma": {
       "result": "pass",
-      "composeHash": "ca2e4bb7083c2788",
-      "testedAt": "2026-12-19T11:28:39.581Z",
-      "seconds": 31,
+      "composeHash": "c7ca618b4a5d2abe",
+      "testedAt": "2026-12-27T12:34:37.551Z",
+      "seconds": 28,
       "http": "responds"
     },
     "vaultwarden": {
       "result": "pass",
-      "composeHash": "7bb38488b6459dee",
-      "testedAt": "2026-12-19T11:30:52.682Z",
-      "seconds": 85,
+      "composeHash": "3d2e8bcbca24b7c3",
+      "testedAt": "2026-12-27T12:34:37.551Z",
+      "seconds": 82,
       "http": "responds"
     }
   }

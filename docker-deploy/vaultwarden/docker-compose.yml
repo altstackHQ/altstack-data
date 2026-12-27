@@ -1,19 +1,23 @@
-
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# 🚀 BUILT & MAINTAINED BY THE ALTSTACK
+# -------------------------------------------------------------------------
+# 🚀 Created and distributed by The AltStack
 # 🌍 https://thealtstack.com
-# 💡 Open-source deployment templates for modern self-hosting.
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-version: '3.8'
+# -------------------------------------------------------------------------
 
 services:
   vaultwarden:
-    image: vaultwarden/server:latest
+    image: vaultwarden/server:1.38.0
     container_name: vaultwarden
     restart: unless-stopped
     ports:
-      - "80:80"
+      # Only this server can reach it. Put a reverse proxy with HTTPS in front.
+      - "127.0.0.1:8080:80"
     volumes:
-      - ./vw-data:/data
+      - vw_data:/data
+    environment:
+      # Your own address, starting with https://
+      - DOMAIN=https://vault.example.com
+      # Set this to false once your account exists, then run: docker compose up -d
+      - SIGNUPS_ALLOWED=true
 
+volumes:
+  vw_data:
