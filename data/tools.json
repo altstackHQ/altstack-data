@@ -5976,5 +5976,33 @@
     "hosting_type": "self-hosted",
     "avg_monthly_cost": 0,
     "logo_url": "https://sikamikanikobg.github.io/patzer/icon.svg"
+  },
+  {
+    "slug": "aisix",
+    "name": "AISIX",
+    "category": "API Development",
+    "is_open_source": true,
+    "pricing_model": "Free/Open Source",
+    "website": "https://api7.ai/ai-gateway",
+    "github_repo": "api7/aisix",
+    "stars": 258,
+    "last_commit": "2026-12-29T12:50:41Z",
+    "description": "Self-hosted AI gateway written in Rust that routes model requests across providers through a single endpoint.",
+    "pros": [
+      "Accepts OpenAI and Anthropic Messages requests.",
+      "Supports per-key rate limits and failover across model providers."
+    ],
+    "cons": [
+      "Operators manage gateway deployment, updates and upstream credentials.",
+      "Access to paid upstream models is billed separately by the provider."
+    ],
+    "tags": [
+      "API Gateway",
+      "LLM Router",
+      "Self-Hosted"
+    ],
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "hosting_type": "self-hosted"
   }
 ]
