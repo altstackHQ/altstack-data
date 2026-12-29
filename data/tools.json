@@ -1123,7 +1123,7 @@
     ],
     "last_commit": "2026-10-19T02:07:02Z",
     "language": "C++",
-    "license": "GPLv2",
+    "license": "GPL-2.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=librecad.org",
     "referral_url": "https://m.do.co/c/2ed27757a361",
     "sentinel_verdict": {
@@ -1305,7 +1305,7 @@
     ],
     "last_commit": "2026-10-21T03:36:16Z",
     "language": "Clojure",
-    "license": "AGPLv3",
+    "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=metabase.com",
     "deployment": {
       "type": "docker-compose",
@@ -3201,7 +3201,7 @@
     ],
     "stars": 27679,
     "language": "Python",
-    "license": "Apache License 2.0",
+    "license": "Apache-2.0",
     "tags": [
       "AI",
       "LLM",
@@ -3319,7 +3319,7 @@
     ],
     "stars": 5000,
     "language": "Python",
-    "license": "Apache License 2.0",
+    "license": "Apache-2.0",
     "tags": [
       "AI",
       "Video",
@@ -3354,7 +3354,7 @@
     ],
     "stars": 12642,
     "language": "Python",
-    "license": "Apache License 2.0",
+    "license": "Apache-2.0",
     "tags": [
       "AI",
       "Video",
@@ -3499,7 +3499,7 @@
     ],
     "stars": 33920,
     "language": "Rust",
-    "license": "Apache License 2.0",
+    "license": "Apache-2.0",
     "tags": [
       "AI",
       "Coding",
@@ -3640,7 +3640,7 @@
     ],
     "stars": 156307,
     "language": "Python",
-    "license": "MIT License",
+    "license": "MIT",
     "tags": [
       "AI",
       "UI",
@@ -3857,7 +3857,7 @@
     ],
     "stars": 55511,
     "language": "TypeScript",
-    "license": "Apache License 2.0",
+    "license": "Apache-2.0",
     "tags": [
       "AI",
       "Low-Code",
@@ -3980,7 +3980,7 @@
     ],
     "stars": 27679,
     "language": "Python",
-    "license": "Apache License 2.0",
+    "license": "Apache-2.0",
     "tags": [
       "AI",
       "LLM",
@@ -4023,7 +4023,7 @@
     ],
     "stars": 120000,
     "language": "Python",
-    "license": "MIT License",
+    "license": "MIT",
     "tags": [
       "AI",
       "LLM",
@@ -5191,7 +5191,7 @@
     "website": "https://sim.ai",
     "description": "Open-source AI agent workflow platform. Visual canvas, 1,000+ integrations, every major model provider, and RAG knowledge bases built in.",
     "alternatives": [
-      "Zapier",
+      "zapier",
       "Make",
       "Workato",
       "n8n"
