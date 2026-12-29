@@ -3,7 +3,7 @@ name: Scrape GitHub Data
 on:
   schedule:
     - cron: '0 0 * * *' # Every day at midnight UTC
-  workflow_dispatch: # Allow manual trigger
+  workflow_dispatch:
 
 jobs:
   scrape:
@@ -26,82 +26,56 @@ jobs:
             pip install -r scraper/requirements.txt
           fi
 
-      - name: '🛡️ Sentinel: Snapshot tags/alternatives before enrichment'
-        env:
-          SNAPSHOT_PATH: ${{ runner.temp }}/tags-alt-snapshot.json
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import json, os
+      - name: Test Sentinel protection
+        run: python -m unittest discover -s scraper/tests -v
 
-          with open('data/tools.json', encoding='utf-8') as f:
-              data = json.load(f)
+      - name: Snapshot full catalog for failure rollback
+        id: catalog_backup
+        run: cp data/tools.json "$RUNNER_TEMP/altstack-tools-before-scrape.json"
 
-          records = data if isinstance(data, list) else (data.get('tools') or [])
-          snapshot = {}
-          for r in records:
-              slug = r.get('slug')
-              if not slug:
-                  continue
-              snap = {}
-              if r.get('tags'):
-                  snap['tags'] = r['tags']
-              if r.get('alternatives'):
-                  snap['alternatives'] = r['alternatives']
-              if snap:
-                  snapshot[slug] = snap
-
-          snapshot_path = os.environ['SNAPSHOT_PATH']
-          with open(snapshot_path, 'w', encoding='utf-8') as f:
-              json.dump(snapshot, f, indent=2)
-          print(f'Snapshotted tags/alternatives for {len(snapshot)} records.')
-          PY
+      - name: '🛡️ Sentinel: Snapshot curated fields'
+        id: curated_snapshot
+        run: python scraper/sentinel.py snapshot \
+          --data data/tools.json \
+          --snapshot "$RUNNER_TEMP/altstack-tags-alt-snapshot.json"
 
       - name: Run scraper
+        id: scraper
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scraper/scraper.py
 
-      - name: '🛡️ Sentinel: Restore tags/alternatives if enrichment lost them'
+      - name: '🛡️ Sentinel: Verify and restore curated fields'
+        if: always() && steps.catalog_backup.outcome == 'success'
         env:
-          SNAPSHOT_PATH: ${{ runner.temp }}/tags-alt-snapshot.json
+          SCRAPER_OUTCOME: ${{ steps.scraper.outcome }}
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import json, os, sys
+          BACKUP="$RUNNER_TEMP/altstack-tools-before-scrape.json"
+          SNAPSHOT="$RUNNER_TEMP/altstack-tags-alt-snapshot.json"
 
-          snapshot_path = os.environ['SNAPSHOT_PATH']
-          if not os.path.exists(snapshot_path):
-              print('⚠️ No snapshot found — skipping restore.')
-              sys.exit(0)
+          if [ ! -s "$BACKUP" ]; then
+            echo "⛔ Catalog backup is missing; refusing to continue."
+            exit 1
+          fi
 
-          with open(snapshot_path, encoding='utf-8') as f:
-              snapshot = json.load(f)
-          with open('data/tools.json', encoding='utf-8') as f:
-              data = json.load(f)
+          if [ "$SCRAPER_OUTCOME" != "success" ]; then
+            cp "$BACKUP" data/tools.json
+            echo "⛔ Scraper did not succeed. Restored the full pre-run catalog; no PR will be created."
+            exit 1
+          fi
 
-          records = data if isinstance(data, list) else (data.get('tools') or [])
-          restored = []
-          for r in records:
-              slug = r.get('slug')
-              if not slug or slug not in snapshot:
-                  continue
-              before = snapshot[slug]
-              if not r.get('tags') and before.get('tags'):
-                  r['tags'] = before['tags']
-                  restored.append(f'{slug}: tags')
-              if not r.get('alternatives') and before.get('alternatives'):
-                  r['alternatives'] = before['alternatives']
-                  restored.append(f'{slug}: alternatives')
+          if ! jq empty data/tools.json; then
+            cp "$BACKUP" data/tools.json
+            echo "⛔ Scraper output is invalid JSON. Restored the full pre-run catalog; no PR will be created."
+            exit 1
+          fi
 
-          if restored:
-              with open('data/tools.json', 'w', encoding='utf-8') as f:
-                  json.dump(data, f, indent=2, ensure_ascii=False)
-                  f.write('\n')
-              print(f"::warning::Restored {len(restored)} lost curated field(s): {', '.join(restored)}")
-          else:
-              print('✅ No curated tags/alternatives were lost during enrichment.')
-          PY
+          if ! python scraper/sentinel.py restore --data data/tools.json --snapshot "$SNAPSHOT"; then
+            cp "$BACKUP" data/tools.json
+            echo "⛔ Curated-field verification failed. Restored the full pre-run catalog; no PR will be created."
+            exit 1
+          fi
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v6
@@ -112,6 +86,7 @@ jobs:
           body: |
             Automated nightly update of GitHub metadata for open-source tools.
             - Stars, last commit, language, and license fields refreshed.
+            - Sentinel snapshots and verifies curated tags and alternatives.
           branch: chore/nightly-enrichment
           delete-branch: true
           labels: automated
