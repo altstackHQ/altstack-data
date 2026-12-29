@@ -107,8 +107,8 @@ diff.
 - The application→data mirror is **disabled**, so changes made only in the
   application repository are not currently propagated here. The public dataset is
   the source of truth for the catalog.
-- The data→application sync still guards only `data/tools.json` in depth; the
-  wider per-file guard from #200 is being backported.
+- The data→application sync now includes the wider per-file guard for both
+  `data/` and `docker-deploy/` (matching #200).
 - Deployments whose commit author has no linked Git account are **blocked by
   Vercel**. Bot-authored sync commits therefore cannot promote a production
   build, which is a real constraint on re-enabling the mirror.

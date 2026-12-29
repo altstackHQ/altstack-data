@@ -19,6 +19,8 @@ jobs:
     if: "!contains(github.event.head_commit.message, 'Sentinel: Synchronization from')"
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     
     steps:
       - name: 📥 Checkout altstack-data (source)
@@ -28,15 +30,17 @@ jobs:
           path: source-repo
 
       - name: 📥 Manual Checkout thealtstack (target)
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
         run: |
           echo "🔍 Sentinel: Running Auth Health Check..."
-          if [ -z "${{ secrets.GH_PAT }}" ]; then
+          if [ -z "$GH_PAT" ]; then
             echo "❌ ERROR: GH_PAT secret is missing in this repository!"
             exit 1
           fi
           
           # Try to clone with error trapping
-          if ! git clone https://x-access-token:${{ secrets.GH_PAT }}@github.com/aa-humaaan/thealtstack.git target-repo; then
+          if ! git clone "https://x-access-token:${GH_PAT}@github.com/aa-humaaan/thealtstack.git" target-repo; then
             echo "--------------------------------------------------------------------------------"
             echo "❌ CRITICAL: AUTHENTICATION FAILURE (403/401)"
             echo "Aditya, the 'GH_PAT' secret in this repository is invalid or lacks permissions."
