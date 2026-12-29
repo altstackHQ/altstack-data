@@ -1,12 +1,12 @@
 # AltStack Data
 
-**The open dataset behind [The AltStack](https://thealtstack.com): 178 curated records mapping proprietary SaaS products to self-hostable open-source alternatives — plus 82 Docker Compose configs so you can deploy them yourself.**
+**The open dataset behind [The AltStack](https://thealtstack.com): 182 curated records mapping proprietary SaaS products to self-hostable open-source alternatives — plus 82 Docker Compose configs so you can deploy them yourself.**
 
 [![AltStack — open-source alternatives to SaaS](assets/banner.jpg)](https://thealtstack.com)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Records: 178](https://img.shields.io/badge/Records-178-brightgreen.svg)](data/tools.json)
-[![Open-source alternatives: 128](https://img.shields.io/badge/Open--source-128-blueviolet.svg)](data/tools.json)
+[![Records: 182](https://img.shields.io/badge/Records-182-brightgreen.svg)](data/tools.json)
+[![Open-source alternatives: 132](https://img.shields.io/badge/Open--source-132-blueviolet.svg)](data/tools.json)
 [![Proprietary products: 50](https://img.shields.io/badge/Proprietary-50-orange.svg)](data/tools.json)
 [![Format: JSON](https://img.shields.io/badge/Format-JSON-yellow.svg)](data/tools.json)
 [![CI: validate-data](https://img.shields.io/github/actions/workflow/status/altstackHQ/altstack-data/validate-data.yml?label=CI)](https://github.com/altstackHQ/altstack-data/actions)
@@ -22,7 +22,7 @@ AltStack Data does that work once, in plain JSON and Docker Compose. Every recor
 
 | | Metric | Detail |
 |---|---|---|
-| 📦 | **178 records** | 50 proprietary products + 128 open-source alternatives |
+| 📦 | **182 records** | 50 proprietary products + 132 open-source alternatives |
 | 🏷️ | **32 categories** (plus `Uncategorized`) | From AI & LLMs to CRM, analytics, and design tools |
 | 🐳 | **82 Docker Compose configs** | 76 catalog-linked configs + 6 standalone recipes |
 | 📚 | **51 deployment guides** | Nextra docs source, one setup walkthrough per recipe in `docker-deploy/` |
@@ -151,17 +151,17 @@ All records share `slug`, `name`, `category`, `is_open_source`, `description`, `
 
 | Field | Type | Present | Meaning |
 |---|---|---|---|
-| `slug` | string | 178 | Stable identifier used by cross-links |
-| `name` | string | 178 | Display name |
-| `category` | string | 178 | One of 32 named categories or `Uncategorized` |
-| `is_open_source` | boolean | 178 | `false` marks the proprietary reference product |
+| `slug` | string | 182 | Stable identifier used by cross-links |
+| `name` | string | 182 | Display name |
+| `category` | string | 182 | One of 32 named categories or `Uncategorized` |
+| `is_open_source` | boolean | 182 | `false` marks the proprietary reference product |
 | `alternatives` | string[] | 79 | Open-source slugs that replace this record |
 | `deployment` | object | 76 | `{ type, local_path }`; `type` is `docker-compose` |
-| `stars` | number | 122 | GitHub stars at last refresh (open-source records) |
-| `last_commit` | ISO date | 111 | Upstream last-commit timestamp at last refresh |
-| `github_repo` | string | 128 | Upstream `owner/repo` |
-| `license` | string | 128 | Upstream project license (not this repository's license) |
-| `website` | string | 178 | Canonical site |
+| `stars` | number | 125 | GitHub stars at last refresh (open-source records) |
+| `last_commit` | ISO date | 114 | Upstream last-commit timestamp at last refresh |
+| `github_repo` | string | 132 | Upstream `owner/repo` |
+| `license` | string | 132 | Upstream project license (not this repository's license) |
+| `website` | string | 182 | Canonical site |
 | `pricing_model` / `avg_monthly_cost` | string / number | 63 / 80 | Pricing for proprietary records |
 
 The data is a graph, not a flat list: a proprietary record points to open-source records by `slug`.
@@ -190,7 +190,7 @@ console.log(alternatives);
 
 Related datasets — do not treat these three files as interchangeable formats of one dataset:
 
-- [`data/tools-min.json`](data/tools-min.json) is a 178-record minified copy of `tools.json` for client-side loads.
+- [`data/tools-min.json`](data/tools-min.json) is a 182-record minified copy of `tools.json` for client-side loads.
 - [`data/tools_expanded.json`](data/tools_expanded.json) is a separate 199-record AI-model dataset with richer fields (`hardware_req`, `ai_metadata`, ...). It shares no slugs with `tools.json`.
 
 </details>
@@ -303,7 +303,7 @@ If you use this dataset in research or a product, please cite it:
 - **Deployment configs are not tested in CI.** Treat them as reviewed starting points, not guarantees. Change default credentials.
 - **Some links are partner links.** 73 records include an optional `referral_url`; it does not affect inclusion and can be removed.
 - **Trademarks belong to their owners.** Names and logos in [`assets/logos/`](assets/logos) identify third-party projects and are not licensed with this repository.
-- **Coverage is curated, not exhaustive.** 178 records is a selected catalog, not every open-source project.
+- **Coverage is curated, not exhaustive.** 182 records is a selected catalog, not every open-source project.
 
 Found an error? Open an issue or send a one-record pull request. Small, targeted fixes are the fastest to review.
 
@@ -319,7 +319,7 @@ The Sentinel Engine runs nightly via GitHub Actions (discovery, validation, enri
 Yes. Fork the repo, add an entry to `data/tools.json` following the [vetting criteria](CRITERIA.md), and open a PR. Prefer to just request one? Open an issue instead.
 
 **What's the difference between `tools.json`, `tools-min.json`, and `tools_expanded.json`?**
-- `tools.json` — The master database, every field (178 records).
+- `tools.json` — The master database, every field (182 records).
 - `tools-min.json` — Minified, smaller payload for client-side / faster loads.
 - `tools_expanded.json` — Expanded version with enriched metadata.
 
