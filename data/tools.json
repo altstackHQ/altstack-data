@@ -6039,5 +6039,124 @@
     "last_commit": "2026-12-28T23:27:56Z",
     "language": "TypeScript",
     "license": "Apache-2.0"
+  },
+  {
+    "slug": "eventbrite",
+    "name": "Eventbrite",
+    "category": "Events",
+    "is_open_source": false,
+    "pricing_model": "Paid/Freemium",
+    "website": "https://www.eventbrite.com",
+    "description": "Event management and online ticketing platform for concerts, conferences, workshops, and community gatherings.",
+    "alternatives": [
+      "hi-events",
+      "pretix",
+      "revel"
+    ],
+    "tags": [
+      "Events",
+      "Ticketing",
+      "Registration"
+    ],
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=eventbrite.com",
+    "pros": [
+      "Broad consumer discovery marketplace and established checkout experience",
+      "Turnkey hosted event pages, mobile check-in apps, and payouts"
+    ],
+    "cons": [
+      "Per-ticket service and payment fees add up quickly for larger or recurring events",
+      "Limited customization, branding control, and attendee data ownership"
+    ],
+    "has_deployable_alternative": false
+  },
+  {
+    "slug": "hi-events",
+    "name": "Hi.Events",
+    "category": "Events",
+    "is_open_source": true,
+    "github_repo": "HiEventsDev/Hi.Events",
+    "website": "https://hi.events",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=hi.events",
+    "hosting_type": "both",
+    "tags": [
+      "Events",
+      "Ticketing",
+      "Event Management",
+      "Self-Hosted"
+    ],
+    "description": "Open-source event management and ticket-selling platform built with Laravel and React for concerts, conferences, and community events, with registration, door check-in, and Stripe ticketing.",
+    "pros": [
+      "Modern Laravel + React interface designed specifically as an Eventbrite alternative",
+      "Supports ticket sales, registration flows, and door check-in without Eventbrite fees",
+      "Actively maintained with a large community (4.2k+ stars)"
+    ],
+    "cons": [
+      "AGPL-3.0 requires visible 'Powered by Hi.Events' attribution unless commercially licensed; ee/ directories use an Enterprise licence",
+      "Operators handle hosting, updates, email delivery, and payment processor setup"
+    ],
+    "stars": 4249,
+    "last_commit": "2026-12-29T10:03:15Z",
+    "language": "PHP",
+    "license": "AGPL-3.0"
+  },
+  {
+    "slug": "pretix",
+    "name": "pretix",
+    "category": "Events",
+    "is_open_source": true,
+    "github_repo": "pretix/pretix",
+    "website": "https://pretix.eu",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=pretix.eu",
+    "hosting_type": "both",
+    "tags": [
+      "Events",
+      "Ticketing",
+      "Conferences",
+      "Self-Hosted"
+    ],
+    "description": "Mature Django-based ticket shop and event management application for conferences, festivals, concerts, exhibitions, workshops, and barcamps, with an extensive plugin ecosystem.",
+    "pros": [
+      "Battle-tested ticketing engine for complex conferences, seating, vouchers, and quotas",
+      "Rich plugin ecosystem and mature self-hosting documentation",
+      "Active maintenance and commercial cloud option available"
+    ],
+    "cons": [
+      "AGPL-3.0 with Section 7 additional terms restricts offering pretix as a third-party SaaS service",
+      "Plugin-heavy setups require more operational tuning than simpler single-purpose tools"
+    ],
+    "stars": 2604,
+    "last_commit": "2026-12-29T10:33:59Z",
+    "language": "Python",
+    "license": "AGPL-3.0"
+  },
+  {
+    "slug": "revel",
+    "name": "Revel",
+    "category": "Events",
+    "is_open_source": true,
+    "github_repo": "letsrevel/revel-backend",
+    "website": "https://letsrevel.io",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=letsrevel.io",
+    "hosting_type": "self-hosted",
+    "tags": [
+      "Events",
+      "Ticketing",
+      "Membership",
+      "Self-Hosted"
+    ],
+    "description": "MIT-licensed open-source event management, ticketing, and membership platform tailored for communities, clubs, independent venues, and independent artists.",
+    "pros": [
+      "Permissive MIT license with no copyleft or attribution-badge restrictions",
+      "Combines events, ticketing, and community memberships in one platform",
+      "Actively updated Python backend"
+    ],
+    "cons": [
+      "Smaller ecosystem and community than pretix or Hi.Events",
+      "Focused primarily on community/venue workflows rather than large enterprise conferences"
+    ],
+    "stars": 125,
+    "last_commit": "2026-12-30T18:36:16Z",
+    "language": "Python",
+    "license": "MIT"
   }
 ]
