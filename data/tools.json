@@ -1207,7 +1207,8 @@
     "description": "The pioneer in workflow automation for everyone.",
     "alternatives": [
       "n8n",
-      "activepieces"
+      "activepieces",
+      "manor-ai"
     ],
     "logo_url": "/logos/zapier.svg",
     "avg_monthly_cost": 20,
@@ -5976,5 +5977,24 @@
     "hosting_type": "self-hosted",
     "avg_monthly_cost": 0,
     "logo_url": "https://sikamikanikobg.github.io/patzer/icon.svg"
+  },
+  {
+    "slug": "manor-ai",
+    "name": "Manor AI",
+    "category": "Automation",
+    "is_open_source": true,
+    "github_repo": "manor-os/manor-ai",
+    "website": "https://manorai.xyz",
+    "description": "AI agent workspaces for businesses; try in the cloud or run locally with Docker Compose.",
+    "language": "Python",
+    "license": "Other",
+    "tags": [
+      "AI",
+      "AI Agents",
+      "Automation",
+      "Self-Hosted",
+      "Docker"
+    ],
+    "hosting_type": "both"
   }
 ]
