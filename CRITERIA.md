@@ -30,7 +30,7 @@ Every tool listed on The AltStack is manually reviewed against the criteria belo
 - Evidence includes: GitHub stars, active Discord/forum, third-party blog posts, or package download counts
 - Solo hobby projects with no users are excluded
 
-> **⚠️ Data drift warning.** The nightly metadata enrichment (`scrape-data.yml`) refreshes `stars`, `language`, `last_commit`, and also resets `tags` and `alternatives` to empty arrays. Records that previously had those fields populated can lose them after a refresh. If you need to preserve `tags` or `alternatives`, pin the record's values in a separate override file or add a safeguard to the workflow before the next run. This is the same failure mode that caused the sync incidents documented in [INCIDENTS.md](INCIDENTS.md).
+> **Sentinel protection.** The scraper enriches GitHub metadata fields and should not rewrite curated `tags` or `alternatives`. The nightly workflow snapshots non-empty values before enrichment and verifies/restores them afterward using [`scraper/sentinel.py`](scraper/sentinel.py). Regression tests cover deleted, changed, and missing curated fields. If this safeguard fails, the workflow must fail rather than silently publish lost curated data. This protection does not replace the separate sync safeguards documented in [`INCIDENTS.md`](INCIDENTS.md).
 - `data/tools.json` is the canonical source; always verify field values before relying on them for downstream consumers.
 
 ## Docker Deployment Configs
