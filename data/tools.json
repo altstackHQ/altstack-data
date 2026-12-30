@@ -39,7 +39,7 @@
     "category": "Backend as a Service",
     "is_open_source": true,
     "github_repo": "supabase/supabase",
-    "stars": 115820,
+    "stars": 116612,
     "website": "https://supabase.com",
     "description": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
     "pros": [
@@ -49,7 +49,7 @@
     "cons": [
       "Self-hosting can be complex"
     ],
-    "last_commit": "2026-12-03T14:58:59Z",
+    "last_commit": "2026-12-30T04:50:15Z",
     "language": "TypeScript",
     "license": "Apache-2.0",
     "tags": [
@@ -74,7 +74,7 @@
     "category": "Backend as a Service",
     "is_open_source": true,
     "github_repo": "appwrite/appwrite",
-    "stars": 58807,
+    "stars": 59570,
     "website": "https://appwrite.io",
     "description": "Appwrite® - complete cloud infrastructure for your web, mobile and AI apps. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime and more",
     "pros": [
@@ -85,7 +85,7 @@
       "Smaller ecosystem than Firebase or Supabase",
       "Limited built-in analytics and reporting"
     ],
-    "last_commit": "2026-12-03T15:07:12Z",
+    "last_commit": "2026-12-30T05:14:31Z",
     "language": "TypeScript",
     "license": "BSD-3-Clause",
     "tags": [
@@ -123,7 +123,7 @@
     "cons": [
       "SQLite only (for now)"
     ],
-    "stars": 61632,
+    "stars": 61656,
     "last_commit": "2026-10-26T18:07:11Z",
     "language": "Go",
     "license": "MIT",
@@ -214,8 +214,8 @@
     "cons": [
       "Self-hosting maintenance"
     ],
-    "stars": 39393,
-    "last_commit": "2026-10-21T03:41:12Z",
+    "stars": 39986,
+    "last_commit": "2026-12-30T04:57:08Z",
     "language": "TypeScript",
     "license": "Other",
     "logo_url": "/logos/mattermost.svg",
@@ -256,8 +256,8 @@
       "Self-hosting for teams requires a Cloudflare Workers Paid plan ($5/mo), a custom domain, and an OAuth app, and official desktop/mobile apps target alook.ai",
       "Younger ecosystem than long-established enterprise chat suites"
     ],
-    "stars": 1700,
-    "last_commit": "2026-12-28T00:00:00Z",
+    "stars": 1716,
+    "last_commit": "2026-12-30T05:10:21Z",
     "language": "TypeScript",
     "license": "Apache-2.0"
   },
@@ -277,8 +277,8 @@
     "cons": [
       "Resource intensive"
     ],
-    "stars": 46300,
-    "last_commit": "2026-10-21T03:38:31Z",
+    "stars": 46925,
+    "last_commit": "2026-12-30T05:06:07Z",
     "language": "TypeScript",
     "license": "Other",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=rocket.chat",
@@ -338,8 +338,8 @@
     "cons": [
       "Still relatively new"
     ],
-    "stars": 63701,
-    "last_commit": "2026-12-03T09:00:07Z",
+    "stars": 64823,
+    "last_commit": "2026-12-29T20:53:04Z",
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "logo_url": "/logos/plane.svg",
@@ -372,7 +372,7 @@
       "Complex setup"
     ],
     "stars": 859,
-    "last_commit": "2026-09-28T17:26:49Z",
+    "last_commit": "2026-12-24T09:16:09Z",
     "language": "Python",
     "license": "MPL-2.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=taiga.io",
@@ -430,8 +430,8 @@
     "cons": [
       "Performance on large calls"
     ],
-    "stars": 30116,
-    "last_commit": "2026-10-20T23:42:14Z",
+    "stars": 30524,
+    "last_commit": "2026-12-30T04:32:07Z",
     "language": "TypeScript",
     "license": "Apache-2.0",
     "logo_url": "/logos/jitsi-meet.svg",
@@ -491,8 +491,8 @@
       "Steep learning curve",
       "Dated UI"
     ],
-    "stars": 6538,
-    "last_commit": "2026-10-20T18:51:20Z",
+    "stars": 6695,
+    "last_commit": "2026-12-29T20:19:45Z",
     "language": "C",
     "license": "Other",
     "logo_url": "/logos/gimp.svg",
@@ -524,8 +524,8 @@
     "cons": [
       "Less focused on photo manipulation"
     ],
-    "stars": 10600,
-    "last_commit": "2026-10-21T02:04:52Z",
+    "stars": 11100,
+    "last_commit": "2026-12-30T04:52:48Z",
     "language": "C++",
     "license": "GPL-3.0",
     "logo_url": "/logos/krita.svg",
@@ -583,8 +583,8 @@
     "cons": [
       "Newer ecosystem"
     ],
-    "stars": 63136,
-    "last_commit": "2026-12-04T10:18:35Z",
+    "stars": 63925,
+    "last_commit": "2026-12-29T22:53:23Z",
     "language": "Clojure",
     "license": "MPL-2.0",
     "logo_url": "/logos/penpot.svg",
@@ -643,8 +643,8 @@
     "cons": [
       "No web version (yet)"
     ],
-    "stars": 77617,
-    "last_commit": "2026-10-19T11:50:08Z",
+    "stars": 81076,
+    "last_commit": "2026-12-23T00:41:54Z",
     "language": "Dart",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=www.appflowy.io",
@@ -673,8 +673,8 @@
     "cons": [
       "Still in beta"
     ],
-    "stars": 73703,
-    "last_commit": "2026-10-12T09:51:10Z",
+    "stars": 83454,
+    "last_commit": "2026-12-29T23:12:03Z",
     "language": "TypeScript",
     "license": "Other",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=affine.pro",
@@ -709,7 +709,7 @@
       "Small GitHub community so far",
       "Agent features need a model key when self-hosted"
     ],
-    "language": "TypeScript",
+    "language": "JavaScript",
     "license": "MIT",
     "tags": [
       "Whiteboard",
@@ -717,7 +717,9 @@
       "Self-Hosted"
     ],
     "hosting_type": "both",
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=slatebox.com"
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=slatebox.com",
+    "stars": 21,
+    "last_commit": "2026-12-30T05:12:25Z"
   },
   {
     "slug": "google-analytics",
@@ -763,8 +765,8 @@
     "cons": [
       "Limited advanced features"
     ],
-    "stars": 29579,
-    "last_commit": "2026-10-20T12:18:39Z",
+    "stars": 30263,
+    "last_commit": "2026-12-30T04:52:57Z",
     "language": "Elixir",
     "license": "AGPL-3.0",
     "tags": [
@@ -802,8 +804,8 @@
     "cons": [
       "Complex to self-host"
     ],
-    "stars": 41343,
-    "last_commit": "2026-12-03T16:16:46Z",
+    "stars": 41829,
+    "last_commit": "2026-12-22T14:55:37Z",
     "language": "Python",
     "license": "Other",
     "logo_url": "/logos/posthog.svg",
@@ -835,8 +837,8 @@
     "cons": [
       "UI feels dated"
     ],
-    "stars": 21964,
-    "last_commit": "2026-10-21T02:24:36Z",
+    "stars": 22141,
+    "last_commit": "2026-12-30T03:49:33Z",
     "language": "PHP",
     "license": "GPL-3.0",
     "logo_url": "/logos/matomo.svg",
@@ -895,8 +897,8 @@
     "cons": [
       "UI is functional but basic"
     ],
-    "stars": 20431,
-    "last_commit": "2026-10-21T03:39:31Z",
+    "stars": 20933,
+    "last_commit": "2026-12-29T21:55:32Z",
     "language": "C#",
     "license": "Other",
     "logo_url": "/logos/bitwarden.svg",
@@ -928,8 +930,8 @@
     "cons": [
       "No automatic sync (requires Dropbox/Syncthing)"
     ],
-    "stars": 29341,
-    "last_commit": "2026-10-21T03:30:27Z",
+    "stars": 30954,
+    "last_commit": "2026-12-27T14:05:07Z",
     "language": "C++",
     "license": "Other",
     "logo_url": "/logos/keepassxc.svg",
@@ -990,8 +992,8 @@
     "cons": [
       "One-man project (mostly)"
     ],
-    "stars": 67667,
-    "last_commit": "2026-12-03T20:08:03Z",
+    "stars": 68830,
+    "last_commit": "2026-12-29T23:04:04Z",
     "language": "PHP",
     "license": "Apache-2.0",
     "tags": [
@@ -1047,7 +1049,7 @@
     "category": "ERP",
     "is_open_source": true,
     "github_repo": "odoo/odoo",
-    "stars": 55202,
+    "stars": 56756,
     "website": "https://www.odoo.com",
     "description": "A suite of open source business apps: CRM, eCommerce, accounting, manufacturing, warehouse, and more.",
     "pros": [
@@ -1059,7 +1061,7 @@
       "Can be complex to customize",
       "Enterprise features are paid"
     ],
-    "last_commit": "2026-10-21T03:18:45Z",
+    "last_commit": "2026-12-30T05:07:33Z",
     "language": "Python",
     "license": "LGPL-3.0",
     "logo_url": "/logos/odoo.svg",
@@ -1091,8 +1093,8 @@
     "cons": [
       "Steep learning curve"
     ],
-    "stars": 40412,
-    "last_commit": "2026-10-21T03:35:36Z",
+    "stars": 42626,
+    "last_commit": "2026-12-30T05:00:08Z",
     "language": "Python",
     "license": "GPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=erpnext.com",
@@ -1141,7 +1143,7 @@
     "category": "CAD",
     "is_open_source": true,
     "github_repo": "LibreCAD/LibreCAD",
-    "stars": 6501,
+    "stars": 6778,
     "website": "https://librecad.org",
     "description": "A mature, feature-rich 2D CAD application with a loyal user community.",
     "pros": [
@@ -1152,7 +1154,7 @@
     "cons": [
       "2D only"
     ],
-    "last_commit": "2026-10-19T02:07:02Z",
+    "last_commit": "2026-12-30T04:52:51Z",
     "language": "C++",
     "license": "GPL-2.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=librecad.org",
@@ -1170,7 +1172,7 @@
     "category": "CAD",
     "is_open_source": true,
     "github_repo": "FreeCAD/FreeCAD",
-    "stars": 34589,
+    "stars": 37153,
     "website": "https://www.freecad.org",
     "description": "A general-purpose parametric 3D CAD modeler and a BIM software application.",
     "pros": [
@@ -1181,7 +1183,7 @@
     "cons": [
       "UI learning curve"
     ],
-    "last_commit": "2026-10-21T03:24:06Z",
+    "last_commit": "2026-12-30T00:33:35Z",
     "language": "C++",
     "license": "LGPL-2.1",
     "logo_url": "/logos/freecad.svg",
@@ -1230,7 +1232,7 @@
     "category": "Automation",
     "is_open_source": true,
     "github_repo": "n8n-io/n8n",
-    "stars": 213081,
+    "stars": 216005,
     "website": "https://n8n.io",
     "description": "Fair-code workflow automation tool. Easily automate tasks across different services.",
     "pros": [
@@ -1241,7 +1243,7 @@
     "cons": [
       "Requires hosting knowledge"
     ],
-    "last_commit": "2026-12-04T10:22:30Z",
+    "last_commit": "2026-12-30T04:06:44Z",
     "language": "TypeScript",
     "license": "Sustainable Use License",
     "logo_url": "/logos/n8n.svg",
@@ -1263,7 +1265,7 @@
     "category": "Automation",
     "is_open_source": true,
     "github_repo": "activepieces/activepieces",
-    "stars": 25142,
+    "stars": 26381,
     "website": "https://www.activepieces.com",
     "description": "Open source alternative to Zapier. Automate your work with 200+ apps.",
     "pros": [
@@ -1274,7 +1276,7 @@
     "cons": [
       "Smaller connector library than Zapier"
     ],
-    "last_commit": "2026-10-21T01:48:57Z",
+    "last_commit": "2026-12-30T03:45:39Z",
     "language": "TypeScript",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=activepieces.com",
@@ -1324,7 +1326,7 @@
     "category": "Analytics",
     "is_open_source": true,
     "github_repo": "metabase/metabase",
-    "stars": 49768,
+    "stars": 51186,
     "website": "https://www.metabase.com",
     "description": "The simplest, fastest way to get business intelligence and analytics throughout your company.",
     "pros": [
@@ -1334,7 +1336,7 @@
     "cons": [
       "Advanced visualizations can be limited"
     ],
-    "last_commit": "2026-10-21T03:36:16Z",
+    "last_commit": "2026-12-30T03:56:49Z",
     "language": "Clojure",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=metabase.com",
@@ -1356,7 +1358,7 @@
     "category": "Analytics",
     "is_open_source": true,
     "github_repo": "apache/superset",
-    "stars": 75235,
+    "stars": 76155,
     "website": "https://superset.apache.org",
     "description": "Enterprise-ready business intelligence web application.",
     "pros": [
@@ -1366,7 +1368,7 @@
     "cons": [
       "Complex configuration"
     ],
-    "last_commit": "2026-10-21T03:21:38Z",
+    "last_commit": "2026-12-30T04:59:02Z",
     "language": "Python",
     "license": "Apache-2.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=superset.apache.org",
@@ -1385,7 +1387,7 @@
     "category": "Analytics",
     "is_open_source": true,
     "github_repo": "bruin-data/dac",
-    "stars": 795,
+    "stars": 812,
     "website": "https://getbruin.com/docs/dac/",
     "description": "Dashboard-as-code tool that defines dashboards in YAML and TSX, with a built-in semantic layer.",
     "pros": [
@@ -1398,7 +1400,7 @@
       "Requires writing YAML or TSX instead of a drag-and-drop editor",
       "Younger project with a smaller ecosystem than Metabase or Superset"
     ],
-    "last_commit": "2026-10-16T14:15:57Z",
+    "last_commit": "2026-12-29T14:48:55Z",
     "language": "Go",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=getbruin.com"
@@ -1436,7 +1438,7 @@
     "category": "Security",
     "is_open_source": true,
     "github_repo": "keycloak/keycloak",
-    "stars": 37446,
+    "stars": 38809,
     "website": "https://www.keycloak.org",
     "description": "Open source identity and access management for modern applications and services.",
     "pros": [
@@ -1448,7 +1450,7 @@
       "UI can be clunky",
       "Heavy resource usage"
     ],
-    "last_commit": "2026-10-21T03:07:07Z",
+    "last_commit": "2026-12-29T21:36:25Z",
     "language": "Java",
     "license": "Apache-2.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=keycloak.org",
@@ -1497,7 +1499,7 @@
     "category": "Security",
     "is_open_source": true,
     "github_repo": "goauthentik/authentik",
-    "stars": 26026,
+    "stars": 26845,
     "website": "https://goauthentik.io",
     "description": "The overall-best open-source identity provider, focused on flexibility and versatility.",
     "pros": [
@@ -1508,7 +1510,7 @@
     "cons": [
       "Smaller community than Keycloak"
     ],
-    "last_commit": "2026-10-21T03:37:36Z",
+    "last_commit": "2026-12-30T04:06:27Z",
     "language": "Python",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=goauthentik.io",
@@ -1559,7 +1561,7 @@
     "category": "Cloud Infrastructure",
     "is_open_source": true,
     "github_repo": "deuxfleurs-org/garage",
-    "stars": 4737,
+    "stars": 5102,
     "website": "https://garagehq.deuxfleurs.fr/",
     "description": "An open-source distributed object storage service tailored for self-hosting.",
     "pros": [
@@ -1570,7 +1572,7 @@
     "cons": [
       "Lacks some enterprise features of MinIO"
     ],
-    "last_commit": "2026-10-16T11:09:00Z",
+    "last_commit": "2026-12-21T11:18:29Z",
     "language": "Rust",
     "license": "AGPL-3.0",
     "logo_url": "/logos/garage.svg",
@@ -1617,7 +1619,7 @@
     "category": "Support",
     "is_open_source": true,
     "github_repo": "zammad/zammad",
-    "stars": 6021,
+    "stars": 6240,
     "website": "https://zammad.org",
     "description": "A web-based, open source helpdesk/customer support system with many features.",
     "pros": [
@@ -1628,7 +1630,7 @@
     "cons": [
       "Ruby hosting can be tricky"
     ],
-    "last_commit": "2026-10-20T20:42:00Z",
+    "last_commit": "2026-12-29T19:21:00Z",
     "language": "Ruby",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=zammad.org",
@@ -1676,7 +1678,7 @@
     "category": "HR",
     "is_open_source": true,
     "github_repo": "orangehrm/orangehrm",
-    "stars": 1155,
+    "stars": 1172,
     "website": "https://www.orangehrm.com",
     "description": "The world's most popular open source human resource management software.",
     "pros": [
@@ -1688,7 +1690,7 @@
       "UI feels a bit dated",
       "Enterprise features are paid"
     ],
-    "last_commit": "2026-06-28T23:52:36Z",
+    "last_commit": "2026-12-15T04:43:51Z",
     "language": "PHP",
     "license": "GPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=orangehrm.com",
@@ -1736,7 +1738,7 @@
     "category": "Productivity",
     "is_open_source": true,
     "github_repo": "ONLYOFFICE/DocumentServer",
-    "stars": 7037,
+    "stars": 7240,
     "website": "https://www.onlyoffice.com",
     "description": "Powerful online document editors for text, spreadsheets, and presentations. Highly compatible with MS Office.",
     "pros": [
@@ -1747,7 +1749,7 @@
     "cons": [
       "Self-hosting can be complex"
     ],
-    "last_commit": "2026-10-20T12:43:39Z",
+    "last_commit": "2026-11-13T11:49:08Z",
     "language": "Shell",
     "license": "AGPL-3.0",
     "logo_url": "/logos/onlyoffice.svg",
@@ -1795,7 +1797,7 @@
     "category": "E-commerce",
     "is_open_source": true,
     "github_repo": "medusajs/medusa",
-    "stars": 36832,
+    "stars": 37967,
     "website": "https://medusajs.com",
     "description": "The open-source alternative to Shopify. Building blocks for digital commerce.",
     "pros": [
@@ -1806,7 +1808,7 @@
     "cons": [
       "Requires developer knowledge"
     ],
-    "last_commit": "2026-10-20T19:34:09Z",
+    "last_commit": "2026-12-30T03:19:41Z",
     "language": "TypeScript",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=medusajs.com",
@@ -1824,7 +1826,7 @@
     "category": "E-commerce",
     "is_open_source": true,
     "github_repo": "Posnic/POS",
-    "stars": 13,
+    "stars": 69,
     "website": "https://www.posnic.com/",
     "description": "Free offline-first open source POS and billing software for retail shops and restaurants, with local checkout and online/offline workflows.",
     "tags": [
@@ -1845,7 +1847,7 @@
       "Young open-source project with a small public GitHub community",
       "Release packages bundle separately licensed components that need package-level license review"
     ],
-    "last_commit": "2026-10-21T03:36:25Z",
+    "last_commit": "2026-12-30T04:14:12Z",
     "language": "JavaScript",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=www.posnic.com"
@@ -1882,7 +1884,7 @@
     "category": "Legal",
     "is_open_source": true,
     "github_repo": "documenso/documenso",
-    "stars": 15492,
+    "stars": 16224,
     "website": "https://documenso.com",
     "description": "The open-source DocuSign alternative. We aim to be the world's most trusted document signing platform.",
     "pros": [
@@ -1893,7 +1895,7 @@
     "cons": [
       "Newer ecosystem"
     ],
-    "last_commit": "2026-10-21T03:20:36Z",
+    "last_commit": "2026-12-24T14:36:43Z",
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=documenso.com",
@@ -1942,7 +1944,7 @@
     "category": "Marketing",
     "is_open_source": true,
     "github_repo": "knadh/listmonk",
-    "stars": 23886,
+    "stars": 24906,
     "website": "https://listmonk.app",
     "description": "High performance, self-hosted newsletter and mailing list manager with a modern dashboard.",
     "pros": [
@@ -1953,7 +1955,7 @@
     "cons": [
       "No built-in sending (needs SMTP/SES)"
     ],
-    "last_commit": "2026-10-21T02:14:57Z",
+    "last_commit": "2026-12-30T02:10:31Z",
     "language": "Go",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=listmonk.app",
@@ -1975,7 +1977,7 @@
     "category": "Marketing",
     "is_open_source": true,
     "github_repo": "mautic/mautic",
-    "stars": 10817,
+    "stars": 11308,
     "website": "https://www.mautic.org",
     "description": "World's largest open source marketing automation project.",
     "pros": [
@@ -1986,7 +1988,7 @@
     "cons": [
       "Complex setup and maintenance"
     ],
-    "last_commit": "2026-10-20T18:17:49Z",
+    "last_commit": "2026-12-30T04:50:14Z",
     "language": "PHP",
     "license": "GPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=mautic.org",
@@ -2035,7 +2037,7 @@
     "category": "Monitoring",
     "is_open_source": true,
     "github_repo": "louislam/uptime-kuma",
-    "stars": 92690,
+    "stars": 96081,
     "website": "https://uptime.kuma.pet",
     "description": "A fancy self-hosted monitoring tool.",
     "pros": [
@@ -2046,7 +2048,7 @@
     "cons": [
       "Self-hosted only (usually)"
     ],
-    "last_commit": "2026-10-21T00:06:24Z",
+    "last_commit": "2026-12-30T00:04:48Z",
     "language": "JavaScript",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=uptime.kuma.pet",
@@ -2069,7 +2071,7 @@
     "category": "Monitoring",
     "is_open_source": true,
     "github_repo": "projecthelena/warden",
-    "stars": 4,
+    "stars": 5,
     "website": "https://projecthelena.com",
     "description": "Self-hosted uptime monitoring that learns normal latency, reduces alert noise, and exposes a role-scoped MCP server for AI-assisted operations.",
     "pros": [
@@ -2081,7 +2083,7 @@
       "Fewer monitor types and notification integrations than established tools",
       "Checks currently run from a single location"
     ],
-    "last_commit": "2026-10-17T10:48:08Z",
+    "last_commit": "2026-10-30T00:45:01Z",
     "language": "Go",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=projecthelena.com"
@@ -2118,7 +2120,7 @@
     "category": "Monitoring",
     "is_open_source": true,
     "github_repo": "signoz/signoz",
-    "stars": 32412,
+    "stars": 32920,
     "website": "https://signoz.io",
     "description": "Open source observability platform. SigNoz helps developers monitor applications and troubleshoot problems.",
     "pros": [
@@ -2129,7 +2131,7 @@
     "cons": [
       "High resource usage (ClickHouse)"
     ],
-    "last_commit": "2026-10-21T02:18:33Z",
+    "last_commit": "2026-12-30T05:10:30Z",
     "language": "TypeScript",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=signoz.io",
@@ -2226,7 +2228,7 @@
     "category": "Productivity",
     "is_open_source": true,
     "github_repo": "outline/outline",
-    "stars": 40994,
+    "stars": 41728,
     "website": "https://www.getoutline.com",
     "description": "Fast, collaborative, knowledge base for your team built using React and Markdown.",
     "pros": [
@@ -2237,7 +2239,7 @@
     "cons": [
       "Hard to self-host (complex storage requirements)"
     ],
-    "last_commit": "2026-10-21T03:35:04Z",
+    "last_commit": "2026-12-29T20:58:04Z",
     "language": "TypeScript",
     "license": "Other",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=getoutline.com",
@@ -2285,7 +2287,7 @@
     "category": "Marketing",
     "is_open_source": true,
     "github_repo": "inovector/mixpost",
-    "stars": 3841,
+    "stars": 4094,
     "website": "https://mixpost.app",
     "description": "Self-hosted social media management software.",
     "pros": [
@@ -2295,9 +2297,9 @@
     "cons": [
       "Newer, fewer social connectors"
     ],
-    "last_commit": "2026-03-16T10:06:38Z",
+    "last_commit": "2026-12-28T15:17:45Z",
     "language": "Vue",
-    "license": "MIT",
+    "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=mixpost.app",
     "deployment": {
       "type": "docker-compose",
@@ -2343,7 +2345,7 @@
     "category": "DevOps",
     "is_open_source": true,
     "github_repo": "coder/coder",
-    "stars": 17125,
+    "stars": 17735,
     "website": "https://github.com/features/codespaces",
     "description": "Provision software development environments as code on your infrastructure.",
     "pros": [
@@ -2354,7 +2356,7 @@
     "cons": [
       "Requires K8s or Terraform knowledge"
     ],
-    "last_commit": "2026-10-21T03:33:24Z",
+    "last_commit": "2026-12-30T05:04:28Z",
     "language": "Go",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=coder.com",
@@ -2404,7 +2406,7 @@
     "category": "Financial",
     "is_open_source": true,
     "github_repo": "akaunting/akaunting",
-    "stars": 10194,
+    "stars": 10416,
     "website": "https://akaunting.com",
     "description": "Free and open source online accounting software for small businesses and freelancers.",
     "pros": [
@@ -2414,7 +2416,7 @@
     "cons": [
       "Some essential apps are paid"
     ],
-    "last_commit": "2026-10-08T17:43:07Z",
+    "last_commit": "2026-12-30T03:48:01Z",
     "language": "PHP",
     "license": "GPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=akaunting.com",
@@ -2462,7 +2464,7 @@
     "category": "Creative",
     "is_open_source": true,
     "github_repo": "KDE/kdenlive",
-    "stars": 5907,
+    "stars": 6447,
     "website": "https://kdenlive.org",
     "description": "Open source video editing software based on the MLT Framework and KDE.",
     "pros": [
@@ -2472,7 +2474,7 @@
     "cons": [
       "UI can be intimidating for beginners"
     ],
-    "last_commit": "2026-10-21T02:05:48Z",
+    "last_commit": "2026-12-30T04:54:11Z",
     "language": "C++",
     "license": "GPL-3.0",
     "logo_url": "/logos/kdenlive.svg",
@@ -2521,7 +2523,7 @@
     "category": "Security",
     "is_open_source": true,
     "github_repo": "dani-garcia/vaultwarden",
-    "stars": 69372,
+    "stars": 73528,
     "website": "https://github.com/dani-garcia/vaultwarden",
     "description": "Unofficial Bitwarden compatible server written in Rust, formerly known as bitwarden_rs.",
     "pros": [
@@ -2532,7 +2534,7 @@
     "cons": [
       "Third-party implementation (not security audited officially)"
     ],
-    "last_commit": "2026-10-16T09:51:32Z",
+    "last_commit": "2026-12-27T18:16:59Z",
     "language": "Rust",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=bitwarden.com",
@@ -2583,7 +2585,7 @@
     "category": "CRM",
     "is_open_source": true,
     "github_repo": "twentyhq/twenty",
-    "stars": 58755,
+    "stars": 62943,
     "website": "https://twenty.com",
     "description": "A modern open-source CRM alternative to Salesforce and Pipedrive.",
     "pros": [
@@ -2594,7 +2596,7 @@
     "cons": [
       "Still in early development"
     ],
-    "last_commit": "2026-10-20T22:44:49Z",
+    "last_commit": "2026-12-30T05:16:16Z",
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=twenty.com",
@@ -2643,7 +2645,7 @@
     "category": "Monitoring",
     "is_open_source": true,
     "github_repo": "glitchtip/glitchtip",
-    "stars": 3,
+    "stars": 4,
     "website": "https://glitchtip.com",
     "description": "Open source error tracking that's compatible with Sentry SDKs.",
     "pros": [
@@ -2676,7 +2678,7 @@
     "category": "Monitoring",
     "is_open_source": true,
     "github_repo": "Telemetry-Tracker/telemetry-tracker",
-    "stars": 35,
+    "stars": 39,
     "website": "https://telemetry-tracker.com",
     "description": "Open-source error tracker for side projects and small teams, with grouped errors, source maps, releases and alerts.",
     "pros": [
@@ -2689,7 +2691,7 @@
       "JavaScript/TypeScript SDKs only (no native iOS/Android, Flutter or non-JS SDKs)",
       "Young project with a much smaller community than Sentry or GlitchTip"
     ],
-    "last_commit": "2026-10-20T16:38:57Z",
+    "last_commit": "2026-12-30T02:51:10Z",
     "language": "TypeScript",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=telemetry-tracker.com"
@@ -2726,7 +2728,7 @@
     "category": "Productivity",
     "is_open_source": true,
     "github_repo": "calcom/cal.com",
-    "stars": 49185,
+    "stars": 51181,
     "website": "https://cal.com",
     "description": "The open-source Calendly alternative. Take control of your scheduling.",
     "pros": [
@@ -2737,7 +2739,7 @@
     "cons": [
       "Can be overkill for simple use cases"
     ],
-    "last_commit": "2026-10-19T18:46:00Z",
+    "last_commit": "2026-12-25T12:21:41Z",
     "language": "TypeScript",
     "license": "MIT",
     "logo_url": "/logos/calcom.svg",
@@ -2785,7 +2787,7 @@
     "category": "Support",
     "is_open_source": true,
     "github_repo": "chaskiq/chaskiq",
-    "stars": 3574,
+    "stars": 3589,
     "website": "https://chaskiq.io",
     "description": "Open source conversational marketing platform alternative to Intercom and Drift.",
     "pros": [
@@ -2796,7 +2798,7 @@
     "cons": [
       "Smaller community than Chatwoot"
     ],
-    "last_commit": "2026-06-30T17:20:11Z",
+    "last_commit": "2026-12-28T02:59:19Z",
     "language": "TypeScript",
     "license": "GPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=chaskiq.io",
@@ -2844,7 +2846,7 @@
     "category": "Marketing",
     "is_open_source": true,
     "github_repo": "postalserver/postal",
-    "stars": 16878,
+    "stars": 17051,
     "website": "https://postalserver.io",
     "description": "A fully featured open source mail delivery platform for incoming & outgoing e-mail.",
     "pros": [
@@ -2855,7 +2857,7 @@
     "cons": [
       "Extremely complex to manage delivery (IP warm-up)"
     ],
-    "last_commit": "2026-10-20T17:55:47Z",
+    "last_commit": "2026-12-18T19:04:00Z",
     "language": "Ruby",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=postalserver.io",
@@ -2899,7 +2901,7 @@
     "category": "Marketing",
     "is_open_source": true,
     "github_repo": "jitsucom/jitsu",
-    "stars": 5112,
+    "stars": 5173,
     "website": "https://jitsu.com",
     "description": "High-performance data collection platform and open-source Segment alternative.",
     "pros": [
@@ -2909,7 +2911,7 @@
     "cons": [
       "Fewer destinations than Segment"
     ],
-    "last_commit": "2026-10-20T17:13:52Z",
+    "last_commit": "2026-12-29T14:33:55Z",
     "language": "TypeScript",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=jitsu.com",
@@ -2958,7 +2960,7 @@
     "category": "Marketing",
     "is_open_source": true,
     "github_repo": "AltoRank/altorank",
-    "stars": 3,
+    "stars": 25,
     "website": "https://altorank.co",
     "description": "Open-source SEO content software: site readiness checks for search engines and AI crawlers, keyword research from what a site's buyers search for, and drafts in the site's voice with sources attached and a fact check. Every publish is attributed to a named person, by click or by a rule they set with a 24-hour hold; no API or MCP call can approve or publish a draft. Drafts export as Markdown or HTML; CMS connectors are set up with you rather than self-serve.",
     "pros": [
@@ -2972,7 +2974,7 @@
       "Needs your own Anthropic and DataForSEO keys to be useful",
       "No packaged CLI yet"
     ],
-    "last_commit": "2026-10-20T16:30:01Z",
+    "last_commit": "2026-12-30T01:48:05Z",
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "tags": [
@@ -3003,8 +3005,8 @@
     "cons": [
       "CLI driven"
     ],
-    "stars": 32195,
-    "last_commit": "2026-10-20T14:39:59Z",
+    "stars": 32290,
+    "last_commit": "2026-12-28T13:56:52Z",
     "language": "Go",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=dokku.com",
@@ -3037,7 +3039,7 @@
       "405B requires massive hardware",
       "Llama Community License"
     ],
-    "stars": 29173,
+    "stars": 29105,
     "language": "Python",
     "license": "Llama 3.1 Community License",
     "tags": [
@@ -3084,7 +3086,7 @@
       "Full model requires huge VRAM",
       "Newer ecosystem"
     ],
-    "stars": 104534,
+    "stars": 105092,
     "language": "Python",
     "license": "MIT",
     "tags": [
@@ -3138,7 +3140,7 @@
       "Mistral Research License",
       "Requires high VRAM (80GB+)"
     ],
-    "stars": 10819,
+    "stars": 10828,
     "language": "Jupyter Notebook",
     "license": "Apache-2.0",
     "tags": [
@@ -3230,7 +3232,7 @@
     "cons": [
       "72B requires significant VRAM"
     ],
-    "stars": 27679,
+    "stars": 27845,
     "language": "Python",
     "license": "Apache-2.0",
     "tags": [
@@ -3311,7 +3313,7 @@
       "Stability Community License",
       "Requires 8GB+ VRAM"
     ],
-    "stars": 1539,
+    "stars": 1549,
     "language": "Python",
     "license": "MIT",
     "tags": [
@@ -3383,7 +3385,7 @@
     "cons": [
       "High compute cost"
     ],
-    "stars": 12642,
+    "stars": 13013,
     "language": "Python",
     "license": "Apache-2.0",
     "tags": [
@@ -3420,7 +3422,7 @@
       "High VRAM requirement",
       "Newer (less tooling)"
     ],
-    "stars": 26030,
+    "stars": 26116,
     "language": "Python",
     "license": "Apache-2.0",
     "tags": [
@@ -3491,7 +3493,7 @@
     "cons": [
       "Requires model setup"
     ],
-    "stars": 36276,
+    "stars": 36752,
     "language": "TypeScript",
     "license": "Apache-2.0",
     "tags": [
@@ -3510,7 +3512,7 @@
       "agent": "sentinel",
       "timestamp": "2026-03-30T15:26:16.816Z"
     },
-    "last_commit": "2026-10-20T14:30:21Z"
+    "last_commit": "2026-12-28T01:41:59Z"
   },
   {
     "slug": "tabby",
@@ -3528,7 +3530,7 @@
     "cons": [
       "Needs GPU for best results"
     ],
-    "stars": 33920,
+    "stars": 33909,
     "language": "Rust",
     "license": "Apache-2.0",
     "tags": [
@@ -3572,7 +3574,7 @@
       "Terminal only, there is no web UI",
       "Quality depends on the local model and the hardware you run it on"
     ],
-    "stars": 3423,
+    "stars": 3681,
     "language": "TypeScript",
     "license": "MIT",
     "tags": [
@@ -3584,7 +3586,7 @@
     "hardware_req": "8GB+ RAM",
     "hosting_type": "self-hosted",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=atomicagent.io",
-    "last_commit": "2026-10-19T17:28:11Z"
+    "last_commit": "2026-12-18T12:29:16Z"
   },
   {
     "slug": "kodus",
@@ -3602,7 +3604,7 @@
     "cons": [
       "Self-hosted Community plan caps custom rules and active plugins"
     ],
-    "stars": 1488,
+    "stars": 1778,
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "tags": [
@@ -3611,7 +3613,8 @@
       "Self-Hosted"
     ],
     "hosting_type": "both",
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=kodus.io"
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=kodus.io",
+    "last_commit": "2026-12-30T02:28:39Z"
   },
   {
     "slug": "ollama",
@@ -3629,7 +3632,7 @@
     "cons": [
       "Command line focused (needs UI)"
     ],
-    "stars": 184093,
+    "stars": 191892,
     "language": "Go",
     "license": "MIT",
     "tags": [
@@ -3651,7 +3654,7 @@
       "agent": "sentinel",
       "timestamp": "2026-03-30T15:26:16.816Z"
     },
-    "last_commit": "2026-10-21T03:20:37Z"
+    "last_commit": "2026-12-30T05:04:24Z"
   },
   {
     "slug": "open-webui",
@@ -3669,8 +3672,8 @@
     "cons": [
       "Requires backend (like Ollama)"
     ],
-    "stars": 156307,
-    "language": "Python",
+    "stars": 162492,
+    "language": "Svelte",
     "license": "MIT",
     "tags": [
       "AI",
@@ -3690,7 +3693,7 @@
       "agent": "sentinel",
       "timestamp": "2026-03-30T15:26:16.816Z"
     },
-    "last_commit": "2026-10-21T03:41:27Z"
+    "last_commit": "2026-12-30T05:12:34Z"
   },
   {
     "slug": "jan",
@@ -3708,7 +3711,7 @@
     "cons": [
       "Heavy resource usage"
     ],
-    "stars": 45023,
+    "stars": 46954,
     "language": "Rust",
     "license": "AGPL-3.0",
     "tags": [
@@ -3726,7 +3729,7 @@
       "agent": "sentinel",
       "timestamp": "2026-03-30T15:26:16.816Z"
     },
-    "last_commit": "2026-10-21T03:40:54Z"
+    "last_commit": "2026-12-28T08:36:23Z"
   },
   {
     "slug": "orkas",
@@ -3744,7 +3747,7 @@
     "cons": [
       "Remote model providers require network access"
     ],
-    "stars": 2225,
+    "stars": 5538,
     "language": "JavaScript",
     "license": "MIT",
     "tags": [
@@ -3754,7 +3757,7 @@
     ],
     "hosting_type": "self-hosted",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=orkas.ai",
-    "last_commit": "2026-10-21T01:12:28Z"
+    "last_commit": "2026-12-29T22:31:45Z"
   },
   {
     "slug": "lm-studio",
@@ -3812,7 +3815,7 @@
     "cons": [
       "Slower on CPU"
     ],
-    "stars": 77350,
+    "stars": 77333,
     "language": "C++",
     "license": "MIT",
     "tags": [
@@ -3847,7 +3850,7 @@
     "cons": [
       "Configuration heavy"
     ],
-    "stars": 49804,
+    "stars": 51232,
     "language": "Go",
     "license": "MIT",
     "tags": [
@@ -3868,7 +3871,7 @@
       "agent": "sentinel",
       "timestamp": "2026-03-30T15:26:16.819Z"
     },
-    "last_commit": "2026-10-21T02:45:35Z"
+    "last_commit": "2026-12-30T04:59:32Z"
   },
   {
     "slug": "dictazero",
@@ -3898,7 +3901,9 @@
       "Offline"
     ],
     "hosting_type": "self-hosted",
-    "logo_url": "https://raw.githubusercontent.com/nasadunadu/TypeZero/main/windows/src-tauri/icons/icon.png"
+    "logo_url": "https://raw.githubusercontent.com/nasadunadu/TypeZero/main/windows/src-tauri/icons/icon.png",
+    "stars": 58,
+    "last_commit": "2026-12-28T06:27:13Z"
   },
   {
     "slug": "flowise",
@@ -3916,7 +3921,7 @@
     "cons": [
       "Node.js dependency"
     ],
-    "stars": 55511,
+    "stars": 55633,
     "language": "TypeScript",
     "license": "Apache-2.0",
     "tags": [
@@ -4039,7 +4044,7 @@
     "cons": [
       "Requires multi-GPU setup"
     ],
-    "stars": 27679,
+    "stars": 27845,
     "language": "Python",
     "license": "Apache-2.0",
     "tags": [
@@ -4177,8 +4182,8 @@
       "agent": "sentinel",
       "timestamp": "2026-10-20T07:04:35Z"
     },
-    "stars": 80669,
-    "last_commit": "2026-10-20T07:04:35Z",
+    "stars": 81256,
+    "last_commit": "2026-12-28T13:55:09Z",
     "language": "TypeScript",
     "license": "MIT",
     "_request_heal": "missing_infrastructure"
@@ -4189,7 +4194,7 @@
     "category": "Cloud Infrastructure",
     "is_open_source": true,
     "github_repo": "seaweedfs/seaweedfs",
-    "stars": 35646,
+    "stars": 36848,
     "website": "https://github.com/seaweedfs/seaweedfs",
     "description": "SeaweedFS is a fast distributed storage system for blobs, objects, files, and data lake, for billions of files!",
     "pros": [
@@ -4203,7 +4208,7 @@
     "language": "Go",
     "license": "Apache-2.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=github.com/seaweedfs",
-    "last_commit": "2026-10-21T02:17:03Z",
+    "last_commit": "2026-12-30T05:12:04Z",
     "hosting_type": "self-hosted",
     "deployment": {
       "type": "docker-compose",
@@ -4222,7 +4227,7 @@
     "category": "Cloud Infrastructure",
     "is_open_source": true,
     "github_repo": "ceph/ceph",
-    "stars": 17142,
+    "stars": 17370,
     "website": "https://ceph.io",
     "description": "Ceph is a highly scalable distributed storage solution for block, object, and file storage.",
     "pros": [
@@ -4237,7 +4242,7 @@
     "language": "C++",
     "license": "LGPL-2.1",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=ceph.io",
-    "last_commit": "2026-10-20T22:43:14Z",
+    "last_commit": "2026-12-29T23:40:17Z",
     "hosting_type": "self-hosted",
     "deployment": {
       "type": "docker-compose",
@@ -4256,7 +4261,7 @@
     "category": "Cloud Infrastructure",
     "is_open_source": true,
     "github_repo": "rustfs/rustfs",
-    "stars": 35181,
+    "stars": 37690,
     "website": "https://rustfs.com/",
     "description": "High-performance S3-compatible object storage designed for modern data workloads.",
     "pros": [
@@ -4271,7 +4276,7 @@
     "language": "Rust",
     "license": "Apache-2.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=rustfs.com",
-    "last_commit": "2026-10-21T03:32:01Z",
+    "last_commit": "2026-12-30T05:15:54Z",
     "hosting_type": "self-hosted",
     "deployment": {
       "type": "docker-compose",
@@ -4290,7 +4295,7 @@
     "category": "Email",
     "is_open_source": true,
     "github_repo": "forwardemail/forwardemail.net",
-    "stars": 1688,
+    "stars": 1749,
     "website": "https://forwardemail.net",
     "description": "Privacy-focused encrypted email for everyone. All-in-one alternative to Gmail, Mailchimp, and Sendgrid with free inbound forwarding, full email hosting, built-in webmail, and IMAP/POP3/SMTP support.",
     "pros": [
@@ -4303,7 +4308,7 @@
       "Self-hosting email requires careful DNS and deliverability setup",
       "Native apps still in development"
     ],
-    "last_commit": "2026-10-20T23:11:42Z",
+    "last_commit": "2026-12-28T04:18:45Z",
     "language": "JavaScript",
     "license": "MIT",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=forwardemail.net",
@@ -4348,7 +4353,7 @@
     "category": "DevOps",
     "is_open_source": true,
     "github_repo": "go-gitea/gitea",
-    "stars": 58593,
+    "stars": 59923,
     "website": "https://gitea.com",
     "description": "Self-hosted Git service with code review, team collaboration, package registry, and CI/CD, written in Go. Provides a lightweight, all-in-one software development platform.",
     "pros": [
@@ -4360,7 +4365,7 @@
       "Self-hosting can be complex",
       "Smaller ecosystem compared to GitHub or GitLab"
     ],
-    "last_commit": "2026-10-21T03:37:20Z",
+    "last_commit": "2026-12-30T01:19:40Z",
     "language": "Go",
     "license": "MIT",
     "tags": [
@@ -4396,7 +4401,7 @@
     "category": "DevOps",
     "is_open_source": true,
     "github_repo": "gogs/gogs",
-    "stars": 47889,
+    "stars": 48091,
     "website": "https://gogs.io",
     "description": "A painless self-hosted Git service written in Go. It aims to be the easiest, fastest, and most painless way of setting up a self-hosted Git service.",
     "pros": [
@@ -4408,7 +4413,7 @@
       "Fewer features than Gitea (its fork)",
       "Smaller community of contributors"
     ],
-    "last_commit": "2026-10-21T01:00:20Z",
+    "last_commit": "2026-12-30T01:54:26Z",
     "language": "Go",
     "license": "MIT",
     "tags": [
@@ -4442,7 +4447,7 @@
     "category": "Analytics",
     "is_open_source": true,
     "github_repo": "ClickHouse/ClickHouse",
-    "stars": 50512,
+    "stars": 51826,
     "website": "https://clickhouse.com",
     "description": "Column-oriented database management system for generating analytical data reports in real-time, optimized for performance with a C++ core.",
     "pros": [
@@ -4454,7 +4459,7 @@
       "Steep learning curve due to unique architecture",
       "Resource-intensive — requires significant hardware resources"
     ],
-    "last_commit": "2026-10-21T03:38:46Z",
+    "last_commit": "2026-12-30T05:04:18Z",
     "language": "C++",
     "license": "Apache-2.0",
     "tags": [
@@ -4491,7 +4496,7 @@
     "category": "Productivity",
     "is_open_source": true,
     "github_repo": "siyuan-note/siyuan",
-    "stars": 46860,
+    "stars": 47902,
     "website": "https://b3log.org/siyuan",
     "description": "Self-hosted personal knowledge management software built with TypeScript and Go, providing a private note-taking platform.",
     "pros": [
@@ -4503,7 +4508,7 @@
       "Self-hosting can be complex",
       "Smaller ecosystem compared to proprietary alternatives"
     ],
-    "last_commit": "2026-10-21T03:37:26Z",
+    "last_commit": "2026-12-30T02:09:20Z",
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "tags": [
@@ -4540,7 +4545,7 @@
     "category": "DevOps",
     "is_open_source": true,
     "github_repo": "appsmithorg/appsmith",
-    "stars": 41097,
+    "stars": 41434,
     "website": "https://www.appsmith.com",
     "description": "Low-code platform to build custom internal tools, admin panels, and dashboards, integrating with 25+ databases and any API, built with TypeScript.",
     "pros": [
@@ -4552,7 +4557,7 @@
       "Self-hosting can be complex",
       "Steeper learning curve for non-technical users"
     ],
-    "last_commit": "2026-10-21T02:29:46Z",
+    "last_commit": "2026-12-30T03:41:57Z",
     "language": "TypeScript",
     "license": "Apache-2.0",
     "tags": [
@@ -4590,7 +4595,7 @@
     "category": "Productivity",
     "is_open_source": true,
     "github_repo": "ToolJet/ToolJet",
-    "stars": 41110,
+    "stars": 41442,
     "website": "https://tooljet.com",
     "description": "Open-source low-code platform for building internal tools, workflows, and business applications. Provides a visual builder, drag-and-drop UI, and integrations with databases, APIs, and SaaS apps.",
     "pros": [
@@ -4602,7 +4607,7 @@
       "Steep learning curve for complex applications",
       "AGPL-3.0 license — may not be suitable for all use cases"
     ],
-    "last_commit": "2026-10-21T03:29:34Z",
+    "last_commit": "2026-12-30T05:13:27Z",
     "language": "HTML",
     "license": "AGPL-3.0",
     "tags": [
@@ -4640,7 +4645,7 @@
     "category": "Productivity",
     "is_open_source": true,
     "github_repo": "amruthpillai/reactive-resume",
-    "stars": 44610,
+    "stars": 47065,
     "website": "https://github.com/antonioribeiro/reactive-resume",
     "description": "Self-hostable resume builder with customizable templates and export options, built with TypeScript.",
     "pros": [
@@ -4651,7 +4656,7 @@
     "cons": [
       "Steep learning curve for non-technical users"
     ],
-    "last_commit": "2026-10-20T09:58:51Z",
+    "last_commit": "2026-12-29T03:25:13Z",
     "language": "TypeScript",
     "license": "MIT",
     "tags": [
@@ -4688,7 +4693,7 @@
     "category": "Productivity",
     "is_open_source": true,
     "github_repo": "TriliumNext/Trilium",
-    "stars": 38429,
+    "stars": 39765,
     "website": "https://triliumnotes.org",
     "description": "A hierarchical note-taking application built on TypeScript and available for desktop platforms, allowing users to organize and build their personal knowledge base. Supports data synchronization, tagging, and media embedding.",
     "pros": [
@@ -4700,7 +4705,7 @@
       "Self-hosting can be complex",
       "Smaller ecosystem compared to other note-taking applications"
     ],
-    "last_commit": "2026-10-20T22:13:48Z",
+    "last_commit": "2026-12-30T04:39:32Z",
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "tags": [
@@ -4737,7 +4742,7 @@
     "category": "Productivity",
     "is_open_source": true,
     "github_repo": "filebrowser/filebrowser",
-    "stars": 35887,
+    "stars": 35789,
     "website": "https://filebrowser.org",
     "description": "Single-binary web file manager for uploading, deleting, previewing, and editing files within a specified directory. Built with Go.",
     "pros": [
@@ -4786,7 +4791,7 @@
     "category": "AI Tools",
     "is_open_source": true,
     "github_repo": "khoj-ai/khoj",
-    "stars": 37765,
+    "stars": 38569,
     "website": "https://khoj.dev",
     "description": "Your AI second brain. Self-hostable. Get answers from the web or your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal, autonomous AI (gpt, claude, gemini, llama, qwen, mistral). Get started - free.",
     "pros": [
@@ -4798,7 +4803,7 @@
       "**Steep learning curve —** requires some technical expertise to set up and use",
       "**Resource-intensive —** may require significant computational resources for optimal performance"
     ],
-    "last_commit": "2026-08-02T01:55:40Z",
+    "last_commit": "2026-12-20T06:51:54Z",
     "language": "Python",
     "license": "AGPL-3.0",
     "tags": [],
@@ -4826,7 +4831,7 @@
     "category": "Uncategorized",
     "is_open_source": true,
     "github_repo": "dgtlmoon/changedetection.io",
-    "stars": 35160,
+    "stars": 36757,
     "website": "https://changedetection.io",
     "description": "Best and simplest tool for website change detection, web page monitoring, and website change alerts. Perfect for tracking content changes, price drops, restock alerts, and website defacement monitoring—all for free or enjoy our SaaS plan!",
     "pros": [
@@ -4838,7 +4843,7 @@
       "Self-hosting can be complex",
       "May require additional setup for proxy support"
     ],
-    "last_commit": "2026-10-19T10:32:32Z",
+    "last_commit": "2026-12-28T15:04:55Z",
     "language": "Python",
     "license": "Apache-2.0",
     "tags": [],
@@ -4864,7 +4869,7 @@
     "category": "Uncategorized",
     "is_open_source": true,
     "github_repo": "gethomepage/homepage",
-    "stars": 33252,
+    "stars": 34326,
     "website": "https://gethomepage.dev",
     "description": "A highly customizable homepage (or startpage / application dashboard) with Docker and service API integrations.",
     "pros": [
@@ -4876,7 +4881,7 @@
       "Self-hosting can be complex",
       "May require additional setup for service integrations"
     ],
-    "last_commit": "2026-10-21T00:48:54Z",
+    "last_commit": "2026-12-30T00:28:44Z",
     "language": "JavaScript",
     "license": "GPL-3.0",
     "tags": [],
@@ -4902,7 +4907,7 @@
     "category": "Uncategorized",
     "is_open_source": true,
     "github_repo": "ArchiveBox/ArchiveBox",
-    "stars": 28833,
+    "stars": 29288,
     "website": "https://archivebox.io",
     "description": "🗃 Open source self-hosted web archiving. Takes URLs/browser history/bookmarks/Pocket/Pinboard/etc., saves HTML, JS, PDFs, media, and more...",
     "pros": [
@@ -4914,7 +4919,7 @@
       "Self-hosting can be complex",
       "Resource-intensive due to comprehensive data capture"
     ],
-    "last_commit": "2026-10-20T16:08:19Z",
+    "last_commit": "2026-12-30T04:48:52Z",
     "language": "Python",
     "license": "MIT",
     "tags": [],
@@ -4940,7 +4945,7 @@
     "category": "Uncategorized",
     "is_open_source": true,
     "github_repo": "Lissy93/dashy",
-    "stars": 26767,
+    "stars": 27327,
     "website": "https://dashy.to",
     "description": "🚀 A self-hostable personal dashboard built for you. Includes status-checking, widgets, themes, icon packs, a UI editor and tons more!",
     "pros": [
@@ -4949,7 +4954,7 @@
     "cons": [
       "Requires self-hosting setup"
     ],
-    "last_commit": "2026-10-16T14:46:43Z",
+    "last_commit": "2026-12-29T21:44:16Z",
     "language": "Vue",
     "license": "MIT",
     "tags": [],
@@ -4974,7 +4979,7 @@
     "category": "Uncategorized",
     "is_open_source": true,
     "github_repo": "ccbkkb/MicroWARP",
-    "stars": 1450,
+    "stars": 1482,
     "website": "https://github.com/ccbkkb/MicroWARP",
     "description": "🚀 An 800KB RAM ultra-lightweight Cloudflare WARP SOCKS5 proxy in Docker. 仅需 800KB 内存的纯内核态 Cloudflare WARP 代理 - Docker",
     "pros": [
@@ -5009,7 +5014,7 @@
     "category": "Uncategorized",
     "is_open_source": true,
     "github_repo": "fastclaw-ai/weclaw",
-    "stars": 1686,
+    "stars": 1716,
     "website": "https://github.com/fastclaw-ai/weclaw",
     "description": "Connect to any agents with WeChat ClawBot.",
     "pros": [
@@ -5018,7 +5023,7 @@
     "cons": [
       "Requires self-hosting setup"
     ],
-    "last_commit": "2026-04-01T17:29:01Z",
+    "last_commit": "2026-11-05T08:09:28Z",
     "language": "Go",
     "license": "MIT",
     "tags": [],
@@ -5040,7 +5045,7 @@
     "category": "Uncategorized",
     "is_open_source": true,
     "github_repo": "komunite/kalfa",
-    "stars": 247,
+    "stars": 245,
     "website": "https://komunite.com.tr",
     "description": "Claude Code için Türkçe profesyonel işletim sistemi — 10 uzman agent, 22 komut, 993 skill, 6 katmanlı hafıza",
     "pros": [
@@ -5079,7 +5084,7 @@
     "category": "Automation",
     "is_open_source": true,
     "github_repo": "openilink/openilink-hub",
-    "stars": 1594,
+    "stars": 1629,
     "website": "https://hub.openilink.com",
     "description": "Self-hosted WeChat Bot management platform built on Go, providing real-time message relay via WebSocket, Webhook, and AI auto-reply. Supports Passkey login and offers 7 language SDKs for integration.",
     "pros": [
@@ -5122,7 +5127,7 @@
     "category": "Photos",
     "is_open_source": true,
     "github_repo": "immich-app/immich",
-    "stars": 116789,
+    "stars": 124771,
     "website": "https://immich.app",
     "description": "High performance self-hosted photo and video management solution. Direct alternative to Google Photos.",
     "pros": [
@@ -5134,7 +5139,7 @@
       "Rapid development (breaking changes can occur)",
       "Requires significant resources for AI features"
     ],
-    "last_commit": "2026-10-21T03:43:18Z",
+    "last_commit": "2026-12-30T02:41:23Z",
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=immich.app",
@@ -5176,8 +5181,8 @@
     "language": "TypeScript",
     "license": "AGPL-3.0-only core; Customermates Commercial License for server components in ee/",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=customermates.com",
-    "stars": 230,
-    "last_commit": "2026-10-20T18:52:22Z"
+    "stars": 227,
+    "last_commit": "2026-12-30T04:53:24Z"
   },
   {
     "slug": "datagrip",
@@ -5215,7 +5220,7 @@
     "is_open_source": true,
     "pricing_model": "Free/Open Source",
     "github_repo": "libredb/libredb-studio",
-    "stars": 1245,
+    "stars": 1441,
     "website": "https://libredb.org",
     "description": "Self-hosted SQL IDE that runs in the browser, with a schema browser, query history, ER diagrams and optional AI query assistance.",
     "alternatives": [
@@ -5241,7 +5246,7 @@
     "language": "TypeScript",
     "license": "MIT",
     "hosting_type": "self-hosted",
-    "last_commit": "2026-10-20T23:38:49Z"
+    "last_commit": "2026-12-29T21:50:55Z"
   },
   {
     "slug": "sim",
@@ -5282,8 +5287,8 @@
     "language": "TypeScript",
     "license": "Apache-2.0",
     "github_repo": "simstudioai/sim",
-    "stars": 29856,
-    "last_commit": "2026-10-21T03:38:45Z"
+    "stars": 30397,
+    "last_commit": "2026-12-30T05:16:39Z"
   },
   {
     "slug": "tulipfarm",
@@ -5304,14 +5309,16 @@
       "Self-hosting needs Docker with Postgres and Temporal"
     ],
     "language": "TypeScript",
-    "license": "AGPL-3.0-only",
+    "license": "MIT",
     "tags": [
       "AI",
       "Automation",
       "Self-Hosted"
     ],
     "hosting_type": "both",
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=tulipfarm.ai"
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=tulipfarm.ai",
+    "stars": 29,
+    "last_commit": "2026-12-30T01:53:23Z"
   },
   {
     "slug": "orbit",
@@ -5334,8 +5341,8 @@
       "Self-hosting requires PostgreSQL, Redis, object storage and separate realtime services",
       "Some integrations require external provider credentials"
     ],
-    "stars": 69,
-    "last_commit": "2026-10-19T00:45:26Z",
+    "stars": 93,
+    "last_commit": "2026-12-29T10:36:41Z",
     "logo_url": "https://orbit.noveum.ai"
   },
   {
@@ -5374,7 +5381,7 @@
     "is_open_source": true,
     "pricing_model": "Free/Open Source",
     "github_repo": "braedonsaunders/bidwright",
-    "stars": 73,
+    "stars": 97,
     "website": "https://demo.bidwright.app",
     "description": "Self-hosted construction estimating platform: PDF and 3D model takeoff linked to worksheet line items, parameterized assemblies, labour rates and burdens, and branded quotes, with an optional AI agent.",
     "alternatives": [
@@ -5401,7 +5408,7 @@
     "language": "TypeScript",
     "license": "AGPL-3.0",
     "hosting_type": "self-hosted",
-    "last_commit": "2026-10-20T15:41:56Z"
+    "last_commit": "2026-12-25T00:29:28Z"
   },
   {
     "slug": "peon",
@@ -5419,7 +5426,7 @@
     "cons": [
       "Younger project with a smaller community than Coolify/Dokku"
     ],
-    "stars": 101,
+    "stars": 106,
     "language": "TypeScript",
     "license": "MIT",
     "tags": [
@@ -5429,7 +5436,7 @@
       "Docker"
     ],
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=peon.sh",
-    "last_commit": "2026-10-19T10:31:28Z"
+    "last_commit": "2026-12-29T12:36:42Z"
   },
   {
     "slug": "openbooks",
@@ -5438,7 +5445,7 @@
     "is_open_source": true,
     "pricing_model": "Free/Open Source",
     "github_repo": "braedonsaunders/openbooks",
-    "stars": 17,
+    "stars": 32,
     "website": "https://openbooks-site.vercel.app",
     "description": "Self-hosted open-source business and accounting suite: double-entry books with period locks and an append-only audit trail, invoicing, bills, bank reconciliation, and optional inventory, payroll, HR, and multi-entity consolidation.",
     "alternatives": [
@@ -5465,7 +5472,8 @@
     ],
     "language": "TypeScript",
     "license": "AGPL-3.0",
-    "hosting_type": "self-hosted"
+    "hosting_type": "self-hosted",
+    "last_commit": "2026-12-25T07:20:44Z"
   },
   {
     "slug": "photoprism",
@@ -5475,7 +5483,7 @@
     "pricing_model": "Free/Open Source",
     "website": "https://www.photoprism.app",
     "github_repo": "photoprism/photoprism",
-    "stars": 40371,
+    "stars": 40598,
     "description": "PhotoPrism is a sovereign, AI‑driven photo engine that autonomously tags, indexes, and streams your RAW, HEIC, TIFF, and video assets from local storage, delivering Google‑Photos‑level browsing with privacy‑first ownership.",
     "pros": [
       "On‑device TensorFlow models deliver real‑time facial and landmark recognition without cloud exposure.",
@@ -5513,7 +5521,8 @@
       "message": "Tier-1 sovereign photo management solution. 40k+ stars, robust Go backend, active development.",
       "agent": "sentinel",
       "timestamp": "2026-10-28T15:00:00.000Z"
-    }
+    },
+    "last_commit": "2026-12-29T20:19:05Z"
   },
   {
     "slug": "new-api",
@@ -5523,7 +5532,7 @@
     "pricing_model": "Free/Open Source",
     "website": "https://github.com/QuantumNous/new-api",
     "github_repo": "QuantumNous/new-api",
-    "stars": 50875,
+    "stars": 54414,
     "description": "Sovereign Tech: The New API is a high-performance Go gateway that unifies OpenAI, Claude, Gemini, DeepSeek, and Ollama into a single, standards-compliant API, delivering token-quota multi-tenant billing with sovereign control.",
     "pros": [
       "Blazing-fast Go runtime with native multi-model failover, dynamic load balancing, and high-throughput channel routing",
@@ -5548,7 +5557,7 @@
       "Self-Hosted"
     ],
     "language": "Go",
-    "license": "MIT",
+    "license": "AGPL-3.0",
     "logo_url": "https://raw.githubusercontent.com/QuantumNous/new-api/main/web/public/logo.png",
     "avg_monthly_cost": 0,
     "deployment": {
@@ -5561,7 +5570,8 @@
       "message": "Approved: 50k+ stars sovereign AI gateway. High-concurrency Go proxy for enterprise and homelab LLM routing.",
       "agent": "sentinel",
       "timestamp": "2026-10-28T15:00:00.000Z"
-    }
+    },
+    "last_commit": "2026-12-28T13:56:18Z"
   },
   {
     "slug": "google-photos",
@@ -5634,7 +5644,7 @@
       "Needs PostgreSQL, Redis and Temporal (bundled in the Docker Compose setup)",
       "Model calls go to the vendors behind each CLI; you bring your own keys"
     ],
-    "stars": 29,
+    "stars": 55,
     "language": "Ruby",
     "license": "Apache-2.0",
     "tags": [
@@ -5644,7 +5654,7 @@
     ],
     "hosting_type": "self-hosted",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=aixle.com",
-    "last_commit": "2026-10-29T18:02:24Z"
+    "last_commit": "2026-12-29T20:34:01Z"
   },
   {
     "slug": "a7s-builder",
@@ -5665,7 +5675,7 @@
       "Relatively new open-source project, so the community and third-party ecosystem are still growing",
       "Going live requires your own Cloudflare account plus third-party accounts and API keys for AI model providers, payment gateways, and optional analytics"
     ],
-    "stars": 112,
+    "stars": 921,
     "language": "TypeScript",
     "license": "MIT",
     "tags": [
@@ -5676,7 +5686,7 @@
     ],
     "hosting_type": "self-hosted",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain_url=https://builder.a7s.ai",
-    "last_commit": "2026-12-15T07:35:57Z"
+    "last_commit": "2026-12-24T13:35:35Z"
   },
   {
     "slug": "next-vibe",
@@ -5696,14 +5706,16 @@
       "Small community so far"
     ],
     "language": "TypeScript",
-    "license": "MIT (app) + GPL-3.0 (framework core)",
+    "license": "GPL-3.0",
     "tags": [
       "AI",
       "Chat",
       "Self-Hosted"
     ],
     "hosting_type": "both",
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=unbottled.ai"
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=unbottled.ai",
+    "stars": 20,
+    "last_commit": "2026-12-30T05:06:07Z"
   },
   {
     "slug": "relaticle",
@@ -5711,7 +5723,7 @@
     "category": "CRM",
     "is_open_source": true,
     "github_repo": "relaticle/relaticle",
-    "stars": 1799,
+    "stars": 1989,
     "website": "https://relaticle.com",
     "description": "Open-source CRM with a built-in AI assistant and an MCP server, so Claude and ChatGPT can read and update companies, people, opportunities, tasks and notes.",
     "pros": [
@@ -5728,7 +5740,7 @@
     "language": "PHP",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=relaticle.com",
-    "last_commit": "2026-10-31T23:31:11Z"
+    "last_commit": "2026-12-29T23:11:21Z"
   },
   {
     "slug": "trina-ax",
@@ -5737,7 +5749,7 @@
     "is_open_source": true,
     "pricing_model": "Free/Open Source",
     "github_repo": "trina-app/trina-ax",
-    "stars": 92,
+    "stars": 531,
     "website": "https://ax.trina.app",
     "description": "Self-hosted team AI workspace: one shared drive, team chat and shared AI sessions, with each person's AI limited to the files that person may open. Runs Claude Code and Codex on your own server.",
     "tags": [
@@ -5760,7 +5772,8 @@
     ],
     "language": "TypeScript",
     "license": "AGPL-3.0",
-    "hosting_type": "self-hosted"
+    "hosting_type": "self-hosted",
+    "last_commit": "2026-12-29T11:11:43Z"
   },
   {
     "slug": "truedraft-cad",
@@ -5768,7 +5781,7 @@
     "category": "CAD",
     "is_open_source": true,
     "github_repo": "truedraftcad/truedraft-cad",
-    "stars": 7,
+    "stars": 17,
     "website": "https://www.truedraftcad.com",
     "description": "Open-source browser-native 2D/3D architectural floor plan CAD studio with multi-story drafting, live material takeoffs, and CAD/3D-print exports (DXF, scaled PDF, OBJ, STL).",
     "pros": [
@@ -5781,10 +5794,10 @@
       "Focused on residential and commercial architectural floor plans rather than mechanical parametric CAD",
       "Optional hosted AI floor-plan image tracing requires a model API key when self-hosted"
     ],
-    "language": "TypeScript",
+    "language": "Svelte",
     "license": "AGPL-3.0",
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=truedraftcad.com",
-    "last_commit": "2026-12-10T11:42:00Z"
+    "last_commit": "2026-12-29T17:41:15Z"
   },
   {
     "slug": "qrdx",
@@ -5813,7 +5826,9 @@
       "Self-Hosted"
     ],
     "hosting_type": "both",
-    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=qrdx.dev"
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=qrdx.dev",
+    "stars": 50,
+    "last_commit": "2026-12-29T00:02:50Z"
   },
   {
     "slug": "knovum",
@@ -5822,7 +5837,7 @@
     "is_open_source": true,
     "pricing_model": "Free/Open Source",
     "github_repo": "madebyzan/knovum",
-    "stars": 154,
+    "stars": 252,
     "website": "https://madebyzan.github.io/knovum/",
     "description": "Desktop knowledge workspace that keeps notes, PDFs and recordings on your machine, transcribes and OCRs them locally, and returns answers that cite the page, paragraph or timestamp they came from.",
     "tags": [
@@ -5846,7 +5861,7 @@
     ],
     "language": "Rust",
     "license": "MIT",
-    "last_commit": "2026-12-07T17:06:09Z"
+    "last_commit": "2026-12-29T17:19:33Z"
   },
   {
     "slug": "feega",
@@ -5876,7 +5891,9 @@
     ],
     "language": "TypeScript",
     "license": "Apache-2.0",
-    "hosting_type": "self-hosted"
+    "hosting_type": "self-hosted",
+    "stars": 248,
+    "last_commit": "2026-12-29T21:23:15Z"
   },
   {
     "slug": "mirabase",
@@ -5905,7 +5922,9 @@
     ],
     "language": "TypeScript",
     "license": "Apache-2.0",
-    "hosting_type": "both"
+    "hosting_type": "both",
+    "stars": 2088,
+    "last_commit": "2026-12-30T05:14:42Z"
   },
   {
     "slug": "nolvi",
@@ -5914,7 +5933,7 @@
     "is_open_source": true,
     "pricing_model": "Free/Open Source",
     "github_repo": "nolvihq/nolvi",
-    "stars": 2,
+    "stars": 6,
     "website": "https://github.com/nolvihq/nolvi",
     "description": "Self-hosted CRM for agencies and freelancers: deal pipeline, proposals with e-signature, projects, time tracking and Factur-X invoicing.",
     "alternatives": [
@@ -5940,7 +5959,8 @@
     ],
     "language": "TypeScript",
     "license": "AGPL-3.0",
-    "hosting_type": "self-hosted"
+    "hosting_type": "self-hosted",
+    "last_commit": "2026-12-27T03:05:44Z"
   },
   {
     "slug": "patzer",
@@ -5949,7 +5969,7 @@
     "is_open_source": true,
     "pricing_model": "Free/Open Source",
     "github_repo": "SikamikanikoBG/patzer",
-    "stars": 110,
+    "stars": 130,
     "website": "https://sikamikanikobg.github.io/patzer/",
     "description": "Self-hosted alternative to Chess.com in one Docker container: Game Review of your real Chess.com or Lichess games with bundled Stockfish (move classification, accuracy, estimated Elo, eval graph), play vs Stockfish or a friend on the same server, tactic and opening trainers, and an AI coach that runs on your own Ollama, vLLM, LM Studio, DeepSeek or Gemini.",
     "pros": [
@@ -5964,7 +5984,7 @@
       "Estimated Elo comes from your own games, not a population rating",
       "The coach needs your own model: local (Ollama/vLLM/LM Studio) or a paid API key"
     ],
-    "last_commit": "2026-12-22T04:36:35Z",
+    "last_commit": "2026-12-30T05:12:46Z",
     "language": "TypeScript",
     "license": "MIT",
     "tags": [
