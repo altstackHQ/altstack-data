@@ -610,7 +610,8 @@
     "description": "All-in-one workspace.",
     "alternatives": [
       "appflowy",
-      "affine"
+      "affine",
+      "edgeever"
     ],
     "logo_url": "/logos/notion.svg",
     "avg_monthly_cost": 10,
@@ -5976,5 +5977,67 @@
     "hosting_type": "self-hosted",
     "avg_monthly_cost": 0,
     "logo_url": "https://sikamikanikobg.github.io/patzer/icon.svg"
+  },
+  {
+    "slug": "edgeever",
+    "name": "EdgeEver",
+    "category": "Productivity",
+    "is_open_source": true,
+    "github_repo": "tianma-if/edgeever",
+    "website": "https://edgeever.org",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=edgeever.org",
+    "hosting_type": "both",
+    "tags": [
+      "Notes",
+      "Knowledge Base",
+      "Markdown",
+      "MCP",
+      "Self-Hosted"
+    ],
+    "description": "AGPL-3.0 AI-native note-taking workspace and Notion/Obsidian/Evernote alternative with a classic three-pane interface, Markdown portability, rich notes (tables, whiteboards, mind maps, diagrams), offline multi-device sync, web clipper, and native MCP integration. Self-hostable on Docker or Cloudflare Workers/D1/R2.",
+    "pros": [
+      "AGPL-3.0 open source with Markdown portability and offline-first multi-device sync",
+      "Rich content blocks including tables, whiteboards, mind maps, diagrams, and native MCP support",
+      "Flexible self-hosting via Docker or Cloudflare Workers, D1, and R2"
+    ],
+    "cons": [
+      "AGPL-3.0 copyleft license requires care when embedding or modifying for commercial services",
+      "Younger ecosystem compared to mature note-taking platforms like Obsidian or Notion"
+    ],
+    "stars": 4757,
+    "last_commit": "2026-12-29T10:53:36Z",
+    "language": "TypeScript",
+    "license": "AGPL-3.0"
+  },
+  {
+    "slug": "agent-qa",
+    "name": "agent-qa",
+    "category": "DevOps",
+    "is_open_source": true,
+    "github_repo": "vostride/agent-qa",
+    "website": "https://vostride.com",
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=vostride.com",
+    "hosting_type": "self-hosted",
+    "tags": [
+      "Testing",
+      "QA",
+      "AI Agents",
+      "Playwright",
+      "MCP"
+    ],
+    "description": "Apache-2.0 self-improving QA agent for writing and running natural-language end-to-end tests across web, Android, and iOS. Stores reviewable testing memory in the repository so subsequent runs adapt to UI changes and catch regressions, with CLI and coding-agent workflows.",
+    "pros": [
+      "Natural-language test authoring and execution across web, Android, and iOS",
+      "Repository-local testing memory helps later runs reuse validated lessons and adapt to UI changes",
+      "Apache-2.0 licensed with CLI, Playwright, and MCP/coding-agent integration"
+    ],
+    "cons": [
+      "Requires Node.js 24+ and a configured model provider (model/API costs are separate)",
+      "Mobile testing requires platform-specific device setup or optional device services"
+    ],
+    "stars": 847,
+    "last_commit": "2026-12-28T23:27:56Z",
+    "language": "TypeScript",
+    "license": "Apache-2.0"
   }
 ]
