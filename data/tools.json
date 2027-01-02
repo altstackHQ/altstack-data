@@ -153,6 +153,7 @@
     "alternatives": [
       "odoo",
       "erpnext",
+      "obop",
       "customermates",
       "relaticle"
     ],
@@ -6158,5 +6159,25 @@
     "last_commit": "2026-12-30T18:36:16Z",
     "language": "Python",
     "license": "MIT"
+  },
+  {
+    "slug": "obop",
+    "name": "obop",
+    "category": "CRM",
+    "is_open_source": true,
+    "github_repo": "SpaceCorps/obop",
+    "website": "https://obop.dev/",
+    "description": "Self-hosted ERP with a CRM pipeline that connects leads to quotations, sales orders and invoices.",
+    "pros": [
+      "Reuses customer records across sales and invoicing",
+      "Supports human approval for invoice posting by AI agents"
+    ],
+    "cons": [
+      "Operators manage their own hosting, upgrades and database backups"
+    ],
+    "stars": 6,
+    "last_commit": "2027-01-02T11:23:03Z",
+    "language": "Rust",
+    "license": "AGPL-3.0-only"
   }
 ]
