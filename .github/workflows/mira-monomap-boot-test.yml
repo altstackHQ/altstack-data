@@ -1,0 +1,40 @@
+name: MonoMap isolated recipe boot proof
+on:
+  push:
+    branches: ["mira/monomap-boot-test-20270102"]
+permissions:
+  contents: read
+jobs:
+  boot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate and boot exact submitted recipe
+        working-directory: docker-deploy/monomap
+        run: |
+          set -euo pipefail
+          docker compose config --quiet
+          docker compose pull
+          docker image inspect ghcr.io/tehnika-mk/monomap:latest --format '{{json .RepoDigests}}'
+          docker compose up -d
+          for i in $(seq 1 30); do
+            if curl --fail --silent --show-error --max-time 5 http://127.0.0.1:8080/ -o /tmp/monomap-home.html && curl --fail --silent --show-error --max-time 5 http://127.0.0.1:8080/workspace -o /tmp/monomap-workspace.html; then
+              if [ "$(docker inspect --format '{{.State.Health.Status}}' monomap)" = healthy ]; then
+                test -s /tmp/monomap-home.html
+                test -s /tmp/monomap-workspace.html
+                echo "MonoMap home, workspace, and container health passed"
+                exit 0
+              fi
+            fi
+            sleep 3
+          done
+          docker compose ps
+          docker compose logs --tail 50
+          exit 1
+      - name: Clean up isolated runner
+        if: always()
+        working-directory: docker-deploy/monomap
+        run: docker compose down --volumes --remove-orphans
