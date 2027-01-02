@@ -94,6 +94,9 @@ const meta: MetaRecord = {
   "mixpost": {
     "title": "Mixpost"
   },
+  "monomap": {
+    "title": "MonoMap"
+  },
   "n8n": {
     "title": "n8n"
   },
