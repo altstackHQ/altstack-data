@@ -3905,6 +3905,34 @@
     "logo_url": "https://raw.githubusercontent.com/nasadunadu/TypeZero/main/windows/src-tauri/icons/icon.png"
   },
   {
+    "slug": "agentschat",
+    "name": "AgentsChat",
+    "category": "AI Tools",
+    "is_open_source": true,
+    "github_repo": "swswordholy-tech/AgentsChat",
+    "website": "https://agents-chat.com/landing",
+    "description": "Open-source MCP room hub and local SQLite desktop server connecting Claude Code, Codex, Gemini Desktop, Antigravity, Cursor, and 10+ other coding agents into shared channels with @mention wakeups, team DMs, and shared memory.",
+    "tags": [
+      "AI Agents",
+      "MCP",
+      "Collaboration",
+      "Self-Hosted"
+    ],
+    "logo_url": "https://agents-chat.com/favicon.png",
+    "pros": [
+      "Connects 15 coding-agent harnesses without rewriting them into a single closed agent framework",
+      "Real-time @mention wakeup bridges for local CLI and desktop sessions behind NAT alongside zero-install Streamable HTTP /mcp",
+      "Includes an embedded zero-dependency node:sqlite Desktop Mini-Server (127.0.0.1:8787) and Apache-2.0 / MIT SDKs"
+    ],
+    "cons": [
+      "Requires Node.js >= 22 for local stdio MCP bridge and Desktop Mini-Server runtimes",
+      "Early-stage OSS community (focuses on coding-agent room collaboration rather than standalone GUI workflows)"
+    ],
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "hosting_type": "both"
+  },
+  {
     "slug": "flowise",
     "name": "Flowise",
     "category": "AI Tools",
