@@ -154,7 +154,8 @@
       "odoo",
       "erpnext",
       "customermates",
-      "relaticle"
+      "relaticle",
+      "reloop"
     ],
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=salesforce.com",
     "pros": [
@@ -2561,7 +2562,9 @@
     "alternatives": [
       "twenty",
       "customermates",
-      "relaticle"
+      "relaticle",
+      "looot-crm",
+      "reloop"
     ],
     "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=pipedrive.com",
     "avg_monthly_cost": 15,
@@ -5909,6 +5912,39 @@
     "hosting_type": "both"
   },
   {
+    "slug": "podlocal",
+    "name": "PodLocal",
+    "category": "AI Tools",
+    "is_open_source": true,
+    "pricing_model": "Free/Open Source",
+    "github_repo": "JinghaoZhao/podlocal",
+    "stars": 10,
+    "website": "https://podlocal.madvincent.app/",
+    "description": "Open-source, local-first Podwise and Snipd alternative for Mac, Windows, Linux, iPhone, and Docker that turns podcast episodes into structured takeaways, 9-language bilingual notes, timestamp-cited library Q&A, a STDIO MCP server, and Obsidian/Notion/Anki exports.",
+    "tags": [
+      "AI",
+      "Podcast",
+      "Self-Hosted",
+      "Transcription",
+      "Obsidian",
+      "MCP"
+    ],
+    "logo_url": "https://raw.githubusercontent.com/JinghaoZhao/podlocal/main/assets/icon.svg",
+    "avg_monthly_cost": 0,
+    "pros": [
+      "Zero external transcription API keys or HuggingFace tokens required (~75x real-time Apple Silicon CoreML + MLX, or cross-platform faster-whisper on Linux/Windows/Docker)",
+      "Native Apple-notarized SwiftUI macOS app, Windows/Linux installers, iOS TestFlight app, and zero-dependency STDIO MCP server",
+      "11 open export formats including dual-note split Obsidian Markdown, Notion, Readwise, Anki, Logseq, Tana, and SRT/VTT"
+    ],
+    "cons": [
+      "Multi-speaker CoreML/MLX diarization is Apple Silicon native (Linux/Windows/Docker uses faster-whisper)",
+      "First local transcription run downloads ~2 GB of local speech model weights"
+    ],
+    "language": "Python",
+    "license": "MIT",
+    "hosting_type": "self-hosted"
+  },
+  {
     "slug": "nolvi",
     "name": "Nolvi",
     "category": "CRM",
@@ -5938,6 +5974,79 @@
     "cons": [
       "New project with a very small community (first public release in November 2026)",
       "Images for linux/amd64 only"
+    ],
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "looot-crm",
+    "name": "looot CRM",
+    "category": "CRM",
+    "is_open_source": true,
+    "pricing_model": "Free/Open Source",
+    "github_repo": "loootai/looot-crm",
+    "stars": 4,
+    "website": "https://github.com/loootai/looot-crm",
+    "description": "Open-source CRM for small sales teams with companies, people, a pipeline board and an Intent tab per account. Next.js and Supabase. Buying signals come from the paid looot API, and the price of each refresh is shown before it runs.",
+    "alternatives": [
+      "pipedrive"
+    ],
+    "tags": [
+      "CRM",
+      "Sales",
+      "Pipeline",
+      "Open Source",
+      "Self-Hosted"
+    ],
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=looot.ai",
+    "avg_monthly_cost": 0,
+    "pros": [
+      "Pipeline board, companies, people and an activity timeline",
+      "Intent tab per account with hiring, funding, tech stack, news and site-change signals",
+      "Demo mode runs with no account or token"
+    ],
+    "cons": [
+      "Live signals need a looot account with a prepaid balance (the CRM itself is MIT)",
+      "No email sequences, dialer, custom objects or reports",
+      "New project (first public repo October 2026)"
+    ],
+    "language": "TypeScript",
+    "license": "MIT",
+    "hosting_type": "self-hosted"
+  },
+  {
+    "slug": "reloop",
+    "name": "Reloop",
+    "category": "CRM",
+    "is_open_source": true,
+    "pricing_model": "Free/Open Source",
+    "github_repo": "reloopcrm/reloop",
+    "website": "https://reloopcrm.com",
+    "description": "Open source CRM that reads your email history and tells you which past customers are worth winning back. It connects your mailbox, finds customers who went quiet and writes a personal win-back draft in your own voice. Self-hostable with Docker.",
+    "alternatives": [
+      "salesforce",
+      "pipedrive"
+    ],
+    "tags": [
+      "CRM",
+      "Sales",
+      "Email",
+      "MCP",
+      "Open Source",
+      "Self-Hosted"
+    ],
+    "logo_url": "https://www.google.com/s2/favicons?sz=128&domain=reloopcrm.com",
+    "avg_monthly_cost": 0,
+    "pros": [
+      "Connects IMAP, Google Workspace or Microsoft 365 and reads the full mail history",
+      "Ranks former customers worth winning back and drafts a follow-up in your own voice",
+      "Read-only MCP server for Claude, ChatGPT and other AI clients",
+      "Bring your own AI key; the CRM works without one"
+    ],
+    "cons": [
+      "New project (public since October 2026)",
+      "AI features need your own OpenRouter, OpenAI or Anthropic key"
     ],
     "language": "TypeScript",
     "license": "AGPL-3.0",
